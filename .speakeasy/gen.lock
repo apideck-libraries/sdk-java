@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 38254260-287a-40b6-9ac5-c2fcb654c9cc
 management:
-  docChecksum: b16e4423a6c8010132a0e6690128b9b3
-  docVersion: 10.97.0
-  speakeasyVersion: 1.813.0
-  generationVersion: 2.969.4
-  releaseVersion: 0.64.0
-  configChecksum: c47377a670450525ae975cf1748f5e5c
+  docChecksum: f5348fe6cabea7bc53d9762a4a367d18
+  docVersion: 10.103.1
+  speakeasyVersion: 1.813.4
+  generationVersion: 2.969.7
+  releaseVersion: 0.65.0
+  configChecksum: af79d081dcab8fde75a68922cba34a60
   repoURL: https://github.com/apideck-libraries/sdk-java.git
   installationURL: https://github.com/apideck-libraries/sdk-java
   published: true
 persistentEdits:
-  generation_id: 6af29743-a794-453c-b38d-b58b6261ed0e
-  pristine_commit_hash: 4b0929e5a675e9ca8204b0516c58734aabaeffac
-  pristine_tree_hash: 021f3b1f5a669c0e6507fb14c5e89b145166082a
+  generation_id: a59ccc06-e086-4cc0-9f35-6f73a095c14a
+  pristine_commit_hash: 5833cbc69d6b170b5d9592c74a6a248b34126f92
+  pristine_tree_hash: 66eefcdf5b927b00ea08bdd50dc617a7eac251f7
 features:
   java:
     acceptHeaders: 2.81.2
@@ -973,12 +973,12 @@ trackedFiles:
     pristine_git_object: 6e45fdd0848f315af4c7bc4a220453874cfc6096
   docs/models/components/ConnectorSetting.md:
     id: 726da9156ae5
-    last_write_checksum: sha1:6dc4e01a53bf7f8a5342f211f0a71363a7fc67c3
-    pristine_git_object: 2a656db0e93d68554053dd25a97e931fd2a18ff7
+    last_write_checksum: sha1:9d7a80aca3ea8fd2a68b88e7668ba2554a47039d
+    pristine_git_object: 8566a012ac7aed24765372547ff5882fdc09884a
   docs/models/components/ConnectorSettingType.md:
     id: 24ae1201956a
-    last_write_checksum: sha1:cb9b3c441c0bb072e527ea9e24ef5abaf0f9153c
-    pristine_git_object: 3efcd5a4486c176981fc87d65b6f434f49f82e13
+    last_write_checksum: sha1:48e85315e3ce9afbf4e51e44a91b720e46a4d49e
+    pristine_git_object: 80eaf70d7f37119e0a39cf5ee4f2ed3311c8cea9
   docs/models/components/ConnectorStatus.md:
     id: a8846e08d913
     last_write_checksum: sha1:9b3fe4e74e2444c716356fea64f4b9cc88757973
@@ -3313,12 +3313,16 @@ trackedFiles:
     pristine_git_object: 1fe4e9f6fdf013160b7f7eb034d86bb02db0221c
   docs/models/components/LedgerAccountsFilter.md:
     id: c25ac8341035
-    last_write_checksum: sha1:e9395d00cd93bd583d40c5147d59cd1e95982286
-    pristine_git_object: f763e56c2bb954690d87bdfd20ddd22625d66f01
+    last_write_checksum: sha1:0319a28037302c5117ac4cf3b9dd1631834f3cbb
+    pristine_git_object: 885c9fee7a43576bcfebf2e6a806bc9edb9bc1c1
   docs/models/components/LedgerAccountsFilterStatus.md:
     id: 6f87c416dd8b
     last_write_checksum: sha1:5c3c3296f44606c434fa566743d764e84e8e01d9
     pristine_git_object: e092a14da0ef6eacd20dcd6719d598b0d00a2a1c
+  docs/models/components/LedgerAccountsFilterType.md:
+    id: cf02582ec1fd
+    last_write_checksum: sha1:389dac762ff17a993609bda5644934aa46cb70f3
+    pristine_git_object: 4e3d867fc02edc816cc1d783fea0a27938d2d43d
   docs/models/components/LedgerAccountsSort.md:
     id: 3b25f86c58ac
     last_write_checksum: sha1:118d70193e27ee5a1a2463e804ec0004cacfd6ac
@@ -4749,8 +4753,8 @@ trackedFiles:
     pristine_git_object: 42243949f9be77d2dd7dc7c06d1dace2879186d2
   docs/models/components/WebhookEventType.md:
     id: b443ab58ee9b
-    last_write_checksum: sha1:02e64b9da123284d40473086049f42f6ae6f81ce
-    pristine_git_object: 12584a3badcafdd173982ff274df2e6a9d9534a8
+    last_write_checksum: sha1:4d5fe4eca232d8d7c51a895061ec1d46089d1d36
+    pristine_git_object: 2c4cc3e4aba7618441c5ef036ed6aa11458da074
   docs/models/components/WebhookSubscription.md:
     id: 1307d98a814a
     last_write_checksum: sha1:0619ab465e2edf6adf1be4927cb39a85c684689e
@@ -8385,8 +8389,8 @@ trackedFiles:
     pristine_git_object: 9a995db30853f8dbdfe5742c5c71596243590c5b
   docs/sdks/validateconnection/README.md:
     id: 8755afabedd1
-    last_write_checksum: sha1:8fc7565627277760321c5917bc4ea86db9f7c989
-    pristine_git_object: ac82b3e08e4dc5aed21b0214609967c4a71b160d
+    last_write_checksum: sha1:76b6bc5215fd055435679ad522b237fc928a6c0b
+    pristine_git_object: b73a69e17a6449b215e6701a15d4c0dfd400066b
   docs/sdks/webhooks/README.md:
     id: e21b32d786a4
     last_write_checksum: sha1:eda3042c9bae37d99f667c25f58e338345ec308d
@@ -8397,8 +8401,8 @@ trackedFiles:
     pristine_git_object: c755c6aa377f358344e761e9cc3e7b67bc1fb479
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:2703e7ecb780aa30dbd61251535082f0ed2d4bb9
-    pristine_git_object: 1dca07758d03ef08d13b6ae7a70d11c9973081ab
+    last_write_checksum: sha1:b6f997da15513a0ff940e701b212c0b31e43cbbe
+    pristine_git_object: c732b4c2b8b4fbbf87d72174dbdfa527f0fa483f
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -8925,8 +8929,8 @@ trackedFiles:
     pristine_git_object: 6b58891a6d844b2ec38a55aebf851cbd817d9ef3
   src/main/java/com/apideck/unify/AsyncValidateConnection.java:
     id: ec78869e78b2
-    last_write_checksum: sha1:a8830f340796c635290fc9a1654327d36a9f7f32
-    pristine_git_object: 23444ccea65e86469ef507db0046917892bb768a
+    last_write_checksum: sha1:b47834007a6f7939f02855fc0c1e62118896c5bc
+    pristine_git_object: 5da79aee24a4810e765e3cdec65a7085ec678857
   src/main/java/com/apideck/unify/AsyncVault.java:
     id: f74082301b24
     last_write_checksum: sha1:12ac8bb547fee8d257851edefecc590d40221f2c
@@ -9265,8 +9269,8 @@ trackedFiles:
     pristine_git_object: 7296db7ebcdcff7ee348d1f993fc4aa2a7e6c145
   src/main/java/com/apideck/unify/SDKConfiguration.java:
     id: a2b330a87142
-    last_write_checksum: sha1:4ec2d8ef64f5c9bf327cb67581b855033f0c0766
-    pristine_git_object: c3d7c754b3421570c20d17082304ee732ce18686
+    last_write_checksum: sha1:2e06e460fcbfff12ca016caea2e9511eee915036
+    pristine_git_object: 6f258a79e136c933ab923e60f7751e12abeb7d43
   src/main/java/com/apideck/unify/SalesOrders.java:
     id: 065b0fd99f1f
     last_write_checksum: sha1:263495ead26adefc6a55b3380563b052158968b0
@@ -9329,8 +9333,8 @@ trackedFiles:
     pristine_git_object: d7a67512cf65d68c50f04d9594ea3f74a78dc752
   src/main/java/com/apideck/unify/ValidateConnection.java:
     id: fb9f04dcc835
-    last_write_checksum: sha1:714a949a83cb5f1807249d0913ae4bfdedb7efd2
-    pristine_git_object: 37bf8c5eb9f6a86929e2a9ff231f749743e5b83b
+    last_write_checksum: sha1:37b480be4b534a4286daf12578ac0165cd0dfd82
+    pristine_git_object: 43b99d0a526d24d1a048436390a2fab529c88c35
   src/main/java/com/apideck/unify/Vault.java:
     id: 579fb67ff2e0
     last_write_checksum: sha1:6abc93c217715ef5095f730a9e1bd48acc2bc630
@@ -10261,12 +10265,12 @@ trackedFiles:
     pristine_git_object: ea3204740f75c464e900f52b0ef1fa74b42517e9
   src/main/java/com/apideck/unify/models/components/ConnectorSetting.java:
     id: dace95f2ef30
-    last_write_checksum: sha1:bc59d3ce0ac7465e1bb63e8a6917e92fc3dcc8e3
-    pristine_git_object: b28d28c9e69ae544fe8d07f1bb682b919897152b
+    last_write_checksum: sha1:a452711bde047debc01d3c6d28e79d6ce14cb68a
+    pristine_git_object: f3cd52176c06b75eb3d425195c1e585d23025782
   src/main/java/com/apideck/unify/models/components/ConnectorSettingType.java:
     id: d557305a1a88
-    last_write_checksum: sha1:86b833621afd25e53299db88d07c8904b736d3d9
-    pristine_git_object: 5b222fb1c76c2bfcc575f275a317c613d252fb90
+    last_write_checksum: sha1:411a29caecb27255e8b42fb823f1bd45e438e427
+    pristine_git_object: d78f818051d615c9188d483b65574f7fbabc3cc3
   src/main/java/com/apideck/unify/models/components/ConnectorStatus.java:
     id: c0faa5f9999e
     last_write_checksum: sha1:3834d3a01a52395c8b7272d1a887b8b2831ee10c
@@ -12605,12 +12609,16 @@ trackedFiles:
     pristine_git_object: dc57c534adaf980896e7b388d7cc4ed41a0b0ed4
   src/main/java/com/apideck/unify/models/components/LedgerAccountsFilter.java:
     id: 359a820a76cf
-    last_write_checksum: sha1:cb669fba56b55e037a9457b41cb4ea4d1954c69d
-    pristine_git_object: 684cb395c1ca1f0f6c4150436f452d3d7e9d04f6
+    last_write_checksum: sha1:01e048d3d37ca5532ab8c2b098aad13ed14f6a29
+    pristine_git_object: 046570c15c07b29f269c9f97c11082806831d3b0
   src/main/java/com/apideck/unify/models/components/LedgerAccountsFilterStatus.java:
     id: 7280dc56b724
     last_write_checksum: sha1:2efc31945368f49899030e01bf0c72176b5d2522
     pristine_git_object: a71999a0e4a34ff3e2876130d7786e5450bb65fd
+  src/main/java/com/apideck/unify/models/components/LedgerAccountsFilterType.java:
+    id: 46c57ce03dff
+    last_write_checksum: sha1:8c388577e8c9848485f7cd7786d15c329c6276f8
+    pristine_git_object: b68880116b5564bf7f09b9d17a24516b1b8c8dd3
   src/main/java/com/apideck/unify/models/components/LedgerAccountsSort.java:
     id: 9ca1e3695dfb
     last_write_checksum: sha1:66e6bd3ee852428189db2c851c27f1012bb471d8
@@ -14045,8 +14053,8 @@ trackedFiles:
     pristine_git_object: 2c3cf677cddbb8b85498dc214a2fc342dc6d3ca4
   src/main/java/com/apideck/unify/models/components/WebhookEventType.java:
     id: 52b34fc99481
-    last_write_checksum: sha1:a90bbb032d4fedb9f2713a728cc8c6d67e3bad56
-    pristine_git_object: d2d24c9ddd783fc736d913524da4352acca2ad74
+    last_write_checksum: sha1:6bcab432bf92b78bc4d3cf0e7967f56b4f04e3fc
+    pristine_git_object: 472bda57ebf894ee25447ca409f3d38c30e4b8fa
   src/main/java/com/apideck/unify/models/components/WebhookSubscription.java:
     id: 2d8529e830c7
     last_write_checksum: sha1:ab40b4b0cda4d3f01e762a0f4b6d377d9afa9fce
@@ -42138,6 +42146,7 @@ examples:
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestHeadersValidationError", "message": "Invalid Params", "detail": "Missing Header: x-apideck-consumer-id", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Java SDK Changes:\n* `apideck.accounting.ledgerAccounts.list()`: \n  *  `request.filter` **Changed**\n* `apideck.connector.connectors.list()`:  `response.data[].settings[].type` **Changed**\n* `apideck.connector.connectors.get()`:  `response.data.settings[].type` **Changed**\n* `apideck.webhook.webhooks.list()`:  `response.data[].events[]` **Changed**\n* `apideck.webhook.webhooks.create()`: \n  *  `request.createWebhookRequest.events[]` **Changed**\n  *  `response.data.events[]` **Changed**\n* `apideck.webhook.webhooks.get()`:  `response.data.events[]` **Changed**\n* `apideck.webhook.webhooks.update()`: \n  *  `request.updateWebhookRequest.events[]` **Changed**\n  *  `response.data.events[]` **Changed**\n* `apideck.webhook.webhooks.delete()`:  `response.data.events[]` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md

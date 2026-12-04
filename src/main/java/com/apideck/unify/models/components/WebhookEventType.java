@@ -168,6 +168,15 @@ public class WebhookEventType {
     public static final WebhookEventType ACCOUNTING_REFUND_CREATED = new WebhookEventType("accounting.refund.created");
     public static final WebhookEventType ACCOUNTING_REFUND_UPDATED = new WebhookEventType("accounting.refund.updated");
     public static final WebhookEventType ACCOUNTING_REFUND_DELETED = new WebhookEventType("accounting.refund.deleted");
+    public static final WebhookEventType ACCOUNTING_JOURNAL_ENTRY_CREATED = new WebhookEventType("accounting.journal_entry.created");
+    public static final WebhookEventType ACCOUNTING_JOURNAL_ENTRY_UPDATED = new WebhookEventType("accounting.journal_entry.updated");
+    public static final WebhookEventType ACCOUNTING_JOURNAL_ENTRY_DELETED = new WebhookEventType("accounting.journal_entry.deleted");
+    public static final WebhookEventType ACCOUNTING_EMPLOYEE_CREATED = new WebhookEventType("accounting.employee.created");
+    public static final WebhookEventType ACCOUNTING_EMPLOYEE_UPDATED = new WebhookEventType("accounting.employee.updated");
+    public static final WebhookEventType ACCOUNTING_EMPLOYEE_DELETED = new WebhookEventType("accounting.employee.deleted");
+    public static final WebhookEventType ACCOUNTING_SALES_ORDER_CREATED = new WebhookEventType("accounting.sales_order.created");
+    public static final WebhookEventType ACCOUNTING_SALES_ORDER_UPDATED = new WebhookEventType("accounting.sales_order.updated");
+    public static final WebhookEventType ACCOUNTING_SALES_ORDER_DELETED = new WebhookEventType("accounting.sales_order.deleted");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -389,6 +398,15 @@ public class WebhookEventType {
         map.put("accounting.refund.created", ACCOUNTING_REFUND_CREATED);
         map.put("accounting.refund.updated", ACCOUNTING_REFUND_UPDATED);
         map.put("accounting.refund.deleted", ACCOUNTING_REFUND_DELETED);
+        map.put("accounting.journal_entry.created", ACCOUNTING_JOURNAL_ENTRY_CREATED);
+        map.put("accounting.journal_entry.updated", ACCOUNTING_JOURNAL_ENTRY_UPDATED);
+        map.put("accounting.journal_entry.deleted", ACCOUNTING_JOURNAL_ENTRY_DELETED);
+        map.put("accounting.employee.created", ACCOUNTING_EMPLOYEE_CREATED);
+        map.put("accounting.employee.updated", ACCOUNTING_EMPLOYEE_UPDATED);
+        map.put("accounting.employee.deleted", ACCOUNTING_EMPLOYEE_DELETED);
+        map.put("accounting.sales_order.created", ACCOUNTING_SALES_ORDER_CREATED);
+        map.put("accounting.sales_order.updated", ACCOUNTING_SALES_ORDER_UPDATED);
+        map.put("accounting.sales_order.deleted", ACCOUNTING_SALES_ORDER_DELETED);
         return map;
     }
 
@@ -542,6 +560,15 @@ public class WebhookEventType {
         map.put("accounting.refund.created", WebhookEventTypeEnum.ACCOUNTING_REFUND_CREATED);
         map.put("accounting.refund.updated", WebhookEventTypeEnum.ACCOUNTING_REFUND_UPDATED);
         map.put("accounting.refund.deleted", WebhookEventTypeEnum.ACCOUNTING_REFUND_DELETED);
+        map.put("accounting.journal_entry.created", WebhookEventTypeEnum.ACCOUNTING_JOURNAL_ENTRY_CREATED);
+        map.put("accounting.journal_entry.updated", WebhookEventTypeEnum.ACCOUNTING_JOURNAL_ENTRY_UPDATED);
+        map.put("accounting.journal_entry.deleted", WebhookEventTypeEnum.ACCOUNTING_JOURNAL_ENTRY_DELETED);
+        map.put("accounting.employee.created", WebhookEventTypeEnum.ACCOUNTING_EMPLOYEE_CREATED);
+        map.put("accounting.employee.updated", WebhookEventTypeEnum.ACCOUNTING_EMPLOYEE_UPDATED);
+        map.put("accounting.employee.deleted", WebhookEventTypeEnum.ACCOUNTING_EMPLOYEE_DELETED);
+        map.put("accounting.sales_order.created", WebhookEventTypeEnum.ACCOUNTING_SALES_ORDER_CREATED);
+        map.put("accounting.sales_order.updated", WebhookEventTypeEnum.ACCOUNTING_SALES_ORDER_UPDATED);
+        map.put("accounting.sales_order.deleted", WebhookEventTypeEnum.ACCOUNTING_SALES_ORDER_DELETED);
         return map;
     }
     
@@ -695,7 +722,16 @@ public class WebhookEventType {
         ACCOUNTING_SALES_RECEIPT_DELETED("accounting.sales_receipt.deleted"),
         ACCOUNTING_REFUND_CREATED("accounting.refund.created"),
         ACCOUNTING_REFUND_UPDATED("accounting.refund.updated"),
-        ACCOUNTING_REFUND_DELETED("accounting.refund.deleted"),;
+        ACCOUNTING_REFUND_DELETED("accounting.refund.deleted"),
+        ACCOUNTING_JOURNAL_ENTRY_CREATED("accounting.journal_entry.created"),
+        ACCOUNTING_JOURNAL_ENTRY_UPDATED("accounting.journal_entry.updated"),
+        ACCOUNTING_JOURNAL_ENTRY_DELETED("accounting.journal_entry.deleted"),
+        ACCOUNTING_EMPLOYEE_CREATED("accounting.employee.created"),
+        ACCOUNTING_EMPLOYEE_UPDATED("accounting.employee.updated"),
+        ACCOUNTING_EMPLOYEE_DELETED("accounting.employee.deleted"),
+        ACCOUNTING_SALES_ORDER_CREATED("accounting.sales_order.created"),
+        ACCOUNTING_SALES_ORDER_UPDATED("accounting.sales_order.updated"),
+        ACCOUNTING_SALES_ORDER_DELETED("accounting.sales_order.deleted"),;
 
         private final String value;
 

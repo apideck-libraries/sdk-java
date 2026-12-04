@@ -18,6 +18,12 @@ import java.util.Optional;
  * without runtime errors. Instances are immutable singletons with reference equality.
  * Use {@code asEnum()} for switch expressions.
  */
+/**
+ * ConnectorSettingType
+ * 
+ * <p>The type of the setting. `copy` displays a server-derived value with a copy affordance and `info`
+ * displays guidance only. Neither accepts input.
+ */
 public class ConnectorSettingType {
 
     public static final ConnectorSettingType TEXT = new ConnectorSettingType("text");
@@ -34,6 +40,8 @@ public class ConnectorSettingType {
     public static final ConnectorSettingType TIME = new ConnectorSettingType("time");
     public static final ConnectorSettingType NUMBER = new ConnectorSettingType("number");
     public static final ConnectorSettingType PASSWORD = new ConnectorSettingType("password");
+    public static final ConnectorSettingType COPY = new ConnectorSettingType("copy");
+    public static final ConnectorSettingType INFO = new ConnectorSettingType("info");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -121,6 +129,8 @@ public class ConnectorSettingType {
         map.put("time", TIME);
         map.put("number", NUMBER);
         map.put("password", PASSWORD);
+        map.put("copy", COPY);
+        map.put("info", INFO);
         return map;
     }
 
@@ -140,6 +150,8 @@ public class ConnectorSettingType {
         map.put("time", ConnectorSettingTypeEnum.TIME);
         map.put("number", ConnectorSettingTypeEnum.NUMBER);
         map.put("password", ConnectorSettingTypeEnum.PASSWORD);
+        map.put("copy", ConnectorSettingTypeEnum.COPY);
+        map.put("info", ConnectorSettingTypeEnum.INFO);
         return map;
     }
     
@@ -159,7 +171,9 @@ public class ConnectorSettingType {
         DATE("date"),
         TIME("time"),
         NUMBER("number"),
-        PASSWORD("password"),;
+        PASSWORD("password"),
+        COPY("copy"),
+        INFO("info"),;
 
         private final String value;
 

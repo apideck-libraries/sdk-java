@@ -1,5 +1,7 @@
 # ConnectorSettingType
 
+The type of the setting. `copy` displays a server-derived value with a copy affordance and `info` displays guidance only. Neither accepts input.
+
 ## Example Usage
 
 ```java
@@ -30,3 +32,5 @@ ConnectorSettingType custom = ConnectorSettingType.of("custom_value");
 | `TIME`            | time              |
 | `NUMBER`          | number            |
 | `PASSWORD`        | password          |
+| `COPY`            | copy              |
+| `INFO`            | info              |

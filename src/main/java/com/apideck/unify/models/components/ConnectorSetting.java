@@ -27,7 +27,10 @@ public class ConnectorSetting {
     @JsonProperty("label")
     private Optional<String> label;
 
-
+    /**
+     * The type of the setting. `copy` displays a server-derived value with a copy affordance and `info`
+     * displays guidance only. Neither accepts input.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("type")
     private Optional<? extends ConnectorSettingType> type;
@@ -105,6 +108,10 @@ public class ConnectorSetting {
         return label;
     }
 
+    /**
+     * The type of the setting. `copy` displays a server-derived value with a copy affordance and `info`
+     * displays guidance only. Neither accepts input.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<ConnectorSettingType> type() {
@@ -178,6 +185,10 @@ public class ConnectorSetting {
         return this;
     }
 
+    /**
+     * The type of the setting. `copy` displays a server-derived value with a copy affordance and `info`
+     * displays guidance only. Neither accepts input.
+     */
     public ConnectorSetting withType(ConnectorSettingType type) {
         Utils.checkNotNull(type, "type");
         this.type = Optional.ofNullable(type);
@@ -185,6 +196,10 @@ public class ConnectorSetting {
     }
 
 
+    /**
+     * The type of the setting. `copy` displays a server-derived value with a copy affordance and `info`
+     * displays guidance only. Neither accepts input.
+     */
     public ConnectorSetting withType(Optional<? extends ConnectorSettingType> type) {
         Utils.checkNotNull(type, "type");
         this.type = type;
@@ -362,12 +377,20 @@ public class ConnectorSetting {
         }
 
 
+        /**
+         * The type of the setting. `copy` displays a server-derived value with a copy affordance and `info`
+         * displays guidance only. Neither accepts input.
+         */
         public Builder type(ConnectorSettingType type) {
             Utils.checkNotNull(type, "type");
             this.type = Optional.ofNullable(type);
             return this;
         }
 
+        /**
+         * The type of the setting. `copy` displays a server-derived value with a copy affordance and `info`
+         * displays guidance only. Neither accepts input.
+         */
         public Builder type(Optional<? extends ConnectorSettingType> type) {
             Utils.checkNotNull(type, "type");
             this.type = type;

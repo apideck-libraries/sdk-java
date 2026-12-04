@@ -32,6 +32,17 @@ public class LedgerAccountsFilter {
     private Optional<? extends Classification> classification;
 
     /**
+     * Filter by account type. Supported only on a subset of connectors (e.g. QuickBooks, Intuit Enterprise
+     * Suite); connectors that do not support it reject `filter[type]` with a `400
+     * UnsupportedFiltersError`.
+     * 
+     * <p>Returns only accounts whose `type` equals the value, so a type the connector never returns yields an
+     * empty list.
+     */
+    @SpeakeasyMetadata("queryParam:name=type")
+    private Optional<? extends LedgerAccountsFilterType> type;
+
+    /**
      * Filter by account status. Supported only on a subset of connectors (e.g. NetSuite); connectors that
      * do not support it reject `filter[status]` with a `400 UnsupportedFiltersError` — read the account's
      * `status` field in the response and filter client-side instead.
@@ -53,23 +64,26 @@ public class LedgerAccountsFilter {
             Optional<String> name,
             Optional<OffsetDateTime> updatedSince,
             Optional<? extends Classification> classification,
+            Optional<? extends LedgerAccountsFilterType> type,
             Optional<? extends LedgerAccountsFilterStatus> status,
             Optional<String> subsidiaryId) {
         Utils.checkNotNull(name, "name");
         Utils.checkNotNull(updatedSince, "updatedSince");
         Utils.checkNotNull(classification, "classification");
+        Utils.checkNotNull(type, "type");
         Utils.checkNotNull(status, "status");
         Utils.checkNotNull(subsidiaryId, "subsidiaryId");
         this.name = name;
         this.updatedSince = updatedSince;
         this.classification = classification;
+        this.type = type;
         this.status = status;
         this.subsidiaryId = subsidiaryId;
     }
     
     public LedgerAccountsFilter() {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -92,6 +106,20 @@ public class LedgerAccountsFilter {
     @JsonIgnore
     public Optional<Classification> classification() {
         return (Optional<Classification>) classification;
+    }
+
+    /**
+     * Filter by account type. Supported only on a subset of connectors (e.g. QuickBooks, Intuit Enterprise
+     * Suite); connectors that do not support it reject `filter[type]` with a `400
+     * UnsupportedFiltersError`.
+     * 
+     * <p>Returns only accounts whose `type` equals the value, so a type the connector never returns yields an
+     * empty list.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<LedgerAccountsFilterType> type() {
+        return (Optional<LedgerAccountsFilterType>) type;
     }
 
     /**
@@ -173,6 +201,35 @@ public class LedgerAccountsFilter {
     }
 
     /**
+     * Filter by account type. Supported only on a subset of connectors (e.g. QuickBooks, Intuit Enterprise
+     * Suite); connectors that do not support it reject `filter[type]` with a `400
+     * UnsupportedFiltersError`.
+     * 
+     * <p>Returns only accounts whose `type` equals the value, so a type the connector never returns yields an
+     * empty list.
+     */
+    public LedgerAccountsFilter withType(LedgerAccountsFilterType type) {
+        Utils.checkNotNull(type, "type");
+        this.type = Optional.ofNullable(type);
+        return this;
+    }
+
+
+    /**
+     * Filter by account type. Supported only on a subset of connectors (e.g. QuickBooks, Intuit Enterprise
+     * Suite); connectors that do not support it reject `filter[type]` with a `400
+     * UnsupportedFiltersError`.
+     * 
+     * <p>Returns only accounts whose `type` equals the value, so a type the connector never returns yields an
+     * empty list.
+     */
+    public LedgerAccountsFilter withType(Optional<? extends LedgerAccountsFilterType> type) {
+        Utils.checkNotNull(type, "type");
+        this.type = type;
+        return this;
+    }
+
+    /**
      * Filter by account status. Supported only on a subset of connectors (e.g. NetSuite); connectors that
      * do not support it reject `filter[status]` with a `400 UnsupportedFiltersError` — read the account's
      * `status` field in the response and filter client-side instead.
@@ -233,6 +290,7 @@ public class LedgerAccountsFilter {
             Utils.enhancedDeepEquals(this.name, other.name) &&
             Utils.enhancedDeepEquals(this.updatedSince, other.updatedSince) &&
             Utils.enhancedDeepEquals(this.classification, other.classification) &&
+            Utils.enhancedDeepEquals(this.type, other.type) &&
             Utils.enhancedDeepEquals(this.status, other.status) &&
             Utils.enhancedDeepEquals(this.subsidiaryId, other.subsidiaryId);
     }
@@ -241,7 +299,7 @@ public class LedgerAccountsFilter {
     public int hashCode() {
         return Utils.enhancedHash(
             name, updatedSince, classification,
-            status, subsidiaryId);
+            type, status, subsidiaryId);
     }
     
     @Override
@@ -250,6 +308,7 @@ public class LedgerAccountsFilter {
                 "name", name,
                 "updatedSince", updatedSince,
                 "classification", classification,
+                "type", type,
                 "status", status,
                 "subsidiaryId", subsidiaryId);
     }
@@ -262,6 +321,8 @@ public class LedgerAccountsFilter {
         private Optional<OffsetDateTime> updatedSince = Optional.empty();
 
         private Optional<? extends Classification> classification = Optional.empty();
+
+        private Optional<? extends LedgerAccountsFilterType> type = Optional.empty();
 
         private Optional<? extends LedgerAccountsFilterStatus> status = Optional.empty();
 
@@ -324,6 +385,35 @@ public class LedgerAccountsFilter {
 
 
         /**
+         * Filter by account type. Supported only on a subset of connectors (e.g. QuickBooks, Intuit Enterprise
+         * Suite); connectors that do not support it reject `filter[type]` with a `400
+         * UnsupportedFiltersError`.
+         * 
+         * <p>Returns only accounts whose `type` equals the value, so a type the connector never returns yields an
+         * empty list.
+         */
+        public Builder type(LedgerAccountsFilterType type) {
+            Utils.checkNotNull(type, "type");
+            this.type = Optional.ofNullable(type);
+            return this;
+        }
+
+        /**
+         * Filter by account type. Supported only on a subset of connectors (e.g. QuickBooks, Intuit Enterprise
+         * Suite); connectors that do not support it reject `filter[type]` with a `400
+         * UnsupportedFiltersError`.
+         * 
+         * <p>Returns only accounts whose `type` equals the value, so a type the connector never returns yields an
+         * empty list.
+         */
+        public Builder type(Optional<? extends LedgerAccountsFilterType> type) {
+            Utils.checkNotNull(type, "type");
+            this.type = type;
+            return this;
+        }
+
+
+        /**
          * Filter by account status. Supported only on a subset of connectors (e.g. NetSuite); connectors that
          * do not support it reject `filter[status]` with a `400 UnsupportedFiltersError` — read the account's
          * `status` field in the response and filter client-side instead.
@@ -374,7 +464,7 @@ public class LedgerAccountsFilter {
 
             return new LedgerAccountsFilter(
                 name, updatedSince, classification,
-                status, subsidiaryId);
+                type, status, subsidiaryId);
         }
 
     }

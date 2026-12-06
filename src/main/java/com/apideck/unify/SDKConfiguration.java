@@ -21,8 +21,8 @@ import java.util.concurrent.ScheduledExecutorService;
 public class SDKConfiguration {
 
     private static final String LANGUAGE = "java";
-    public static final String OPENAPI_DOC_VERSION = "10.103.1";
-    public static final String SDK_VERSION = "0.65.0";
+    public static final String OPENAPI_DOC_VERSION = "10.103.3";
+    public static final String SDK_VERSION = "0.65.1";
     public static final String GEN_VERSION = "2.969.7";
     private static final String BASE_PACKAGE = "com.apideck.unify";
     public static final String USER_AGENT = 

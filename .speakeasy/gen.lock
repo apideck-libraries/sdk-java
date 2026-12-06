@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 38254260-287a-40b6-9ac5-c2fcb654c9cc
 management:
-  docChecksum: f5348fe6cabea7bc53d9762a4a367d18
-  docVersion: 10.103.1
+  docChecksum: 52445367d5cc6155ea510270567526f2
+  docVersion: 10.103.3
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.65.0
-  configChecksum: af79d081dcab8fde75a68922cba34a60
+  releaseVersion: 0.65.1
+  configChecksum: 1c9b521269afe034ba5c2b719977dbd6
   repoURL: https://github.com/apideck-libraries/sdk-java.git
   installationURL: https://github.com/apideck-libraries/sdk-java
   published: true
 persistentEdits:
-  generation_id: a59ccc06-e086-4cc0-9f35-6f73a095c14a
-  pristine_commit_hash: 5833cbc69d6b170b5d9592c74a6a248b34126f92
-  pristine_tree_hash: 66eefcdf5b927b00ea08bdd50dc617a7eac251f7
+  generation_id: 840a5544-64e4-45b1-9ab9-eb2c0ea40c33
+  pristine_commit_hash: fa54fc96ce1d9772891a6d37f31c1562f27b24ad
+  pristine_tree_hash: 8277e0a57b52d4fe9140f9014353d50e162e60c4
 features:
   java:
     acceptHeaders: 2.81.2
@@ -8401,8 +8401,8 @@ trackedFiles:
     pristine_git_object: c755c6aa377f358344e761e9cc3e7b67bc1fb479
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:b6f997da15513a0ff940e701b212c0b31e43cbbe
-    pristine_git_object: c732b4c2b8b4fbbf87d72174dbdfa527f0fa483f
+    last_write_checksum: sha1:dc82ab1060052827605cacb7da8f6af45c070902
+    pristine_git_object: e481463aa7cda97f9c3008b29b9f04375d5bf322
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -9269,8 +9269,8 @@ trackedFiles:
     pristine_git_object: 7296db7ebcdcff7ee348d1f993fc4aa2a7e6c145
   src/main/java/com/apideck/unify/SDKConfiguration.java:
     id: a2b330a87142
-    last_write_checksum: sha1:2e06e460fcbfff12ca016caea2e9511eee915036
-    pristine_git_object: 6f258a79e136c933ab923e60f7751e12abeb7d43
+    last_write_checksum: sha1:3a6c7566aa6570fcd268b418c11b33bd06244d8f
+    pristine_git_object: 6c45603e605245830a46f81df3fde2971f98f6c2
   src/main/java/com/apideck/unify/SalesOrders.java:
     id: 065b0fd99f1f
     last_write_checksum: sha1:263495ead26adefc6a55b3380563b052158968b0
@@ -42146,7 +42146,6 @@ examples:
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestHeadersValidationError", "message": "Invalid Params", "detail": "Missing Header: x-apideck-consumer-id", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Java SDK Changes:\n* `apideck.accounting.ledgerAccounts.list()`: \n  *  `request.filter` **Changed**\n* `apideck.connector.connectors.list()`:  `response.data[].settings[].type` **Changed**\n* `apideck.connector.connectors.get()`:  `response.data.settings[].type` **Changed**\n* `apideck.webhook.webhooks.list()`:  `response.data[].events[]` **Changed**\n* `apideck.webhook.webhooks.create()`: \n  *  `request.createWebhookRequest.events[]` **Changed**\n  *  `response.data.events[]` **Changed**\n* `apideck.webhook.webhooks.get()`:  `response.data.events[]` **Changed**\n* `apideck.webhook.webhooks.update()`: \n  *  `request.updateWebhookRequest.events[]` **Changed**\n  *  `response.data.events[]` **Changed**\n* `apideck.webhook.webhooks.delete()`:  `response.data.events[]` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md

@@ -1373,6 +1373,18 @@ public class Application {
 ```
 <!-- End Server Selection [server] -->
 
+### Use the US region
+
+Apideck Unify is also available in the US region at `https://unify-us.apideck.com`. To send requests to the US region, set `.serverURL()` to this URL when you initialize the SDK client:
+```java
+Apideck sdk = Apideck.builder()
+        .serverURL("https://unify-us.apideck.com")
+        .consumerId("test-consumer")
+        .appId("dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX")
+        .apiKey(System.getenv().getOrDefault("API_KEY", ""))
+    .build();
+```
+
 <!-- Start Asynchronous Support [async-support] -->
 ## Asynchronous Support
 

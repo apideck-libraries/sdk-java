@@ -1385,6 +1385,14 @@ Apideck sdk = Apideck.builder()
     .build();
 ```
 
+File upload operations use a separate server. In the US region, the upload server is `https://upload-us.apideck.com`. To upload files in the US region, set the `.serverURL()` method on the operation builder:
+```java
+AccountingAttachmentsUploadResponse res = sdk.accounting().attachments().upload()
+        .request(req)
+        .serverURL("https://upload-us.apideck.com")
+        .call();
+```
+
 <!-- Start Asynchronous Support [async-support] -->
 ## Asynchronous Support
 

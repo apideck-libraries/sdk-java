@@ -21,9 +21,9 @@ import java.util.concurrent.ScheduledExecutorService;
 public class SDKConfiguration {
 
     private static final String LANGUAGE = "java";
-    public static final String OPENAPI_DOC_VERSION = "10.105.0";
-    public static final String SDK_VERSION = "0.66.0";
-    public static final String GEN_VERSION = "2.969.7";
+    public static final String OPENAPI_DOC_VERSION = "10.106.0";
+    public static final String SDK_VERSION = "0.67.0";
+    public static final String GEN_VERSION = "2.970.0";
     private static final String BASE_PACKAGE = "com.apideck.unify";
     public static final String USER_AGENT = 
             String.format("speakeasy-sdk/%s %s %s %s %s",

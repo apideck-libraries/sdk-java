@@ -51,7 +51,7 @@ The samples below show how a published SDK artifact is used:
 
 Gradle:
 ```groovy
-implementation 'com.apideck:unify:0.66.0'
+implementation 'com.apideck:unify:0.67.0'
 ```
 
 Maven:
@@ -59,7 +59,7 @@ Maven:
 <dependency>
     <groupId>com.apideck</groupId>
     <artifactId>unify</artifactId>
-    <version>0.66.0</version>
+    <version>0.67.0</version>
 </dependency>
 ```
 
@@ -1288,9 +1288,18 @@ many more subclasses in the JDK platform).
 <!-- Start Server Selection [server] -->
 ## Server Selection
 
-### Override Server URL Per-Client
+### Select Server by Index
 
-The default server can be overridden globally using the `.serverURL(String serverUrl)` builder method when initializing the SDK client instance. For example:
+You can override the default server globally using the `.serverIndex(int serverIdx)` builder method when initializing the SDK client instance. The selected server will then be used as the default on the operations that use it. This table lists the indexes associated with the available servers:
+
+| #   | Server                         | Description |
+| --- | ------------------------------ | ----------- |
+| 0   | `https://unify.apideck.com`    | EU          |
+| 1   | `https://unify-eu.apideck.com` | EU          |
+| 2   | `https://unify-us.apideck.com` | US          |
+
+#### Example
+
 ```java
 package hello.world;
 
@@ -1307,7 +1316,58 @@ public class Application {
     public static void main(String[] args) throws Exception {
 
         Apideck sdk = Apideck.builder()
-                .serverURL("https://unify.apideck.com")
+                .serverIndex(0)
+                .consumerId("test-consumer")
+                .appId("dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX")
+                .apiKey(System.getenv().getOrDefault("API_KEY", ""))
+            .build();
+
+        AccountingTaxRatesAllRequest req = AccountingTaxRatesAllRequest.builder()
+                .serviceId("salesforce")
+                .companyId("12345")
+                .filter(TaxRatesFilter.builder()
+                    .assets(true)
+                    .equity(true)
+                    .expenses(true)
+                    .liabilities(true)
+                    .revenue(true)
+                    .build())
+                .passThrough(Map.ofEntries(
+                    Map.entry("search", "San Francisco")))
+                .fields("id,updated_at")
+                .build();
+
+
+        sdk.accounting().taxRates().list()
+                .callAsStream()
+                .forEach((AccountingTaxRatesAllResponse item) -> {
+                   // handle page
+                });
+
+    }
+}
+```
+
+### Override Server URL Per-Client
+
+The default server can also be overridden globally using the `.serverURL(String serverUrl)` builder method when initializing the SDK client instance. For example:
+```java
+package hello.world;
+
+import com.apideck.unify.Apideck;
+import com.apideck.unify.models.components.TaxRatesFilter;
+import com.apideck.unify.models.errors.*;
+import com.apideck.unify.models.operations.AccountingTaxRatesAllRequest;
+import com.apideck.unify.models.operations.AccountingTaxRatesAllResponse;
+import java.lang.Exception;
+import java.util.Map;
+
+public class Application {
+
+    public static void main(String[] args) throws Exception {
+
+        Apideck sdk = Apideck.builder()
+                .serverURL("https://unify-us.apideck.com")
                 .consumerId("test-consumer")
                 .appId("dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX")
                 .apiKey(System.getenv().getOrDefault("API_KEY", ""))

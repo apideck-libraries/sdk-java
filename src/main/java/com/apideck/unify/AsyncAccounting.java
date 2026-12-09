@@ -52,6 +52,7 @@ public class AsyncAccounting {
     private final AsyncExpenseCategories expenseCategories;
     private final AsyncPaymentMethods paymentMethods;
     private final AsyncExpenseReports expenseReports;
+    private final AsyncTimeEntries timeEntries;
     private final Accounting syncSDK;
 
     AsyncAccounting(Accounting syncSDK, SDKConfiguration sdkConfiguration) {
@@ -99,6 +100,7 @@ public class AsyncAccounting {
         this.expenseCategories = new AsyncExpenseCategories(syncSDK.expenseCategories(), this.sdkConfiguration);
         this.paymentMethods = new AsyncPaymentMethods(syncSDK.paymentMethods(), this.sdkConfiguration);
         this.expenseReports = new AsyncExpenseReports(syncSDK.expenseReports(), this.sdkConfiguration);
+        this.timeEntries = new AsyncTimeEntries(syncSDK.timeEntries(), this.sdkConfiguration);
         this.syncSDK = syncSDK;
     }
 
@@ -272,6 +274,10 @@ public class AsyncAccounting {
 
     public final AsyncExpenseReports expenseReports() {
         return expenseReports;
+    }
+
+    public final AsyncTimeEntries timeEntries() {
+        return timeEntries;
     }
 
     /**

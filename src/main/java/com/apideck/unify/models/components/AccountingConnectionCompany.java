@@ -6,9 +6,12 @@ package com.apideck.unify.models.components;
 import com.apideck.unify.utils.Utils;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.lang.Override;
 import java.lang.String;
+import java.util.Optional;
 
 /**
  * AccountingConnectionCompany
@@ -21,23 +24,29 @@ public class AccountingConnectionCompany {
      * Unique identifier for the company in the downstream system. Use this value in the
      * x-apideck-company-id header to scope requests to this company.
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("id")
-    private String id;
+    private Optional<String> id;
 
     /**
      * Display name of the company
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("name")
-    private String name;
+    private Optional<String> name;
 
     @JsonCreator
     public AccountingConnectionCompany(
-            @JsonProperty("id") String id,
-            @JsonProperty("name") String name) {
+            @JsonProperty("id") Optional<String> id,
+            @JsonProperty("name") Optional<String> name) {
         Utils.checkNotNull(id, "id");
         Utils.checkNotNull(name, "name");
         this.id = id;
         this.name = name;
+    }
+    
+    public AccountingConnectionCompany() {
+        this(Optional.empty(), Optional.empty());
     }
 
     /**
@@ -45,7 +54,7 @@ public class AccountingConnectionCompany {
      * x-apideck-company-id header to scope requests to this company.
      */
     @JsonIgnore
-    public String id() {
+    public Optional<String> id() {
         return id;
     }
 
@@ -53,7 +62,7 @@ public class AccountingConnectionCompany {
      * Display name of the company
      */
     @JsonIgnore
-    public String name() {
+    public Optional<String> name() {
         return name;
     }
 
@@ -68,6 +77,17 @@ public class AccountingConnectionCompany {
      */
     public AccountingConnectionCompany withId(String id) {
         Utils.checkNotNull(id, "id");
+        this.id = Optional.ofNullable(id);
+        return this;
+    }
+
+
+    /**
+     * Unique identifier for the company in the downstream system. Use this value in the
+     * x-apideck-company-id header to scope requests to this company.
+     */
+    public AccountingConnectionCompany withId(Optional<String> id) {
+        Utils.checkNotNull(id, "id");
         this.id = id;
         return this;
     }
@@ -76,6 +96,16 @@ public class AccountingConnectionCompany {
      * Display name of the company
      */
     public AccountingConnectionCompany withName(String name) {
+        Utils.checkNotNull(name, "name");
+        this.name = Optional.ofNullable(name);
+        return this;
+    }
+
+
+    /**
+     * Display name of the company
+     */
+    public AccountingConnectionCompany withName(Optional<String> name) {
         Utils.checkNotNull(name, "name");
         this.name = name;
         return this;
@@ -111,9 +141,9 @@ public class AccountingConnectionCompany {
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private String id;
+        private Optional<String> id = Optional.empty();
 
-        private String name;
+        private Optional<String> name = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -126,6 +156,16 @@ public class AccountingConnectionCompany {
          */
         public Builder id(String id) {
             Utils.checkNotNull(id, "id");
+            this.id = Optional.ofNullable(id);
+            return this;
+        }
+
+        /**
+         * Unique identifier for the company in the downstream system. Use this value in the
+         * x-apideck-company-id header to scope requests to this company.
+         */
+        public Builder id(Optional<String> id) {
+            Utils.checkNotNull(id, "id");
             this.id = id;
             return this;
         }
@@ -135,6 +175,15 @@ public class AccountingConnectionCompany {
          * Display name of the company
          */
         public Builder name(String name) {
+            Utils.checkNotNull(name, "name");
+            this.name = Optional.ofNullable(name);
+            return this;
+        }
+
+        /**
+         * Display name of the company
+         */
+        public Builder name(Optional<String> name) {
             Utils.checkNotNull(name, "name");
             this.name = name;
             return this;

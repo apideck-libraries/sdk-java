@@ -47,9 +47,9 @@ public class GeneralLedgerTransactionLineItem {
      * Side of the entry. Redundant with the sign of net_amount but exposed as an explicit flag for
      * filtering convenience.
      */
-    @JsonInclude(Include.ALWAYS)
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("type")
-    private Optional<? extends GeneralLedgerTransactionLineItemType> type;
+    private JsonNullable<? extends GeneralLedgerTransactionLineItemType> type;
 
     /**
      * Tax embedded in the line. In GL views this is typically 0 or null because tax has its own dedicated
@@ -73,9 +73,9 @@ public class GeneralLedgerTransactionLineItem {
     private JsonNullable<? extends List<LinkedTrackingCategory>> trackingCategories;
 
 
-    @JsonInclude(Include.ALWAYS)
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("ledger_account")
-    private Optional<? extends LinkedLedgerAccount> ledgerAccount;
+    private JsonNullable<? extends LinkedLedgerAccount> ledgerAccount;
 
     /**
      * Line number of the resource
@@ -89,11 +89,11 @@ public class GeneralLedgerTransactionLineItem {
             @JsonProperty("id") Optional<String> id,
             @JsonProperty("description") JsonNullable<String> description,
             @JsonProperty("net_amount") JsonNullable<Double> netAmount,
-            @JsonProperty("type") Optional<? extends GeneralLedgerTransactionLineItemType> type,
+            @JsonProperty("type") JsonNullable<? extends GeneralLedgerTransactionLineItemType> type,
             @JsonProperty("tax_amount") JsonNullable<Double> taxAmount,
             @JsonProperty("tax_rate") Optional<? extends LinkedTaxRate> taxRate,
             @JsonProperty("tracking_categories") JsonNullable<? extends List<LinkedTrackingCategory>> trackingCategories,
-            @JsonProperty("ledger_account") Optional<? extends LinkedLedgerAccount> ledgerAccount,
+            @JsonProperty("ledger_account") JsonNullable<? extends LinkedLedgerAccount> ledgerAccount,
             @JsonProperty("line_number") JsonNullable<Long> lineNumber) {
         Utils.checkNotNull(id, "id");
         Utils.checkNotNull(description, "description");
@@ -117,8 +117,8 @@ public class GeneralLedgerTransactionLineItem {
     
     public GeneralLedgerTransactionLineItem() {
         this(Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
-            Optional.empty(), JsonNullable.undefined(), Optional.empty(),
-            JsonNullable.undefined(), Optional.empty(), JsonNullable.undefined());
+            JsonNullable.undefined(), JsonNullable.undefined(), Optional.empty(),
+            JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined());
     }
 
     /**
@@ -153,8 +153,8 @@ public class GeneralLedgerTransactionLineItem {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<GeneralLedgerTransactionLineItemType> type() {
-        return (Optional<GeneralLedgerTransactionLineItemType>) type;
+    public JsonNullable<GeneralLedgerTransactionLineItemType> type() {
+        return (JsonNullable<GeneralLedgerTransactionLineItemType>) type;
     }
 
     /**
@@ -184,8 +184,8 @@ public class GeneralLedgerTransactionLineItem {
 
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<LinkedLedgerAccount> ledgerAccount() {
-        return (Optional<LinkedLedgerAccount>) ledgerAccount;
+    public JsonNullable<LinkedLedgerAccount> ledgerAccount() {
+        return (JsonNullable<LinkedLedgerAccount>) ledgerAccount;
     }
 
     /**
@@ -266,16 +266,15 @@ public class GeneralLedgerTransactionLineItem {
      */
     public GeneralLedgerTransactionLineItem withType(GeneralLedgerTransactionLineItemType type) {
         Utils.checkNotNull(type, "type");
-        this.type = Optional.ofNullable(type);
+        this.type = JsonNullable.of(type);
         return this;
     }
-
 
     /**
      * Side of the entry. Redundant with the sign of net_amount but exposed as an explicit flag for
      * filtering convenience.
      */
-    public GeneralLedgerTransactionLineItem withType(Optional<? extends GeneralLedgerTransactionLineItemType> type) {
+    public GeneralLedgerTransactionLineItem withType(JsonNullable<? extends GeneralLedgerTransactionLineItemType> type) {
         Utils.checkNotNull(type, "type");
         this.type = type;
         return this;
@@ -336,12 +335,11 @@ public class GeneralLedgerTransactionLineItem {
 
     public GeneralLedgerTransactionLineItem withLedgerAccount(LinkedLedgerAccount ledgerAccount) {
         Utils.checkNotNull(ledgerAccount, "ledgerAccount");
-        this.ledgerAccount = Optional.ofNullable(ledgerAccount);
+        this.ledgerAccount = JsonNullable.of(ledgerAccount);
         return this;
     }
 
-
-    public GeneralLedgerTransactionLineItem withLedgerAccount(Optional<? extends LinkedLedgerAccount> ledgerAccount) {
+    public GeneralLedgerTransactionLineItem withLedgerAccount(JsonNullable<? extends LinkedLedgerAccount> ledgerAccount) {
         Utils.checkNotNull(ledgerAccount, "ledgerAccount");
         this.ledgerAccount = ledgerAccount;
         return this;
@@ -417,7 +415,7 @@ public class GeneralLedgerTransactionLineItem {
 
         private JsonNullable<Double> netAmount = JsonNullable.undefined();
 
-        private Optional<? extends GeneralLedgerTransactionLineItemType> type = Optional.empty();
+        private JsonNullable<? extends GeneralLedgerTransactionLineItemType> type = JsonNullable.undefined();
 
         private JsonNullable<Double> taxAmount = JsonNullable.undefined();
 
@@ -425,7 +423,7 @@ public class GeneralLedgerTransactionLineItem {
 
         private JsonNullable<? extends List<LinkedTrackingCategory>> trackingCategories = JsonNullable.undefined();
 
-        private Optional<? extends LinkedLedgerAccount> ledgerAccount = Optional.empty();
+        private JsonNullable<? extends LinkedLedgerAccount> ledgerAccount = JsonNullable.undefined();
 
         private JsonNullable<Long> lineNumber = JsonNullable.undefined();
 
@@ -501,7 +499,7 @@ public class GeneralLedgerTransactionLineItem {
          */
         public Builder type(GeneralLedgerTransactionLineItemType type) {
             Utils.checkNotNull(type, "type");
-            this.type = Optional.ofNullable(type);
+            this.type = JsonNullable.of(type);
             return this;
         }
 
@@ -509,7 +507,7 @@ public class GeneralLedgerTransactionLineItem {
          * Side of the entry. Redundant with the sign of net_amount but exposed as an explicit flag for
          * filtering convenience.
          */
-        public Builder type(Optional<? extends GeneralLedgerTransactionLineItemType> type) {
+        public Builder type(JsonNullable<? extends GeneralLedgerTransactionLineItemType> type) {
             Utils.checkNotNull(type, "type");
             this.type = type;
             return this;
@@ -573,11 +571,11 @@ public class GeneralLedgerTransactionLineItem {
 
         public Builder ledgerAccount(LinkedLedgerAccount ledgerAccount) {
             Utils.checkNotNull(ledgerAccount, "ledgerAccount");
-            this.ledgerAccount = Optional.ofNullable(ledgerAccount);
+            this.ledgerAccount = JsonNullable.of(ledgerAccount);
             return this;
         }
 
-        public Builder ledgerAccount(Optional<? extends LinkedLedgerAccount> ledgerAccount) {
+        public Builder ledgerAccount(JsonNullable<? extends LinkedLedgerAccount> ledgerAccount) {
             Utils.checkNotNull(ledgerAccount, "ledgerAccount");
             this.ledgerAccount = ledgerAccount;
             return this;

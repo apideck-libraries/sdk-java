@@ -39,9 +39,9 @@ public class GeneralLedgerTransaction {
      * single-record endpoint strips `SourceType` for every record; certain historical records also omit
      * it). To recover a populated value, query the list endpoint.
      */
-    @JsonInclude(Include.ALWAYS)
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("source_type")
-    private Optional<? extends GeneralLedgerTransactionSourceType> sourceType;
+    private JsonNullable<? extends GeneralLedgerTransactionSourceType> sourceType;
 
     /**
      * Identifier of the originating document in the vendor system. For example, when source_type is
@@ -104,8 +104,9 @@ public class GeneralLedgerTransaction {
      * Lines of the transaction. Each line affects one ledger account with either a debit or a credit. The
      * signed sum of net_amount across all lines must equal zero (double-entry invariant).
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("line_items")
-    private List<GeneralLedgerTransactionLineItem> lineItems;
+    private Optional<? extends List<GeneralLedgerTransactionLineItem>> lineItems;
 
 
     @JsonInclude(Include.NON_ABSENT)
@@ -158,7 +159,7 @@ public class GeneralLedgerTransaction {
     @JsonCreator
     public GeneralLedgerTransaction(
             @JsonProperty("id") Optional<String> id,
-            @JsonProperty("source_type") Optional<? extends GeneralLedgerTransactionSourceType> sourceType,
+            @JsonProperty("source_type") JsonNullable<? extends GeneralLedgerTransactionSourceType> sourceType,
             @JsonProperty("source_id") JsonNullable<String> sourceId,
             @JsonProperty("posted_at") Optional<OffsetDateTime> postedAt,
             @JsonProperty("reference") JsonNullable<String> reference,
@@ -166,7 +167,7 @@ public class GeneralLedgerTransaction {
             @JsonProperty("currency") JsonNullable<? extends Currency> currency,
             @JsonProperty("currency_rate") JsonNullable<Double> currencyRate,
             @JsonProperty("memo") JsonNullable<String> memo,
-            @JsonProperty("line_items") List<GeneralLedgerTransactionLineItem> lineItems,
+            @JsonProperty("line_items") Optional<? extends List<GeneralLedgerTransactionLineItem>> lineItems,
             @JsonProperty("custom_fields") Optional<? extends List<CustomField>> customFields,
             @JsonProperty("updated_by") JsonNullable<String> updatedBy,
             @JsonProperty("created_by") JsonNullable<String> createdBy,
@@ -210,12 +211,11 @@ public class GeneralLedgerTransaction {
         this.passThrough = passThrough;
     }
     
-    public GeneralLedgerTransaction(
-            List<GeneralLedgerTransactionLineItem> lineItems) {
-        this(Optional.empty(), Optional.empty(), JsonNullable.undefined(),
+    public GeneralLedgerTransaction() {
+        this(Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
             Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
-            lineItems, Optional.empty(), JsonNullable.undefined(),
+            Optional.empty(), Optional.empty(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), Optional.empty());
     }
@@ -240,8 +240,8 @@ public class GeneralLedgerTransaction {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<GeneralLedgerTransactionSourceType> sourceType() {
-        return (Optional<GeneralLedgerTransactionSourceType>) sourceType;
+    public JsonNullable<GeneralLedgerTransactionSourceType> sourceType() {
+        return (JsonNullable<GeneralLedgerTransactionSourceType>) sourceType;
     }
 
     /**
@@ -313,9 +313,10 @@ public class GeneralLedgerTransaction {
      * Lines of the transaction. Each line affects one ledger account with either a debit or a credit. The
      * signed sum of net_amount across all lines must equal zero (double-entry invariant).
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public List<GeneralLedgerTransactionLineItem> lineItems() {
-        return lineItems;
+    public Optional<List<GeneralLedgerTransactionLineItem>> lineItems() {
+        return (Optional<List<GeneralLedgerTransactionLineItem>>) lineItems;
     }
 
     @SuppressWarnings("unchecked")
@@ -411,10 +412,9 @@ public class GeneralLedgerTransaction {
      */
     public GeneralLedgerTransaction withSourceType(GeneralLedgerTransactionSourceType sourceType) {
         Utils.checkNotNull(sourceType, "sourceType");
-        this.sourceType = Optional.ofNullable(sourceType);
+        this.sourceType = JsonNullable.of(sourceType);
         return this;
     }
-
 
     /**
      * The originating transaction type that produced this posting in the general ledger. Discriminates
@@ -426,7 +426,7 @@ public class GeneralLedgerTransaction {
      * single-record endpoint strips `SourceType` for every record; certain historical records also omit
      * it). To recover a populated value, query the list endpoint.
      */
-    public GeneralLedgerTransaction withSourceType(Optional<? extends GeneralLedgerTransactionSourceType> sourceType) {
+    public GeneralLedgerTransaction withSourceType(JsonNullable<? extends GeneralLedgerTransactionSourceType> sourceType) {
         Utils.checkNotNull(sourceType, "sourceType");
         this.sourceType = sourceType;
         return this;
@@ -580,6 +580,17 @@ public class GeneralLedgerTransaction {
      * signed sum of net_amount across all lines must equal zero (double-entry invariant).
      */
     public GeneralLedgerTransaction withLineItems(List<GeneralLedgerTransactionLineItem> lineItems) {
+        Utils.checkNotNull(lineItems, "lineItems");
+        this.lineItems = Optional.ofNullable(lineItems);
+        return this;
+    }
+
+
+    /**
+     * Lines of the transaction. Each line affects one ledger account with either a debit or a credit. The
+     * signed sum of net_amount across all lines must equal zero (double-entry invariant).
+     */
+    public GeneralLedgerTransaction withLineItems(Optional<? extends List<GeneralLedgerTransactionLineItem>> lineItems) {
         Utils.checkNotNull(lineItems, "lineItems");
         this.lineItems = lineItems;
         return this;
@@ -776,7 +787,7 @@ public class GeneralLedgerTransaction {
 
         private Optional<String> id = Optional.empty();
 
-        private Optional<? extends GeneralLedgerTransactionSourceType> sourceType = Optional.empty();
+        private JsonNullable<? extends GeneralLedgerTransactionSourceType> sourceType = JsonNullable.undefined();
 
         private JsonNullable<String> sourceId = JsonNullable.undefined();
 
@@ -792,7 +803,7 @@ public class GeneralLedgerTransaction {
 
         private JsonNullable<String> memo = JsonNullable.undefined();
 
-        private List<GeneralLedgerTransactionLineItem> lineItems;
+        private Optional<? extends List<GeneralLedgerTransactionLineItem>> lineItems = Optional.empty();
 
         private Optional<? extends List<CustomField>> customFields = Optional.empty();
 
@@ -844,7 +855,7 @@ public class GeneralLedgerTransaction {
          */
         public Builder sourceType(GeneralLedgerTransactionSourceType sourceType) {
             Utils.checkNotNull(sourceType, "sourceType");
-            this.sourceType = Optional.ofNullable(sourceType);
+            this.sourceType = JsonNullable.of(sourceType);
             return this;
         }
 
@@ -858,7 +869,7 @@ public class GeneralLedgerTransaction {
          * single-record endpoint strips `SourceType` for every record; certain historical records also omit
          * it). To recover a populated value, query the list endpoint.
          */
-        public Builder sourceType(Optional<? extends GeneralLedgerTransactionSourceType> sourceType) {
+        public Builder sourceType(JsonNullable<? extends GeneralLedgerTransactionSourceType> sourceType) {
             Utils.checkNotNull(sourceType, "sourceType");
             this.sourceType = sourceType;
             return this;
@@ -1019,6 +1030,16 @@ public class GeneralLedgerTransaction {
          * signed sum of net_amount across all lines must equal zero (double-entry invariant).
          */
         public Builder lineItems(List<GeneralLedgerTransactionLineItem> lineItems) {
+            Utils.checkNotNull(lineItems, "lineItems");
+            this.lineItems = Optional.ofNullable(lineItems);
+            return this;
+        }
+
+        /**
+         * Lines of the transaction. Each line affects one ledger account with either a debit or a credit. The
+         * signed sum of net_amount across all lines must equal zero (double-entry invariant).
+         */
+        public Builder lineItems(Optional<? extends List<GeneralLedgerTransactionLineItem>> lineItems) {
             Utils.checkNotNull(lineItems, "lineItems");
             this.lineItems = lineItems;
             return this;

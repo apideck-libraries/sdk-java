@@ -29,8 +29,9 @@ public class ProfitAndLoss {
     /**
      * The name of the report
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("report_name")
-    private String reportName;
+    private Optional<String> reportName;
 
     /**
      * The start date of the report
@@ -57,8 +58,9 @@ public class ProfitAndLoss {
     /**
      * The operating income accounts
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("income")
-    private Income income;
+    private Optional<? extends Income> income;
 
     /**
      * The cost of goods sold accounts
@@ -70,8 +72,9 @@ public class ProfitAndLoss {
     /**
      * The operating expenses accounts
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("expenses")
-    private Expenses expenses;
+    private Optional<? extends Expenses> expenses;
 
     /**
      * The other income accounts
@@ -126,13 +129,13 @@ public class ProfitAndLoss {
     @JsonCreator
     public ProfitAndLoss(
             @JsonProperty("id") Optional<String> id,
-            @JsonProperty("report_name") String reportName,
+            @JsonProperty("report_name") Optional<String> reportName,
             @JsonProperty("start_date") Optional<String> startDate,
             @JsonProperty("end_date") Optional<String> endDate,
             @JsonProperty("currency") JsonNullable<? extends Currency> currency,
-            @JsonProperty("income") Income income,
+            @JsonProperty("income") Optional<? extends Income> income,
             @JsonProperty("cost_of_goods_sold") Optional<? extends CostOfGoodsSold> costOfGoodsSold,
-            @JsonProperty("expenses") Expenses expenses,
+            @JsonProperty("expenses") Optional<? extends Expenses> expenses,
             @JsonProperty("other_income") Optional<? extends OtherIncome> otherIncome,
             @JsonProperty("other_expenses") Optional<? extends OtherExpenses> otherExpenses,
             @JsonProperty("uncategorized_accounts") Optional<? extends UncategorizedAccounts> uncategorizedAccounts,
@@ -175,13 +178,10 @@ public class ProfitAndLoss {
         this.customer = customer;
     }
     
-    public ProfitAndLoss(
-            String reportName,
-            Income income,
-            Expenses expenses) {
-        this(Optional.empty(), reportName, Optional.empty(),
-            Optional.empty(), JsonNullable.undefined(), income,
-            Optional.empty(), expenses, Optional.empty(),
+    public ProfitAndLoss() {
+        this(Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty(), JsonNullable.undefined(), Optional.empty(),
+            Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), JsonNullable.undefined(),
             Optional.empty());
@@ -199,7 +199,7 @@ public class ProfitAndLoss {
      * The name of the report
      */
     @JsonIgnore
-    public String reportName() {
+    public Optional<String> reportName() {
         return reportName;
     }
 
@@ -232,9 +232,10 @@ public class ProfitAndLoss {
     /**
      * The operating income accounts
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Income income() {
-        return income;
+    public Optional<Income> income() {
+        return (Optional<Income>) income;
     }
 
     /**
@@ -249,9 +250,10 @@ public class ProfitAndLoss {
     /**
      * The operating expenses accounts
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Expenses expenses() {
-        return expenses;
+    public Optional<Expenses> expenses() {
+        return (Optional<Expenses>) expenses;
     }
 
     /**
@@ -345,6 +347,16 @@ public class ProfitAndLoss {
      */
     public ProfitAndLoss withReportName(String reportName) {
         Utils.checkNotNull(reportName, "reportName");
+        this.reportName = Optional.ofNullable(reportName);
+        return this;
+    }
+
+
+    /**
+     * The name of the report
+     */
+    public ProfitAndLoss withReportName(Optional<String> reportName) {
+        Utils.checkNotNull(reportName, "reportName");
         this.reportName = reportName;
         return this;
     }
@@ -412,6 +424,16 @@ public class ProfitAndLoss {
      */
     public ProfitAndLoss withIncome(Income income) {
         Utils.checkNotNull(income, "income");
+        this.income = Optional.ofNullable(income);
+        return this;
+    }
+
+
+    /**
+     * The operating income accounts
+     */
+    public ProfitAndLoss withIncome(Optional<? extends Income> income) {
+        Utils.checkNotNull(income, "income");
         this.income = income;
         return this;
     }
@@ -439,6 +461,16 @@ public class ProfitAndLoss {
      * The operating expenses accounts
      */
     public ProfitAndLoss withExpenses(Expenses expenses) {
+        Utils.checkNotNull(expenses, "expenses");
+        this.expenses = Optional.ofNullable(expenses);
+        return this;
+    }
+
+
+    /**
+     * The operating expenses accounts
+     */
+    public ProfitAndLoss withExpenses(Optional<? extends Expenses> expenses) {
         Utils.checkNotNull(expenses, "expenses");
         this.expenses = expenses;
         return this;
@@ -642,7 +674,7 @@ public class ProfitAndLoss {
 
         private Optional<String> id = Optional.empty();
 
-        private String reportName;
+        private Optional<String> reportName = Optional.empty();
 
         private Optional<String> startDate = Optional.empty();
 
@@ -650,11 +682,11 @@ public class ProfitAndLoss {
 
         private JsonNullable<? extends Currency> currency = JsonNullable.undefined();
 
-        private Income income;
+        private Optional<? extends Income> income = Optional.empty();
 
         private Optional<? extends CostOfGoodsSold> costOfGoodsSold = Optional.empty();
 
-        private Expenses expenses;
+        private Optional<? extends Expenses> expenses = Optional.empty();
 
         private Optional<? extends OtherIncome> otherIncome = Optional.empty();
 
@@ -700,6 +732,15 @@ public class ProfitAndLoss {
          * The name of the report
          */
         public Builder reportName(String reportName) {
+            Utils.checkNotNull(reportName, "reportName");
+            this.reportName = Optional.ofNullable(reportName);
+            return this;
+        }
+
+        /**
+         * The name of the report
+         */
+        public Builder reportName(Optional<String> reportName) {
             Utils.checkNotNull(reportName, "reportName");
             this.reportName = reportName;
             return this;
@@ -770,6 +811,15 @@ public class ProfitAndLoss {
          */
         public Builder income(Income income) {
             Utils.checkNotNull(income, "income");
+            this.income = Optional.ofNullable(income);
+            return this;
+        }
+
+        /**
+         * The operating income accounts
+         */
+        public Builder income(Optional<? extends Income> income) {
+            Utils.checkNotNull(income, "income");
             this.income = income;
             return this;
         }
@@ -798,6 +848,15 @@ public class ProfitAndLoss {
          * The operating expenses accounts
          */
         public Builder expenses(Expenses expenses) {
+            Utils.checkNotNull(expenses, "expenses");
+            this.expenses = Optional.ofNullable(expenses);
+            return this;
+        }
+
+        /**
+         * The operating expenses accounts
+         */
+        public Builder expenses(Optional<? extends Expenses> expenses) {
             Utils.checkNotNull(expenses, "expenses");
             this.expenses = expenses;
             return this;

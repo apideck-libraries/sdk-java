@@ -40,8 +40,9 @@ public class Folder {
     /**
      * The name of the folder
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("name")
-    private String name;
+    private Optional<String> name;
 
     /**
      * Optional description of the folder
@@ -79,8 +80,9 @@ public class Folder {
     /**
      * The parent folders of the file, starting from the root
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("parent_folders")
-    private List<LinkedFolder> parentFolders;
+    private Optional<? extends List<LinkedFolder>> parentFolders;
 
     /**
      * Whether the list of parent folder is complete. Some connectors only return the direct parent of a
@@ -129,13 +131,13 @@ public class Folder {
     public Folder(
             @JsonProperty("id") Optional<String> id,
             @JsonProperty("downstream_id") JsonNullable<String> downstreamId,
-            @JsonProperty("name") String name,
+            @JsonProperty("name") Optional<String> name,
             @JsonProperty("description") JsonNullable<String> description,
             @JsonProperty("path") JsonNullable<String> path,
             @JsonProperty("size") JsonNullable<Long> size,
             @JsonProperty("downloadable") JsonNullable<Boolean> downloadable,
             @JsonProperty("owner") Optional<? extends Owner> owner,
-            @JsonProperty("parent_folders") List<LinkedFolder> parentFolders,
+            @JsonProperty("parent_folders") Optional<? extends List<LinkedFolder>> parentFolders,
             @JsonProperty("parent_folders_complete") Optional<Boolean> parentFoldersComplete,
             @JsonProperty("custom_mappings") JsonNullable<? extends Map<String, Object>> customMappings,
             @JsonProperty("updated_by") JsonNullable<String> updatedBy,
@@ -174,12 +176,10 @@ public class Folder {
         this.createdAt = createdAt;
     }
     
-    public Folder(
-            String name,
-            List<LinkedFolder> parentFolders) {
-        this(Optional.empty(), JsonNullable.undefined(), name,
+    public Folder() {
+        this(Optional.empty(), JsonNullable.undefined(), Optional.empty(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
-            JsonNullable.undefined(), Optional.empty(), parentFolders,
+            JsonNullable.undefined(), Optional.empty(), Optional.empty(),
             Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined());
     }
@@ -204,7 +204,7 @@ public class Folder {
      * The name of the folder
      */
     @JsonIgnore
-    public String name() {
+    public Optional<String> name() {
         return name;
     }
 
@@ -249,9 +249,10 @@ public class Folder {
     /**
      * The parent folders of the file, starting from the root
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public List<LinkedFolder> parentFolders() {
-        return parentFolders;
+    public Optional<List<LinkedFolder>> parentFolders() {
+        return (Optional<List<LinkedFolder>>) parentFolders;
     }
 
     /**
@@ -351,6 +352,16 @@ public class Folder {
      */
     public Folder withName(String name) {
         Utils.checkNotNull(name, "name");
+        this.name = Optional.ofNullable(name);
+        return this;
+    }
+
+
+    /**
+     * The name of the folder
+     */
+    public Folder withName(Optional<String> name) {
+        Utils.checkNotNull(name, "name");
         this.name = name;
         return this;
     }
@@ -444,6 +455,16 @@ public class Folder {
      * The parent folders of the file, starting from the root
      */
     public Folder withParentFolders(List<LinkedFolder> parentFolders) {
+        Utils.checkNotNull(parentFolders, "parentFolders");
+        this.parentFolders = Optional.ofNullable(parentFolders);
+        return this;
+    }
+
+
+    /**
+     * The parent folders of the file, starting from the root
+     */
+    public Folder withParentFolders(Optional<? extends List<LinkedFolder>> parentFolders) {
         Utils.checkNotNull(parentFolders, "parentFolders");
         this.parentFolders = parentFolders;
         return this;
@@ -624,7 +645,7 @@ public class Folder {
 
         private JsonNullable<String> downstreamId = JsonNullable.undefined();
 
-        private String name;
+        private Optional<String> name = Optional.empty();
 
         private JsonNullable<String> description = JsonNullable.undefined();
 
@@ -636,7 +657,7 @@ public class Folder {
 
         private Optional<? extends Owner> owner = Optional.empty();
 
-        private List<LinkedFolder> parentFolders;
+        private Optional<? extends List<LinkedFolder>> parentFolders = Optional.empty();
 
         private Optional<Boolean> parentFoldersComplete = Optional.empty();
 
@@ -697,6 +718,15 @@ public class Folder {
          * The name of the folder
          */
         public Builder name(String name) {
+            Utils.checkNotNull(name, "name");
+            this.name = Optional.ofNullable(name);
+            return this;
+        }
+
+        /**
+         * The name of the folder
+         */
+        public Builder name(Optional<String> name) {
             Utils.checkNotNull(name, "name");
             this.name = name;
             return this;
@@ -796,6 +826,15 @@ public class Folder {
          * The parent folders of the file, starting from the root
          */
         public Builder parentFolders(List<LinkedFolder> parentFolders) {
+            Utils.checkNotNull(parentFolders, "parentFolders");
+            this.parentFolders = Optional.ofNullable(parentFolders);
+            return this;
+        }
+
+        /**
+         * The parent folders of the file, starting from the root
+         */
+        public Builder parentFolders(Optional<? extends List<LinkedFolder>> parentFolders) {
             Utils.checkNotNull(parentFolders, "parentFolders");
             this.parentFolders = parentFolders;
             return this;

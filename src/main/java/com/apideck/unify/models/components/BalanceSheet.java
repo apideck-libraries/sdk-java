@@ -6,27 +6,37 @@ package com.apideck.unify.models.components;
 import com.apideck.unify.utils.Utils;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.List;
+import java.util.Optional;
 
 
 public class BalanceSheet {
 
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("reports")
-    private List<Reports> reports;
+    private Optional<? extends List<Reports>> reports;
 
     @JsonCreator
     public BalanceSheet(
-            @JsonProperty("reports") List<Reports> reports) {
+            @JsonProperty("reports") Optional<? extends List<Reports>> reports) {
         Utils.checkNotNull(reports, "reports");
         this.reports = reports;
     }
+    
+    public BalanceSheet() {
+        this(Optional.empty());
+    }
 
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public List<Reports> reports() {
-        return reports;
+    public Optional<List<Reports>> reports() {
+        return (Optional<List<Reports>>) reports;
     }
 
     public static Builder builder() {
@@ -35,6 +45,13 @@ public class BalanceSheet {
 
 
     public BalanceSheet withReports(List<Reports> reports) {
+        Utils.checkNotNull(reports, "reports");
+        this.reports = Optional.ofNullable(reports);
+        return this;
+    }
+
+
+    public BalanceSheet withReports(Optional<? extends List<Reports>> reports) {
         Utils.checkNotNull(reports, "reports");
         this.reports = reports;
         return this;
@@ -68,7 +85,7 @@ public class BalanceSheet {
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private List<Reports> reports;
+        private Optional<? extends List<Reports>> reports = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -76,6 +93,12 @@ public class BalanceSheet {
 
 
         public Builder reports(List<Reports> reports) {
+            Utils.checkNotNull(reports, "reports");
+            this.reports = Optional.ofNullable(reports);
+            return this;
+        }
+
+        public Builder reports(Optional<? extends List<Reports>> reports) {
             Utils.checkNotNull(reports, "reports");
             this.reports = reports;
             return this;

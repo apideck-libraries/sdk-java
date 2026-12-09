@@ -39,9 +39,9 @@ public class UnifiedFile {
     /**
      * The name of the file
      */
-    @JsonInclude(Include.ALWAYS)
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("name")
-    private Optional<String> name;
+    private JsonNullable<String> name;
 
     /**
      * Optional description of the file
@@ -166,7 +166,7 @@ public class UnifiedFile {
     public UnifiedFile(
             @JsonProperty("id") String id,
             @JsonProperty("downstream_id") JsonNullable<String> downstreamId,
-            @JsonProperty("name") Optional<String> name,
+            @JsonProperty("name") JsonNullable<String> name,
             @JsonProperty("description") JsonNullable<String> description,
             @JsonProperty("type") Optional<? extends FileType> type,
             @JsonProperty("path") JsonNullable<String> path,
@@ -228,7 +228,7 @@ public class UnifiedFile {
     
     public UnifiedFile(
             String id) {
-        this(id, JsonNullable.undefined(), Optional.empty(),
+        this(id, JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), Optional.empty(), JsonNullable.undefined(),
             JsonNullable.undefined(), Optional.empty(), JsonNullable.undefined(),
             Optional.empty(), Optional.empty(), Optional.empty(),
@@ -257,7 +257,7 @@ public class UnifiedFile {
      * The name of the file
      */
     @JsonIgnore
-    public Optional<String> name() {
+    public JsonNullable<String> name() {
         return name;
     }
 
@@ -439,15 +439,14 @@ public class UnifiedFile {
      */
     public UnifiedFile withName(String name) {
         Utils.checkNotNull(name, "name");
-        this.name = Optional.ofNullable(name);
+        this.name = JsonNullable.of(name);
         return this;
     }
-
 
     /**
      * The name of the file
      */
-    public UnifiedFile withName(Optional<String> name) {
+    public UnifiedFile withName(JsonNullable<String> name) {
         Utils.checkNotNull(name, "name");
         this.name = name;
         return this;
@@ -840,7 +839,7 @@ public class UnifiedFile {
 
         private JsonNullable<String> downstreamId = JsonNullable.undefined();
 
-        private Optional<String> name = Optional.empty();
+        private JsonNullable<String> name = JsonNullable.undefined();
 
         private JsonNullable<String> description = JsonNullable.undefined();
 
@@ -915,14 +914,14 @@ public class UnifiedFile {
          */
         public Builder name(String name) {
             Utils.checkNotNull(name, "name");
-            this.name = Optional.ofNullable(name);
+            this.name = JsonNullable.of(name);
             return this;
         }
 
         /**
          * The name of the file
          */
-        public Builder name(Optional<String> name) {
+        public Builder name(JsonNullable<String> name) {
             Utils.checkNotNull(name, "name");
             this.name = name;
             return this;

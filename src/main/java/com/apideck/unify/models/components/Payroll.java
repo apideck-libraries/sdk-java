@@ -39,9 +39,9 @@ public class Payroll {
      * Whether or not the payroll has been successfully processed. Note that processed payrolls cannot be
      * updated.
      */
-    @JsonInclude(Include.ALWAYS)
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("processed")
-    private Optional<Boolean> processed;
+    private JsonNullable<Boolean> processed;
 
     /**
      * The date the payroll was processed.
@@ -53,23 +53,23 @@ public class Payroll {
     /**
      * The date on which employees will be paid for the payroll.
      */
-    @JsonInclude(Include.ALWAYS)
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("check_date")
-    private Optional<String> checkDate;
+    private JsonNullable<String> checkDate;
 
     /**
      * The start date, inclusive, of the pay period.
      */
-    @JsonInclude(Include.ALWAYS)
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("start_date")
-    private Optional<String> startDate;
+    private JsonNullable<String> startDate;
 
     /**
      * The end date, inclusive, of the pay period.
      */
-    @JsonInclude(Include.ALWAYS)
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("end_date")
-    private Optional<String> endDate;
+    private JsonNullable<String> endDate;
 
     /**
      * The overview of the payroll totals.
@@ -96,11 +96,11 @@ public class Payroll {
     public Payroll(
             @JsonProperty("id") Optional<String> id,
             @JsonProperty("company_id") JsonNullable<String> companyId,
-            @JsonProperty("processed") Optional<Boolean> processed,
+            @JsonProperty("processed") JsonNullable<Boolean> processed,
             @JsonProperty("processed_date") JsonNullable<String> processedDate,
-            @JsonProperty("check_date") Optional<String> checkDate,
-            @JsonProperty("start_date") Optional<String> startDate,
-            @JsonProperty("end_date") Optional<String> endDate,
+            @JsonProperty("check_date") JsonNullable<String> checkDate,
+            @JsonProperty("start_date") JsonNullable<String> startDate,
+            @JsonProperty("end_date") JsonNullable<String> endDate,
             @JsonProperty("totals") Optional<? extends PayrollTotals> totals,
             @JsonProperty("compensations") Optional<? extends List<Compensation>> compensations,
             @JsonProperty("custom_mappings") JsonNullable<? extends Map<String, Object>> customMappings) {
@@ -127,9 +127,9 @@ public class Payroll {
     }
     
     public Payroll() {
-        this(Optional.empty(), JsonNullable.undefined(), Optional.empty(),
+        this(Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
+            JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty(), Optional.empty(),
             JsonNullable.undefined());
     }
 
@@ -154,7 +154,7 @@ public class Payroll {
      * updated.
      */
     @JsonIgnore
-    public Optional<Boolean> processed() {
+    public JsonNullable<Boolean> processed() {
         return processed;
     }
 
@@ -170,7 +170,7 @@ public class Payroll {
      * The date on which employees will be paid for the payroll.
      */
     @JsonIgnore
-    public Optional<String> checkDate() {
+    public JsonNullable<String> checkDate() {
         return checkDate;
     }
 
@@ -178,7 +178,7 @@ public class Payroll {
      * The start date, inclusive, of the pay period.
      */
     @JsonIgnore
-    public Optional<String> startDate() {
+    public JsonNullable<String> startDate() {
         return startDate;
     }
 
@@ -186,7 +186,7 @@ public class Payroll {
      * The end date, inclusive, of the pay period.
      */
     @JsonIgnore
-    public Optional<String> endDate() {
+    public JsonNullable<String> endDate() {
         return endDate;
     }
 
@@ -265,16 +265,15 @@ public class Payroll {
      */
     public Payroll withProcessed(boolean processed) {
         Utils.checkNotNull(processed, "processed");
-        this.processed = Optional.ofNullable(processed);
+        this.processed = JsonNullable.of(processed);
         return this;
     }
-
 
     /**
      * Whether or not the payroll has been successfully processed. Note that processed payrolls cannot be
      * updated.
      */
-    public Payroll withProcessed(Optional<Boolean> processed) {
+    public Payroll withProcessed(JsonNullable<Boolean> processed) {
         Utils.checkNotNull(processed, "processed");
         this.processed = processed;
         return this;
@@ -303,15 +302,14 @@ public class Payroll {
      */
     public Payroll withCheckDate(String checkDate) {
         Utils.checkNotNull(checkDate, "checkDate");
-        this.checkDate = Optional.ofNullable(checkDate);
+        this.checkDate = JsonNullable.of(checkDate);
         return this;
     }
-
 
     /**
      * The date on which employees will be paid for the payroll.
      */
-    public Payroll withCheckDate(Optional<String> checkDate) {
+    public Payroll withCheckDate(JsonNullable<String> checkDate) {
         Utils.checkNotNull(checkDate, "checkDate");
         this.checkDate = checkDate;
         return this;
@@ -322,15 +320,14 @@ public class Payroll {
      */
     public Payroll withStartDate(String startDate) {
         Utils.checkNotNull(startDate, "startDate");
-        this.startDate = Optional.ofNullable(startDate);
+        this.startDate = JsonNullable.of(startDate);
         return this;
     }
-
 
     /**
      * The start date, inclusive, of the pay period.
      */
-    public Payroll withStartDate(Optional<String> startDate) {
+    public Payroll withStartDate(JsonNullable<String> startDate) {
         Utils.checkNotNull(startDate, "startDate");
         this.startDate = startDate;
         return this;
@@ -341,15 +338,14 @@ public class Payroll {
      */
     public Payroll withEndDate(String endDate) {
         Utils.checkNotNull(endDate, "endDate");
-        this.endDate = Optional.ofNullable(endDate);
+        this.endDate = JsonNullable.of(endDate);
         return this;
     }
-
 
     /**
      * The end date, inclusive, of the pay period.
      */
-    public Payroll withEndDate(Optional<String> endDate) {
+    public Payroll withEndDate(JsonNullable<String> endDate) {
         Utils.checkNotNull(endDate, "endDate");
         this.endDate = endDate;
         return this;
@@ -464,15 +460,15 @@ public class Payroll {
 
         private JsonNullable<String> companyId = JsonNullable.undefined();
 
-        private Optional<Boolean> processed = Optional.empty();
+        private JsonNullable<Boolean> processed = JsonNullable.undefined();
 
         private JsonNullable<String> processedDate = JsonNullable.undefined();
 
-        private Optional<String> checkDate = Optional.empty();
+        private JsonNullable<String> checkDate = JsonNullable.undefined();
 
-        private Optional<String> startDate = Optional.empty();
+        private JsonNullable<String> startDate = JsonNullable.undefined();
 
-        private Optional<String> endDate = Optional.empty();
+        private JsonNullable<String> endDate = JsonNullable.undefined();
 
         private Optional<? extends PayrollTotals> totals = Optional.empty();
 
@@ -529,7 +525,7 @@ public class Payroll {
          */
         public Builder processed(boolean processed) {
             Utils.checkNotNull(processed, "processed");
-            this.processed = Optional.ofNullable(processed);
+            this.processed = JsonNullable.of(processed);
             return this;
         }
 
@@ -537,7 +533,7 @@ public class Payroll {
          * Whether or not the payroll has been successfully processed. Note that processed payrolls cannot be
          * updated.
          */
-        public Builder processed(Optional<Boolean> processed) {
+        public Builder processed(JsonNullable<Boolean> processed) {
             Utils.checkNotNull(processed, "processed");
             this.processed = processed;
             return this;
@@ -568,14 +564,14 @@ public class Payroll {
          */
         public Builder checkDate(String checkDate) {
             Utils.checkNotNull(checkDate, "checkDate");
-            this.checkDate = Optional.ofNullable(checkDate);
+            this.checkDate = JsonNullable.of(checkDate);
             return this;
         }
 
         /**
          * The date on which employees will be paid for the payroll.
          */
-        public Builder checkDate(Optional<String> checkDate) {
+        public Builder checkDate(JsonNullable<String> checkDate) {
             Utils.checkNotNull(checkDate, "checkDate");
             this.checkDate = checkDate;
             return this;
@@ -587,14 +583,14 @@ public class Payroll {
          */
         public Builder startDate(String startDate) {
             Utils.checkNotNull(startDate, "startDate");
-            this.startDate = Optional.ofNullable(startDate);
+            this.startDate = JsonNullable.of(startDate);
             return this;
         }
 
         /**
          * The start date, inclusive, of the pay period.
          */
-        public Builder startDate(Optional<String> startDate) {
+        public Builder startDate(JsonNullable<String> startDate) {
             Utils.checkNotNull(startDate, "startDate");
             this.startDate = startDate;
             return this;
@@ -606,14 +602,14 @@ public class Payroll {
          */
         public Builder endDate(String endDate) {
             Utils.checkNotNull(endDate, "endDate");
-            this.endDate = Optional.ofNullable(endDate);
+            this.endDate = JsonNullable.of(endDate);
             return this;
         }
 
         /**
          * The end date, inclusive, of the pay period.
          */
-        public Builder endDate(Optional<String> endDate) {
+        public Builder endDate(JsonNullable<String> endDate) {
             Utils.checkNotNull(endDate, "endDate");
             this.endDate = endDate;
             return this;

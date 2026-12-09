@@ -31,8 +31,9 @@ public class List {
     /**
      * The name of the List.
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("name")
-    private String name;
+    private Optional<String> name;
 
     /**
      * The description of the List.
@@ -172,7 +173,7 @@ public class List {
     @JsonCreator
     public List(
             @JsonProperty("id") String id,
-            @JsonProperty("name") String name,
+            @JsonProperty("name") Optional<String> name,
             @JsonProperty("description") JsonNullable<String> description,
             @JsonProperty("type") JsonNullable<? extends ListType> type,
             @JsonProperty("visibility") JsonNullable<? extends ListVisibility> visibility,
@@ -234,9 +235,8 @@ public class List {
     }
     
     public List(
-            String id,
-            String name) {
-        this(id, name, JsonNullable.undefined(),
+            String id) {
+        this(id, Optional.empty(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
@@ -257,7 +257,7 @@ public class List {
      * The name of the List.
      */
     @JsonIgnore
-    public String name() {
+    public Optional<String> name() {
         return name;
     }
 
@@ -435,6 +435,16 @@ public class List {
      * The name of the List.
      */
     public List withName(String name) {
+        Utils.checkNotNull(name, "name");
+        this.name = Optional.ofNullable(name);
+        return this;
+    }
+
+
+    /**
+     * The name of the List.
+     */
+    public List withName(Optional<String> name) {
         Utils.checkNotNull(name, "name");
         this.name = name;
         return this;
@@ -853,7 +863,7 @@ public class List {
 
         private String id;
 
-        private String name;
+        private Optional<String> name = Optional.empty();
 
         private JsonNullable<String> description = JsonNullable.undefined();
 
@@ -910,6 +920,15 @@ public class List {
          * The name of the List.
          */
         public Builder name(String name) {
+            Utils.checkNotNull(name, "name");
+            this.name = Optional.ofNullable(name);
+            return this;
+        }
+
+        /**
+         * The name of the List.
+         */
+        public Builder name(Optional<String> name) {
             Utils.checkNotNull(name, "name");
             this.name = name;
             return this;

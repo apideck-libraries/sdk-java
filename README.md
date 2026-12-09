@@ -51,7 +51,7 @@ The samples below show how a published SDK artifact is used:
 
 Gradle:
 ```groovy
-implementation 'com.apideck:unify:0.65.0'
+implementation 'com.apideck:unify:0.66.0'
 ```
 
 Maven:
@@ -59,7 +59,7 @@ Maven:
 <dependency>
     <groupId>com.apideck</groupId>
     <artifactId>unify</artifactId>
-    <version>0.65.0</version>
+    <version>0.66.0</version>
 </dependency>
 ```
 
@@ -503,6 +503,14 @@ For full model-specific examples (including Java 11/16/21 variants), see each un
 * [get](docs/sdks/taxrates/README.md#get) - Get Tax Rate
 * [update](docs/sdks/taxrates/README.md#update) - Update Tax Rate
 * [delete](docs/sdks/taxrates/README.md#delete) - Delete Tax Rate
+
+### [Accounting.TimeEntries](docs/sdks/timeentries/README.md)
+
+* [list](docs/sdks/timeentries/README.md#list) - List Time Entries
+* [create](docs/sdks/timeentries/README.md#create) - Create Time Entry
+* [get](docs/sdks/timeentries/README.md#get) - Get Time Entry
+* [update](docs/sdks/timeentries/README.md#update) - Update Time Entry
+* [delete](docs/sdks/timeentries/README.md#delete) - Delete Time Entry
 
 ### [Accounting.TrackingCategories](docs/sdks/trackingcategories/README.md)
 
@@ -1268,8 +1276,8 @@ public class Application {
 many more subclasses in the JDK platform).
 
 **Inherit from [`ApideckError`](./src/main/java/models/errors/ApideckError.java)**:
-* [`com.apideck.unify.models.errors.Unauthorized`](./src/main/java/models/errors/com.apideck.unify.models.errors.Unauthorized.java): Unauthorized. Status code `401`. Applicable to 6 of 383 methods.*
-* [`com.apideck.unify.models.errors.ConflictResponse`](./src/main/java/models/errors/com.apideck.unify.models.errors.ConflictResponse.java): Conflict — a connection already exists for the target connector. Status code `409`. Applicable to 1 of 383 methods.*
+* [`com.apideck.unify.models.errors.Unauthorized`](./src/main/java/models/errors/com.apideck.unify.models.errors.Unauthorized.java): Unauthorized. Status code `401`. Applicable to 6 of 388 methods.*
+* [`com.apideck.unify.models.errors.ConflictResponse`](./src/main/java/models/errors/com.apideck.unify.models.errors.ConflictResponse.java): Conflict — a connection already exists for the target connector. Status code `409`. Applicable to 1 of 388 methods.*
 
 
 </details>

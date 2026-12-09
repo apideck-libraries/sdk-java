@@ -6,9 +6,13 @@ package com.apideck.unify.models.components;
 import com.apideck.unify.utils.Utils;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
+import java.util.Optional;
 
 
 public class Schedule {
@@ -21,25 +25,28 @@ public class Schedule {
     /**
      * The start date, inclusive, of the schedule period.
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("start_date")
-    private String startDate;
+    private Optional<String> startDate;
 
     /**
      * The end date, inclusive, of the schedule period.
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("end_date")
-    private String endDate;
+    private Optional<String> endDate;
 
 
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("work_pattern")
-    private WorkPattern workPattern;
+    private Optional<? extends WorkPattern> workPattern;
 
     @JsonCreator
     public Schedule(
             @JsonProperty("id") String id,
-            @JsonProperty("start_date") String startDate,
-            @JsonProperty("end_date") String endDate,
-            @JsonProperty("work_pattern") WorkPattern workPattern) {
+            @JsonProperty("start_date") Optional<String> startDate,
+            @JsonProperty("end_date") Optional<String> endDate,
+            @JsonProperty("work_pattern") Optional<? extends WorkPattern> workPattern) {
         Utils.checkNotNull(id, "id");
         Utils.checkNotNull(startDate, "startDate");
         Utils.checkNotNull(endDate, "endDate");
@@ -48,6 +55,12 @@ public class Schedule {
         this.startDate = startDate;
         this.endDate = endDate;
         this.workPattern = workPattern;
+    }
+    
+    public Schedule(
+            String id) {
+        this(id, Optional.empty(), Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -62,7 +75,7 @@ public class Schedule {
      * The start date, inclusive, of the schedule period.
      */
     @JsonIgnore
-    public String startDate() {
+    public Optional<String> startDate() {
         return startDate;
     }
 
@@ -70,13 +83,14 @@ public class Schedule {
      * The end date, inclusive, of the schedule period.
      */
     @JsonIgnore
-    public String endDate() {
+    public Optional<String> endDate() {
         return endDate;
     }
 
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public WorkPattern workPattern() {
-        return workPattern;
+    public Optional<WorkPattern> workPattern() {
+        return (Optional<WorkPattern>) workPattern;
     }
 
     public static Builder builder() {
@@ -98,6 +112,16 @@ public class Schedule {
      */
     public Schedule withStartDate(String startDate) {
         Utils.checkNotNull(startDate, "startDate");
+        this.startDate = Optional.ofNullable(startDate);
+        return this;
+    }
+
+
+    /**
+     * The start date, inclusive, of the schedule period.
+     */
+    public Schedule withStartDate(Optional<String> startDate) {
+        Utils.checkNotNull(startDate, "startDate");
         this.startDate = startDate;
         return this;
     }
@@ -107,11 +131,28 @@ public class Schedule {
      */
     public Schedule withEndDate(String endDate) {
         Utils.checkNotNull(endDate, "endDate");
+        this.endDate = Optional.ofNullable(endDate);
+        return this;
+    }
+
+
+    /**
+     * The end date, inclusive, of the schedule period.
+     */
+    public Schedule withEndDate(Optional<String> endDate) {
+        Utils.checkNotNull(endDate, "endDate");
         this.endDate = endDate;
         return this;
     }
 
     public Schedule withWorkPattern(WorkPattern workPattern) {
+        Utils.checkNotNull(workPattern, "workPattern");
+        this.workPattern = Optional.ofNullable(workPattern);
+        return this;
+    }
+
+
+    public Schedule withWorkPattern(Optional<? extends WorkPattern> workPattern) {
         Utils.checkNotNull(workPattern, "workPattern");
         this.workPattern = workPattern;
         return this;
@@ -154,11 +195,11 @@ public class Schedule {
 
         private String id;
 
-        private String startDate;
+        private Optional<String> startDate = Optional.empty();
 
-        private String endDate;
+        private Optional<String> endDate = Optional.empty();
 
-        private WorkPattern workPattern;
+        private Optional<? extends WorkPattern> workPattern = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -180,6 +221,15 @@ public class Schedule {
          */
         public Builder startDate(String startDate) {
             Utils.checkNotNull(startDate, "startDate");
+            this.startDate = Optional.ofNullable(startDate);
+            return this;
+        }
+
+        /**
+         * The start date, inclusive, of the schedule period.
+         */
+        public Builder startDate(Optional<String> startDate) {
+            Utils.checkNotNull(startDate, "startDate");
             this.startDate = startDate;
             return this;
         }
@@ -190,12 +240,27 @@ public class Schedule {
          */
         public Builder endDate(String endDate) {
             Utils.checkNotNull(endDate, "endDate");
+            this.endDate = Optional.ofNullable(endDate);
+            return this;
+        }
+
+        /**
+         * The end date, inclusive, of the schedule period.
+         */
+        public Builder endDate(Optional<String> endDate) {
+            Utils.checkNotNull(endDate, "endDate");
             this.endDate = endDate;
             return this;
         }
 
 
         public Builder workPattern(WorkPattern workPattern) {
+            Utils.checkNotNull(workPattern, "workPattern");
+            this.workPattern = Optional.ofNullable(workPattern);
+            return this;
+        }
+
+        public Builder workPattern(Optional<? extends WorkPattern> workPattern) {
             Utils.checkNotNull(workPattern, "workPattern");
             this.workPattern = workPattern;
             return this;

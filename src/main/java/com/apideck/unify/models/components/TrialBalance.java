@@ -16,6 +16,7 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
@@ -45,8 +46,9 @@ public class TrialBalance {
      * The date the balances are reported as of. Connectors that only report per period round the requested
      * date up to the end of its period; this field returns the date actually used.
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("end_date")
-    private String endDate;
+    private Optional<String> endDate;
 
     /**
      * Indicates the associated currency for an amount of money. Values correspond to [ISO
@@ -60,8 +62,9 @@ public class TrialBalance {
      * One line per ledger account with a non-zero balance, plus any line the connector adds to make the
      * report complete (see `line_type`).
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("accounts")
-    private List<Accounts> accounts;
+    private Optional<? extends List<Accounts>> accounts;
 
     /**
      * The sum of the debit column.
@@ -89,9 +92,9 @@ public class TrialBalance {
     public TrialBalance(
             @JsonProperty("report_name") JsonNullable<String> reportName,
             @JsonProperty("start_date") JsonNullable<String> startDate,
-            @JsonProperty("end_date") String endDate,
+            @JsonProperty("end_date") Optional<String> endDate,
             @JsonProperty("currency") JsonNullable<? extends Currency> currency,
-            @JsonProperty("accounts") List<Accounts> accounts,
+            @JsonProperty("accounts") Optional<? extends List<Accounts>> accounts,
             @JsonProperty("total_debit") JsonNullable<Double> totalDebit,
             @JsonProperty("total_credit") JsonNullable<Double> totalCredit,
             @JsonProperty("custom_mappings") JsonNullable<? extends Map<String, Object>> customMappings) {
@@ -113,11 +116,9 @@ public class TrialBalance {
         this.customMappings = customMappings;
     }
     
-    public TrialBalance(
-            String endDate,
-            List<Accounts> accounts) {
-        this(JsonNullable.undefined(), JsonNullable.undefined(), endDate,
-            JsonNullable.undefined(), accounts, JsonNullable.undefined(),
+    public TrialBalance() {
+        this(JsonNullable.undefined(), JsonNullable.undefined(), Optional.empty(),
+            JsonNullable.undefined(), Optional.empty(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined());
     }
 
@@ -143,7 +144,7 @@ public class TrialBalance {
      * date up to the end of its period; this field returns the date actually used.
      */
     @JsonIgnore
-    public String endDate() {
+    public Optional<String> endDate() {
         return endDate;
     }
 
@@ -161,9 +162,10 @@ public class TrialBalance {
      * One line per ledger account with a non-zero balance, plus any line the connector adds to make the
      * report complete (see `line_type`).
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public List<Accounts> accounts() {
-        return accounts;
+    public Optional<List<Accounts>> accounts() {
+        return (Optional<List<Accounts>>) accounts;
     }
 
     /**
@@ -241,6 +243,17 @@ public class TrialBalance {
      */
     public TrialBalance withEndDate(String endDate) {
         Utils.checkNotNull(endDate, "endDate");
+        this.endDate = Optional.ofNullable(endDate);
+        return this;
+    }
+
+
+    /**
+     * The date the balances are reported as of. Connectors that only report per period round the requested
+     * date up to the end of its period; this field returns the date actually used.
+     */
+    public TrialBalance withEndDate(Optional<String> endDate) {
+        Utils.checkNotNull(endDate, "endDate");
         this.endDate = endDate;
         return this;
     }
@@ -270,6 +283,17 @@ public class TrialBalance {
      * report complete (see `line_type`).
      */
     public TrialBalance withAccounts(List<Accounts> accounts) {
+        Utils.checkNotNull(accounts, "accounts");
+        this.accounts = Optional.ofNullable(accounts);
+        return this;
+    }
+
+
+    /**
+     * One line per ledger account with a non-zero balance, plus any line the connector adds to make the
+     * report complete (see `line_type`).
+     */
+    public TrialBalance withAccounts(Optional<? extends List<Accounts>> accounts) {
         Utils.checkNotNull(accounts, "accounts");
         this.accounts = accounts;
         return this;
@@ -379,11 +403,11 @@ public class TrialBalance {
 
         private JsonNullable<String> startDate = JsonNullable.undefined();
 
-        private String endDate;
+        private Optional<String> endDate = Optional.empty();
 
         private JsonNullable<? extends Currency> currency = JsonNullable.undefined();
 
-        private List<Accounts> accounts;
+        private Optional<? extends List<Accounts>> accounts = Optional.empty();
 
         private JsonNullable<Double> totalDebit = JsonNullable.undefined();
 
@@ -442,6 +466,16 @@ public class TrialBalance {
          */
         public Builder endDate(String endDate) {
             Utils.checkNotNull(endDate, "endDate");
+            this.endDate = Optional.ofNullable(endDate);
+            return this;
+        }
+
+        /**
+         * The date the balances are reported as of. Connectors that only report per period round the requested
+         * date up to the end of its period; this field returns the date actually used.
+         */
+        public Builder endDate(Optional<String> endDate) {
+            Utils.checkNotNull(endDate, "endDate");
             this.endDate = endDate;
             return this;
         }
@@ -473,6 +507,16 @@ public class TrialBalance {
          * report complete (see `line_type`).
          */
         public Builder accounts(List<Accounts> accounts) {
+            Utils.checkNotNull(accounts, "accounts");
+            this.accounts = Optional.ofNullable(accounts);
+            return this;
+        }
+
+        /**
+         * One line per ledger account with a non-zero balance, plus any line the connector adds to make the
+         * report complete (see `line_type`).
+         */
+        public Builder accounts(Optional<? extends List<Accounts>> accounts) {
             Utils.checkNotNull(accounts, "accounts");
             this.accounts = accounts;
             return this;

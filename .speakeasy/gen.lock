@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 38254260-287a-40b6-9ac5-c2fcb654c9cc
 management:
-  docChecksum: 2a5276b130046daf1c76bcfd1aef62af
-  docVersion: 10.106.0
-  speakeasyVersion: 1.814.0
-  generationVersion: 2.970.0
-  releaseVersion: 0.67.0
-  configChecksum: 8a67aa60918596ac038fde1e81921525
+  docChecksum: acb03bdbee7339e09dfb1509c99219d7
+  docVersion: 10.107.1
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 0.68.0
+  configChecksum: 237d2896060a6698fd3ad7f96495d2be
   repoURL: https://github.com/apideck-libraries/sdk-java.git
   installationURL: https://github.com/apideck-libraries/sdk-java
   published: true
 persistentEdits:
-  generation_id: b6b29a56-5225-48dd-bf25-a67ad1f76c5a
-  pristine_commit_hash: b3fddc47f714c8bcdbbb6f4641a854f963dbe82f
-  pristine_tree_hash: fbc538cad0e1d2ec4cf699ab7031e617a967f2c1
+  generation_id: 94822a66-6468-460c-818f-5136e788ea03
+  pristine_commit_hash: da0f5fd06390129dc4ce5c981aa72fc1cc10129e
+  pristine_tree_hash: b0059d4dcc8adff2caf822802c1565b987149766
 features:
   java:
     acceptHeaders: 2.81.2
@@ -191,6 +191,14 @@ trackedFiles:
     id: 96513aaceb02
     last_write_checksum: sha1:b59fcc25433e57c5cc5faf311f644bb580fe0ef2
     pristine_git_object: acd3cabd21d45662dfb8dc792c500c11a77319da
+  docs/models/components/AddWebhookConsumersRequest.md:
+    id: 1a150d32897d
+    last_write_checksum: sha1:aa0d272150f94439cb9eee89891283ce9f9e904d
+    pristine_git_object: 69a2c8d1404b4c77374aac23fa30714806faf2b4
+  docs/models/components/AddWebhookConsumersResponse.md:
+    id: 6f229c2f5a03
+    last_write_checksum: sha1:de76110ca36efaf93450f6f1d4b9a980b794fd41
+    pristine_git_object: 22b573b86218081c32adab6085a3dcb90972e77e
   docs/models/components/Address.md:
     id: 3d8f78f3a480
     last_write_checksum: sha1:b0f3014015812a4b19f867e6b78884f24350d60d
@@ -1019,6 +1027,10 @@ trackedFiles:
     id: 09c5b7337f56
     last_write_checksum: sha1:32fa3df5d7a4b0ddd68b6b2efa5f790f38cb814f
     pristine_git_object: 5035e8642a366d4347e2694240bcd8708c8bca24
+  docs/models/components/ConsumerScope.md:
+    id: 3868ea3fb829
+    last_write_checksum: sha1:97968522a9e2b12e89b7038c265d5df46ffbf16b
+    pristine_git_object: adf2b9b2934ada73b28f5e68e87a512993dfab83
   docs/models/components/ConsumersFilter.md:
     id: 611ae42bf89e
     last_write_checksum: sha1:c62aa8ebaa50709ee6937ac25c685d690b25b94b
@@ -1341,8 +1353,8 @@ trackedFiles:
     pristine_git_object: 9785aee3922b11ee244d4a6ab2a34ad3522474b0
   docs/models/components/CreateWebhookRequest.md:
     id: ad0334c2a766
-    last_write_checksum: sha1:932c2ebd7f5a0ebc80f9ea9d02ad19b5b2bfb4ec
-    pristine_git_object: c5330baa17c3be5cb098590f0c71164ae915d5d2
+    last_write_checksum: sha1:b558d71aa32fba418c73e95121f5cff210cd16fd
+    pristine_git_object: b0027f9ce88c05a4e51f10ace0e75e1d51721a89
   docs/models/components/CreateWebhookResponse.md:
     id: 59d03e0461bc
     last_write_checksum: sha1:d7d28aa5aa9df07e99586c2a72e6124129020b25
@@ -1799,6 +1811,10 @@ trackedFiles:
     id: 0f4adcbf73e8
     last_write_checksum: sha1:3c4fb7d50563dec76d3df659d047de471a8befff
     pristine_git_object: 1030a1b25b86f32f1a0a70aceac02a96f1461085
+  docs/models/components/DeleteWebhookConsumerResponse.md:
+    id: 241db58adb66
+    last_write_checksum: sha1:a119ada008fe90081dea3a7dcff13306e3291461
+    pristine_git_object: 2e6f24c781d504faa383ac73e25d13bc2afc9e1b
   docs/models/components/DeleteWebhookResponse.md:
     id: f25d6a5b5e5d
     last_write_checksum: sha1:91bb85697eda04cf3933ba10e1a5fe5030080d4b
@@ -2979,6 +2995,14 @@ trackedFiles:
     id: da8d2373333d
     last_write_checksum: sha1:91c1f04fa710040dc5f97321a92ce5556914767a
     pristine_git_object: 8b3220db2d74c29422242a89afea2c79f794c93d
+  docs/models/components/GetWebhookConsumerResponse.md:
+    id: 8252cb0cb29b
+    last_write_checksum: sha1:08bcc1f8451451f7e454559e2f4363d1f9ad53c0
+    pristine_git_object: e66f5f0c77bb67b60cc7cddffa479db45d3c6ee2
+  docs/models/components/GetWebhookConsumersResponse.md:
+    id: e9d580c0f6ef
+    last_write_checksum: sha1:e2973b3fb06dd9ffe441b9bde3d5a2edb52f846a
+    pristine_git_object: b706a1a9f3a6bb0fe307ddfe8c9d0b4c55e438b9
   docs/models/components/GetWebhookResponse.md:
     id: 44f6c94498ad
     last_write_checksum: sha1:5273b2e21dbb0d521f37294d16026ba3107b0650
@@ -4745,8 +4769,8 @@ trackedFiles:
     pristine_git_object: 4895f44165991a2c490671f8301c7f9ed74573a3
   docs/models/components/UpdateWebhookRequest.md:
     id: 765581574c79
-    last_write_checksum: sha1:888c790aad57f4191754532bf06ba256c060b9b9
-    pristine_git_object: 2207959fb9cbf6950d2c4c432b7e34516265f324
+    last_write_checksum: sha1:f4e75bb11d512d08002db535f0de7b3a6e736ad0
+    pristine_git_object: a9294f0f34587764c9912facb4e08a4094c95ac0
   docs/models/components/UpdateWebhookResponse.md:
     id: fddb2dec9aae
     last_write_checksum: sha1:4f53cd0c008fdf86123d56c4119fc55933c13009
@@ -4801,8 +4825,12 @@ trackedFiles:
     pristine_git_object: a65749c040347f17aff98f8ea1e3da5555ac1a94
   docs/models/components/Webhook.md:
     id: 64d0538156ae
-    last_write_checksum: sha1:366e12e63c9e78c08b03c97b91e3afc9e0e21bed
-    pristine_git_object: 42243949f9be77d2dd7dc7c06d1dace2879186d2
+    last_write_checksum: sha1:53f06941beaa5a0ce70d33ee5f58dcc63d07b13a
+    pristine_git_object: a6b90f965b8a3841046c65f6c3391da7bfc23198
+  docs/models/components/WebhookConsumer.md:
+    id: 625b8134ff31
+    last_write_checksum: sha1:5c51143fefe3595c54efe9b801a6175fd29a07ee
+    pristine_git_object: b77b78634caf714246f5d137b374faa29b2a7e9d
   docs/models/components/WebhookEventType.md:
     id: b443ab58ee9b
     last_write_checksum: sha1:4d5fe4eca232d8d7c51a895061ec1d46089d1d36
@@ -8039,6 +8067,38 @@ trackedFiles:
     id: 89cce504cd05
     last_write_checksum: sha1:95d4be94bae605e77ca48ee25a9debc6d1dc5752
     pristine_git_object: 62f618a38e1399dd7596257b80d78395ca654f78
+  docs/models/operations/WebhookWebhookConsumersAddRequest.md:
+    id: 12d16e4cfc36
+    last_write_checksum: sha1:49bd9001bec9eacf0ec931b12807ce7ae66c9144
+    pristine_git_object: ae27096c4c400d900022c59ddda27be9e7f6e268
+  docs/models/operations/WebhookWebhookConsumersAddResponse.md:
+    id: e15afb66642c
+    last_write_checksum: sha1:574d11a918b441da47b0b3c9ead99fe254d77d6d
+    pristine_git_object: 2a348f72923b0b1b9d25617a03c6b51d0900adb1
+  docs/models/operations/WebhookWebhookConsumersAllRequest.md:
+    id: 8427e573d98f
+    last_write_checksum: sha1:ffe5d0251e42929f6300b7b7f6101693be4f42da
+    pristine_git_object: c7247baf1413f49c601b7daa2ea645eb36b08300
+  docs/models/operations/WebhookWebhookConsumersAllResponse.md:
+    id: d235b0f1fae0
+    last_write_checksum: sha1:6ecb2e67a48be966215effda293359583b55313b
+    pristine_git_object: 7a2feea74bc1914640cfdcd389fd6aa4a0fa12a1
+  docs/models/operations/WebhookWebhookConsumersDeleteRequest.md:
+    id: f23d32828eec
+    last_write_checksum: sha1:0d343a32dfbf1ab84b1fe1589a3fff687645b41d
+    pristine_git_object: f87f37f314c2a0c84d536f47ebf430bae50832f4
+  docs/models/operations/WebhookWebhookConsumersDeleteResponse.md:
+    id: ed5aba014368
+    last_write_checksum: sha1:f7dfa9a99a86c371bf3a66561b858ffc9996ca48
+    pristine_git_object: c72438f4580d2a0a7f083f61c83c8f301fa8a267
+  docs/models/operations/WebhookWebhookConsumersOneRequest.md:
+    id: 67a81a748375
+    last_write_checksum: sha1:ed5efe41e57ac0f2d44f6809658381a7471a1a9d
+    pristine_git_object: 2400c82bdc4a331c856f069a9b75c2d5c04583ef
+  docs/models/operations/WebhookWebhookConsumersOneResponse.md:
+    id: cd4c5306d0d8
+    last_write_checksum: sha1:0d8a3e796ef5a3e208a6745612a7fb4011222c07
+    pristine_git_object: 8bdba6b9e3718217edc0c1e17e1213ceb6430e71
   docs/models/operations/WebhookWebhooksAddRequest.md:
     id: dddb71fe81f0
     last_write_checksum: sha1:affcfe0fa437f1030c4ab9f60a09a160d9b21b25
@@ -8487,18 +8547,22 @@ trackedFiles:
     id: 8755afabedd1
     last_write_checksum: sha1:76b6bc5215fd055435679ad522b237fc928a6c0b
     pristine_git_object: b73a69e17a6449b215e6701a15d4c0dfd400066b
+  docs/sdks/webhookconsumers/README.md:
+    id: 8b0f685f89a9
+    last_write_checksum: sha1:568e0e6ffab1c9f2f89f6bf8ac2a6e515af64a57
+    pristine_git_object: 4e1fa65447205263bfb444003f146454c1ac2996
   docs/sdks/webhooks/README.md:
     id: e21b32d786a4
-    last_write_checksum: sha1:eda3042c9bae37d99f667c25f58e338345ec308d
-    pristine_git_object: a1947e226a64d71ec4edc01f15126ddca0e1060a
+    last_write_checksum: sha1:3ae87cc5205f9c35793c88c90d388a5075b14382
+    pristine_git_object: 3ab934bb4acfa909f4f228dbbe03de2177b41d7c
   docs/utils/Blob.md:
     id: 3d9a7c4ad67a
     last_write_checksum: sha1:1f0bf9d59eecfc2cd1b2bd463baac7778cce98d6
     pristine_git_object: c755c6aa377f358344e761e9cc3e7b67bc1fb479
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:20f2e0a70064ccc3154b301e1374534cd9f47601
-    pristine_git_object: 93fe92d9814fdbb563d2bfb33e68b717916fe34c
+    last_write_checksum: sha1:bb31fcbc9c7c6d057856aaec01993519424ad537
+    pristine_git_object: 1995fcb1d2f9ae0e61604e199f10969a814b78fc
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -9037,8 +9101,12 @@ trackedFiles:
     pristine_git_object: 4651aabd57731200507b9e16e578c06c7a014735
   src/main/java/com/apideck/unify/AsyncWebhook.java:
     id: 9ae0bb932cfc
-    last_write_checksum: sha1:994b7ba94c087941eb6e35e2f8a9d071d037087a
-    pristine_git_object: a940085e0519c6eb9bc80320eec3f187c8c42196
+    last_write_checksum: sha1:ed775872f0e1898b937db2d4f5d07462006e3408
+    pristine_git_object: 4fd3bb2574a36231564192e306d70a025a760772
+  src/main/java/com/apideck/unify/AsyncWebhookConsumers.java:
+    id: aff05a5d03d6
+    last_write_checksum: sha1:22d50ee7e66fa7d2683a9e4a4125169a4a828e79
+    pristine_git_object: 674e1c79f7a642c4856586983f2b93bfd4f01709
   src/main/java/com/apideck/unify/AsyncWebhooks.java:
     id: 769c7e59bd07
     last_write_checksum: sha1:d678f0a8956747e0baea3c5321bd1563e055b849
@@ -9369,8 +9437,8 @@ trackedFiles:
     pristine_git_object: 7296db7ebcdcff7ee348d1f993fc4aa2a7e6c145
   src/main/java/com/apideck/unify/SDKConfiguration.java:
     id: a2b330a87142
-    last_write_checksum: sha1:ebfcc3b73323695e2b2485310a8c7737fdd79c89
-    pristine_git_object: 9f73b077f8d8db8ec0ffe2c7697efed9a29a46ec
+    last_write_checksum: sha1:c48cada4426972ecfab75205eb3618c26c1e3e5d
+    pristine_git_object: c193185fb88b4af4023a215b15f2ce779b34c5fd
   src/main/java/com/apideck/unify/SalesOrders.java:
     id: 065b0fd99f1f
     last_write_checksum: sha1:263495ead26adefc6a55b3380563b052158968b0
@@ -9445,8 +9513,12 @@ trackedFiles:
     pristine_git_object: d1930fbf99c1b118a8085e184fa09b06f7707926
   src/main/java/com/apideck/unify/Webhook.java:
     id: 1fae325c2041
-    last_write_checksum: sha1:ec920adb10f67ce34fd12ba0dd8169157849f7a2
-    pristine_git_object: 60c968d08b47876295f6e44b68152b38264961bf
+    last_write_checksum: sha1:c5fa30e33055a009e51bd73a2b7c43efaadccff5
+    pristine_git_object: 514b79e0ab7335e92dd154e3d48d29ab0e69fe48
+  src/main/java/com/apideck/unify/WebhookConsumers.java:
+    id: 0cecc25b2d44
+    last_write_checksum: sha1:50d131cbd63a23ffb1e60cee175ae6b43d6350ed
+    pristine_git_object: 74472af82177bc679b37e2c30202f4097b9899fc
   src/main/java/com/apideck/unify/Webhooks.java:
     id: 0cc49fb8cabf
     last_write_checksum: sha1:997ecd5ff40098773afe1e99027e51a4df956874
@@ -9587,6 +9659,14 @@ trackedFiles:
     id: 44047a38f9f2
     last_write_checksum: sha1:3a16680ac65d822714371f82c35cd4c385470aab
     pristine_git_object: 4c6156e41db8ed0b5eb0c909fd7322728f2a537d
+  src/main/java/com/apideck/unify/models/components/AddWebhookConsumersRequest.java:
+    id: fec233562900
+    last_write_checksum: sha1:a30a995026b194c2c3f7cc50d518ca226a29a147
+    pristine_git_object: 3199530eb9edffc7e92832ee68ec1fd1f3be3e8d
+  src/main/java/com/apideck/unify/models/components/AddWebhookConsumersResponse.java:
+    id: 9eb2ffda703f
+    last_write_checksum: sha1:0791e1e57a7d668a1335dc2ac5e3b493c135b4c9
+    pristine_git_object: 684f9ddba9626969537367cdb2ffd1abf9037456
   src/main/java/com/apideck/unify/models/components/Address.java:
     id: 4c45aecef1ff
     last_write_checksum: sha1:abe515b9260cc8e45526933947ba5bf8bb45a03b
@@ -10415,6 +10495,10 @@ trackedFiles:
     id: d12f717f03e2
     last_write_checksum: sha1:06eeb921f36854b057a45b834624e8f0448448c7
     pristine_git_object: 4df2dca9a431314ad0fd7478de1fe6932233f901
+  src/main/java/com/apideck/unify/models/components/ConsumerScope.java:
+    id: b7183446e0a0
+    last_write_checksum: sha1:318a494366d60e592f4f2a94b5e1aa9576983a4b
+    pristine_git_object: cd7140b4c4fe56dfa531265ec424941e90a619c6
   src/main/java/com/apideck/unify/models/components/ConsumersFilter.java:
     id: 1c9418fd0833
     last_write_checksum: sha1:253bce32c68bf200797eac2d1e25966d94be0d65
@@ -10737,8 +10821,8 @@ trackedFiles:
     pristine_git_object: 08f16188887c0cb689d155ea89fa1789b2a7d526
   src/main/java/com/apideck/unify/models/components/CreateWebhookRequest.java:
     id: 4ae2466adf52
-    last_write_checksum: sha1:20d00474244542a25e3a8065793640b6a0bbf8f1
-    pristine_git_object: 0128470830ea2f1167d679dfeee8baeb490d1c7e
+    last_write_checksum: sha1:423e19197e664cb2369230dbd73911e5c6641b7c
+    pristine_git_object: 13b4c4f444444e090377185233d1aed185a4a051
   src/main/java/com/apideck/unify/models/components/CreateWebhookResponse.java:
     id: 244991d00bd7
     last_write_checksum: sha1:eb62675e10d970508fa8096b7ca0ded52b814337
@@ -11195,6 +11279,10 @@ trackedFiles:
     id: 0e4caf2db0a7
     last_write_checksum: sha1:b3048a7e89642315e7b99d59f8cf60530213268f
     pristine_git_object: 631b832e0cc7e19670a1e26ed70c597c1d341ae3
+  src/main/java/com/apideck/unify/models/components/DeleteWebhookConsumerResponse.java:
+    id: 6f5786d47cfb
+    last_write_checksum: sha1:bbc0141ef23d2ef466d01e46ef8c84d5f22dadc9
+    pristine_git_object: a68e37a3fd559aed34a77c2d9c805685962e5800
   src/main/java/com/apideck/unify/models/components/DeleteWebhookResponse.java:
     id: a71d8f15b74f
     last_write_checksum: sha1:9c062417d6371336b9e0670401b818e62c4e47e5
@@ -12379,6 +12467,14 @@ trackedFiles:
     id: 5b1b26ab4cc2
     last_write_checksum: sha1:0f6dbe7b3705f019f8bcf21522203d058b76c5ea
     pristine_git_object: aea9cb9db5bcf8d2297248c97a4de7d2106ece60
+  src/main/java/com/apideck/unify/models/components/GetWebhookConsumerResponse.java:
+    id: 192a1f64657f
+    last_write_checksum: sha1:a218411c42e1b8d74237c003ca6f888401564b96
+    pristine_git_object: 71b70020faffc3dfc154e9c50d9b55bb09993394
+  src/main/java/com/apideck/unify/models/components/GetWebhookConsumersResponse.java:
+    id: d0ccdbb9de76
+    last_write_checksum: sha1:fe1aa319564dc438ea57e2851997a05978c81904
+    pristine_git_object: 58a13df1037b989baa2d8fad4404685688258af2
   src/main/java/com/apideck/unify/models/components/GetWebhookResponse.java:
     id: bd859dededd3
     last_write_checksum: sha1:26e5d13169876b11f4b6058fd659ca75c2f434ad
@@ -14149,8 +14245,8 @@ trackedFiles:
     pristine_git_object: b1a805a9fa75fd5c8b4c96ac1657627fa6045f5a
   src/main/java/com/apideck/unify/models/components/UpdateWebhookRequest.java:
     id: 9fde6e612deb
-    last_write_checksum: sha1:10a579fd2576c08ccd6bc60b9c3d8341ea44e321
-    pristine_git_object: 8f5d94910452c69651e95091b78224c7c5dbbeb3
+    last_write_checksum: sha1:507fbac539332fb3c85b5dbc42b2f57922ddeaf6
+    pristine_git_object: df44882a936096f9f575bf8f5fc90f7107040cd4
   src/main/java/com/apideck/unify/models/components/UpdateWebhookResponse.java:
     id: 3d42b8af20c2
     last_write_checksum: sha1:de5267b5733ab75bd6a3e0c4910f949ba29d71a8
@@ -14205,8 +14301,12 @@ trackedFiles:
     pristine_git_object: 674ab4bd81cf5b4aaf11a4c1912dfda132772401
   src/main/java/com/apideck/unify/models/components/Webhook.java:
     id: 7d0136242b98
-    last_write_checksum: sha1:598812873a212092056768c2eb4288c6bee76381
-    pristine_git_object: 2c3cf677cddbb8b85498dc214a2fc342dc6d3ca4
+    last_write_checksum: sha1:e1ea00873718b806359eb5200d07a3242109e7f0
+    pristine_git_object: d3841c1ae9cad188c7ac36283a9817d9a134f14a
+  src/main/java/com/apideck/unify/models/components/WebhookConsumer.java:
+    id: 9509fbeb3350
+    last_write_checksum: sha1:1557575cd8e5dbb0b1df09021bf6ce83ded2a234
+    pristine_git_object: 1e326935cf03bd510f32e355bcecff598e5ae456
   src/main/java/com/apideck/unify/models/components/WebhookEventType.java:
     id: 52b34fc99481
     last_write_checksum: sha1:6bcab432bf92b78bc4d3cf0e7967f56b4f04e3fc
@@ -18991,6 +19091,54 @@ trackedFiles:
     id: 0256fb6df386
     last_write_checksum: sha1:50d99b66da58ecf3bd6eb6ba93c03a4c3064755c
     pristine_git_object: e7dd2e2c1e29b1a4df32362bd299da9d43a7a613
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersAddRequest.java:
+    id: 2843fe4a67cb
+    last_write_checksum: sha1:8ae1e32de04879bc6bd3527992268c008206d207
+    pristine_git_object: b7754c35fc69833d994b3a69f2733ded0e3c3821
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersAddRequestBuilder.java:
+    id: 2c3ec12c4b98
+    last_write_checksum: sha1:fd1501041698dba51db2b51ce24a958d73cf2c35
+    pristine_git_object: b3e1176468bec566da07378a2ada8ce446e503da
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersAddResponse.java:
+    id: cc4272dc8d72
+    last_write_checksum: sha1:0db89cecc52658596561dbedae4f9b07d6b0765f
+    pristine_git_object: ff9bedd00073d9690a66f7c67f0144f3571d9559
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersAllRequest.java:
+    id: 535597933c8c
+    last_write_checksum: sha1:9d84be48372406c23b00299786e866130c615da8
+    pristine_git_object: b9c7a468e1da333587799bacbdfd62a229eb2d86
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersAllRequestBuilder.java:
+    id: b53c24c8427a
+    last_write_checksum: sha1:af6103b6942d6355b53c27b5105a4f0e5ee9e404
+    pristine_git_object: 3b4f9ae45566113fcd609302efd632455c1225a9
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersAllResponse.java:
+    id: 1b915420d58e
+    last_write_checksum: sha1:906114932cd493800683e9107e03eadecaa3b412
+    pristine_git_object: 7e918acf8494f9c1563b329590633eaec20eda19
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersDeleteRequest.java:
+    id: a7e8f5ba5b18
+    last_write_checksum: sha1:7dbda71b33d406db47b0bb556c7954491c1ef8ee
+    pristine_git_object: 6870f2dd2d758acdeeb3a49a019bc00a1df46e40
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersDeleteRequestBuilder.java:
+    id: 069bb55b6335
+    last_write_checksum: sha1:0fa5b91c9d32533a071b733dd0666ccf48ce9e90
+    pristine_git_object: 4273be149522a737ba0aa9ffc73f194096c9789b
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersDeleteResponse.java:
+    id: 6cb87c925a37
+    last_write_checksum: sha1:6e6807e4bafa73c7ad215ddf651fe18dd4f0c4cf
+    pristine_git_object: 41e6d32baa575e66503020fa42359b3e53936d1d
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersOneRequest.java:
+    id: 3564985181da
+    last_write_checksum: sha1:30eb8b452fbdab731ceb7e331b35d1d681cf341c
+    pristine_git_object: 423aed45cf109787c1d962978c35ded028f599f9
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersOneRequestBuilder.java:
+    id: 4044078e812d
+    last_write_checksum: sha1:5ed212de3ba29dcd75162841937a25af087a3ff8
+    pristine_git_object: 709b2a5ec597ebb0e0932ee098c26c3c60408a2d
+  src/main/java/com/apideck/unify/models/operations/WebhookWebhookConsumersOneResponse.java:
+    id: 72c2da995843
+    last_write_checksum: sha1:e8500d52148604de907d09d8ee8093d86affee8e
+    pristine_git_object: 132c5106eca2d6f675b3d1135a473d05872c06cd
   src/main/java/com/apideck/unify/models/operations/WebhookWebhooksAddRequest.java:
     id: 9a5a0f618ddb
     last_write_checksum: sha1:917ec25392b0501cab2c9f0306590b0d276cced1
@@ -22115,6 +22263,38 @@ trackedFiles:
     id: 7688927b9aa7
     last_write_checksum: sha1:3db0e950b177cc15761bd55de95d851b8fc7e6dd
     pristine_git_object: cb186dc6c3d6a881b1c342f7d38073a966d7112a
+  src/main/java/com/apideck/unify/models/operations/async/WebhookWebhookConsumersAddRequestBuilder.java:
+    id: 1a22ad332b66
+    last_write_checksum: sha1:875bc8e2c98f51c6399f648f77f22da3dd5698b7
+    pristine_git_object: e9e67995d0e9a407b409f7f620c5524c8474ef5c
+  src/main/java/com/apideck/unify/models/operations/async/WebhookWebhookConsumersAddResponse.java:
+    id: d0816238700d
+    last_write_checksum: sha1:c3ebd44593c9005da1b6f0eb5db9a33ddeff81a2
+    pristine_git_object: b81fcaad9c8fcc096e74f03c44ca57bc5a764d4c
+  src/main/java/com/apideck/unify/models/operations/async/WebhookWebhookConsumersAllRequestBuilder.java:
+    id: 60883fcc20d0
+    last_write_checksum: sha1:0a23acb9ea8fe49c3bae8de3e1db3a2795e9a3ec
+    pristine_git_object: 171e317d9264ee8d0f459fa28dbefb3580a19a33
+  src/main/java/com/apideck/unify/models/operations/async/WebhookWebhookConsumersAllResponse.java:
+    id: 34be1bc7986c
+    last_write_checksum: sha1:414e080505d9ed93e3dc815e95592e2b1a6dd7be
+    pristine_git_object: 36934826f2cb0a52ae6a64b8699c1263aac4e5cb
+  src/main/java/com/apideck/unify/models/operations/async/WebhookWebhookConsumersDeleteRequestBuilder.java:
+    id: 091b58bee310
+    last_write_checksum: sha1:8277c3788e0b2c2c0d2f03858a8551f35655a025
+    pristine_git_object: a5e84f83538d05f673ef82d45748df5ff572bab0
+  src/main/java/com/apideck/unify/models/operations/async/WebhookWebhookConsumersDeleteResponse.java:
+    id: 88f65c38a5f5
+    last_write_checksum: sha1:975fdf5f3e74964f5428c2b9ab13dd301ca68fdb
+    pristine_git_object: 9c0d3bbd2c7543f3e0e91b011ee0a89c05ef1e03
+  src/main/java/com/apideck/unify/models/operations/async/WebhookWebhookConsumersOneRequestBuilder.java:
+    id: "748271477783"
+    last_write_checksum: sha1:f73cc63ec485495d5088fffc781e1d44c6958335
+    pristine_git_object: 3d01d3065264df0566a113069bb896b6a4489d85
+  src/main/java/com/apideck/unify/models/operations/async/WebhookWebhookConsumersOneResponse.java:
+    id: 478f301ce873
+    last_write_checksum: sha1:5e416b5d785e63948adb5f4566e677275a2a262b
+    pristine_git_object: f5bb20eb2d0d4c88795bb8206598fa1c2e3935b6
   src/main/java/com/apideck/unify/models/operations/async/WebhookWebhooksAddRequestBuilder.java:
     id: 516a21caf70e
     last_write_checksum: sha1:6da58c44661a6d107543ba1b24b22e79147b2b25
@@ -23691,6 +23871,22 @@ trackedFiles:
     id: 16f8ba2d5dad
     last_write_checksum: sha1:a3188c5f6e3f178782a6e911d54bd7f84c384943
     pristine_git_object: 4ff2babdb8785c8b96b0442b8009f78b2bb389a1
+  src/main/java/com/apideck/unify/operations/WebhookWebhookConsumersAdd.java:
+    id: 6aef9d53adc3
+    last_write_checksum: sha1:c7918aad2b6094002792f76cc5314fa6e86c3380
+    pristine_git_object: c4a2f9cb437ea8de81d16cb2433b952d089c7edc
+  src/main/java/com/apideck/unify/operations/WebhookWebhookConsumersAll.java:
+    id: a8055c860397
+    last_write_checksum: sha1:917bddd7d18ab3162cc76ce7b710629d0bf99b7d
+    pristine_git_object: 0ed4d5d5056ddc6aadeaa82d0620be975dfc1dda
+  src/main/java/com/apideck/unify/operations/WebhookWebhookConsumersDelete.java:
+    id: 342e852a7016
+    last_write_checksum: sha1:e193f3e12bdf2429d169b9a5f0f17fbf482f45b3
+    pristine_git_object: b86ea034226c1bb0d38263318340febdbc3c0d33
+  src/main/java/com/apideck/unify/operations/WebhookWebhookConsumersOne.java:
+    id: 84e6c26b1396
+    last_write_checksum: sha1:9abc249255ad0ea49b191c19dc469d5c66d3d8ab
+    pristine_git_object: 83bac0cc1f0138f9ae1e56ee37d3a7a36b299da7
   src/main/java/com/apideck/unify/operations/WebhookWebhooksAdd.java:
     id: 458e3a6165f7
     last_write_checksum: sha1:9372bfb9540d4fc25b79bd7b92fdafe2e65afc07
@@ -23709,8 +23905,8 @@ trackedFiles:
     pristine_git_object: e09247932aebe942425da83677288a2c934fb952
   src/main/java/com/apideck/unify/operations/WebhookWebhooksUpdate.java:
     id: 405a65aabec6
-    last_write_checksum: sha1:d001fa2be8100ed68490348d8b47247a8ce337ea
-    pristine_git_object: df50b9fbf5739a3728a0b2c748f65d93e66f8c56
+    last_write_checksum: sha1:4f255c16427439ea7d625b141b6674a7e7115057
+    pristine_git_object: 4ef6b1fe5228d5812a20c96dc3a8aac34346c4ec
   src/main/java/com/apideck/unify/utils/AsyncHook.java:
     id: 84d294d08166
     last_write_checksum: sha1:0ff6a221608f76d8dc2ef3d211479fb98ff77e31
@@ -38812,7 +39008,7 @@ examples:
           x-apideck-app-id: "dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX"
       responses:
         "200":
-          application/json: {"status_code": 200, "status": "OK", "data": [{"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}], "meta": {"items_on_page": 50, "cursors": {"previous": "em9oby1jcm06OnBhZ2U6OjE=", "current": "em9oby1jcm06OnBhZ2U6OjI=", "next": "em9oby1jcm06OnBhZ2U6OjM="}, "total_count": 1, "warnings": [{"type": "downstream_request_failed", "status_code": 429, "operation": "getManager"}]}, "links": {"previous": "https://unify.apideck.com/crm/companies?cursor=em9oby1jcm06OnBhZ2U6OjE%3D", "current": "https://unify.apideck.com/crm/companies", "next": "https://unify.apideck.com/crm/companies?cursor=em9oby1jcm06OnBhZ2U6OjM"}}
+          application/json: {"status_code": 200, "status": "OK", "data": [{"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "consumer_scope": "all", "consumer_count": 0, "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}], "meta": {"items_on_page": 50, "cursors": {"previous": "em9oby1jcm06OnBhZ2U6OjE=", "current": "em9oby1jcm06OnBhZ2U6OjI=", "next": "em9oby1jcm06OnBhZ2U6OjM="}, "total_count": 1, "warnings": [{"type": "downstream_request_failed", "status_code": 429, "operation": "getManager"}]}, "links": {"previous": "https://unify.apideck.com/crm/companies?cursor=em9oby1jcm06OnBhZ2U6OjE%3D", "current": "https://unify.apideck.com/crm/companies", "next": "https://unify.apideck.com/crm/companies?cursor=em9oby1jcm06OnBhZ2U6OjM"}}
         "400":
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestValidationError", "message": "Invalid Params", "detail": "Missing property foobar", "ref": "https://developers.apideck.com/errors#requestvalidationerror", "downstream_errors": [{"message": "Account code '100' has been archived or deleted", "detail": "Each line item must reference a valid account", "code": "VALIDATION_ERROR"}]}
         "401":
@@ -38852,10 +39048,10 @@ examples:
         header:
           x-apideck-app-id: "dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX"
       requestBody:
-        application/json: {"description": "A description", "unified_api": "crm", "status": "enabled", "delivery_url": "https://example.com/my/webhook/endpoint", "events": ["vault.connection.created", "vault.connection.updated"]}
+        application/json: {"description": "A description", "unified_api": "crm", "status": "enabled", "delivery_url": "https://example.com/my/webhook/endpoint", "events": ["vault.connection.created", "vault.connection.updated"], "consumer_ids": ["test_consumer_id"], "consumer_scope": "all"}
       responses:
         "201":
-          application/json: {"status_code": 200, "status": "OK", "data": {"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}}
+          application/json: {"status_code": 200, "status": "OK", "data": {"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "consumer_scope": "all", "consumer_count": 0, "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}}
         "400":
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestValidationError", "message": "Invalid Params", "detail": "Missing property foobar", "ref": "https://developers.apideck.com/errors#requestvalidationerror", "downstream_errors": [{"message": "Account code '100' has been archived or deleted", "detail": "Each line item must reference a valid account", "code": "VALIDATION_ERROR"}]}
         "401":
@@ -38898,7 +39094,7 @@ examples:
           x-apideck-app-id: "dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX"
       responses:
         "200":
-          application/json: {"status_code": 200, "status": "OK", "data": {"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}, "meta": {"items_on_page": 50, "cursors": {"previous": "em9oby1jcm06OnBhZ2U6OjE=", "current": "em9oby1jcm06OnBhZ2U6OjI=", "next": "em9oby1jcm06OnBhZ2U6OjM="}, "total_count": 1, "warnings": [{"type": "downstream_request_failed", "status_code": 429, "operation": "getManager"}]}}
+          application/json: {"status_code": 200, "status": "OK", "data": {"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "consumer_scope": "all", "consumer_count": 0, "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}, "meta": {"items_on_page": 50, "cursors": {"previous": "em9oby1jcm06OnBhZ2U6OjE=", "current": "em9oby1jcm06OnBhZ2U6OjI=", "next": "em9oby1jcm06OnBhZ2U6OjM="}, "total_count": 1, "warnings": [{"type": "downstream_request_failed", "status_code": 429, "operation": "getManager"}]}}
         "400":
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestValidationError", "message": "Invalid Params", "detail": "Missing property foobar", "ref": "https://developers.apideck.com/errors#requestvalidationerror", "downstream_errors": [{"message": "Account code '100' has been archived or deleted", "detail": "Each line item must reference a valid account", "code": "VALIDATION_ERROR"}]}
         "401":
@@ -38942,10 +39138,10 @@ examples:
         header:
           x-apideck-app-id: "dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX"
       requestBody:
-        application/json: {"description": "A description", "status": "enabled", "delivery_url": "https://example.com/my/webhook/endpoint", "events": ["vault.connection.created", "vault.connection.updated"]}
+        application/json: {"description": "A description", "status": "enabled", "delivery_url": "https://example.com/my/webhook/endpoint", "events": ["vault.connection.created", "vault.connection.updated"], "consumer_scope": "all"}
       responses:
         "200":
-          application/json: {"status_code": 200, "status": "OK", "data": {"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}}
+          application/json: {"status_code": 200, "status": "OK", "data": {"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "consumer_scope": "all", "consumer_count": 0, "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}}
         "400":
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestValidationError", "message": "Invalid Params", "detail": "Missing property foobar", "ref": "https://developers.apideck.com/errors#requestvalidationerror", "downstream_errors": [{"message": "Account code '100' has been archived or deleted", "detail": "Each line item must reference a valid account", "code": "VALIDATION_ERROR"}]}
         "401":
@@ -38958,6 +39154,8 @@ examples:
           application/json: {"status_code": 422, "error": "Unprocessable Entity", "type_name": "InvalidStateError", "message": "Invalid State", "detail": "Unprocessable request, please verify your request headers and body.", "ref": "https://developers.apideck.com/errors#invalidstateerror"}
         default:
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestHeadersValidationError", "message": "Invalid Params", "detail": "Missing Header: x-apideck-consumer-id", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
+        "409":
+          application/json: {"status_code": 409, "error": "Conflict", "type_name": "ConflictError", "message": "Conflict", "detail": "A connection already exists for the target connector", "ref": "https://developers.apideck.com/errors#conflicterror"}
   webhook.webhooksDelete:
     "":
       parameters:
@@ -38988,7 +39186,7 @@ examples:
           x-apideck-app-id: "dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX"
       responses:
         "200":
-          application/json: {"status_code": 200, "status": "OK", "data": {"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}}
+          application/json: {"status_code": 200, "status": "OK", "data": {"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "consumer_scope": "all", "consumer_count": 0, "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}}
         "400":
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestValidationError", "message": "Invalid Params", "detail": "Missing property foobar", "ref": "https://developers.apideck.com/errors#requestvalidationerror", "downstream_errors": [{"message": "Account code '100' has been archived or deleted", "detail": "Each line item must reference a valid account", "code": "VALIDATION_ERROR"}]}
         "401":
@@ -42567,8 +42765,105 @@ examples:
           application/json: {"status_code": 422, "error": "Unprocessable Entity", "type_name": "InvalidStateError", "message": "Invalid State", "detail": "Unprocessable request, please verify your request headers and body.", "ref": "https://developers.apideck.com/errors#invalidstateerror"}
         default:
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestHeadersValidationError", "message": "Invalid Params", "detail": "Missing Header: x-apideck-consumer-id", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
+  webhook.webhookConsumersAll:
+    speakeasy-default-webhook-webhook-consumers-all:
+      parameters:
+        path:
+          id: "<id>"
+        query:
+          limit: 20
+        header:
+          x-apideck-app-id: "dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX"
+      responses:
+        "200":
+          application/json: {"status_code": 200, "status": "OK", "data": [], "meta": {"items_on_page": 50, "cursors": {"previous": "em9oby1jcm06OnBhZ2U6OjE=", "current": "em9oby1jcm06OnBhZ2U6OjI=", "next": "em9oby1jcm06OnBhZ2U6OjM="}, "total_count": 1, "warnings": [{"type": "downstream_request_failed", "status_code": 429, "operation": "getManager"}]}, "links": {"previous": "https://unify.apideck.com/crm/companies?cursor=em9oby1jcm06OnBhZ2U6OjE%3D", "current": "https://unify.apideck.com/crm/companies", "next": "https://unify.apideck.com/crm/companies?cursor=em9oby1jcm06OnBhZ2U6OjM"}}
+        "400":
+          application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestValidationError", "message": "Invalid Params", "detail": "Missing property foobar", "ref": "https://developers.apideck.com/errors#requestvalidationerror", "downstream_errors": [{"message": "Account code '100' has been archived or deleted", "detail": "Each line item must reference a valid account", "code": "VALIDATION_ERROR"}]}
+        "401":
+          application/json: {"status_code": 401, "error": "Unauthorized", "type_name": "UnauthorizedError", "message": "Unauthorized Request", "detail": "Missing authentication", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
+        "402":
+          application/json: {"status_code": 402, "error": "Payment Required", "type_name": "RequestLimitError", "message": "Request Limit Reached", "detail": "You have reached your limit of 2000", "ref": "https://developers.apideck.com/errors#requestlimiterror"}
+        "404":
+          application/json: {"status_code": 404, "error": "Not Found", "type_name": "EntityNotFoundError", "message": "Unknown Widget", "detail": "Could not find widget with id: '123'", "ref": "https://developers.apideck.com/errors#entitynotfounderror"}
+        "422":
+          application/json: {"status_code": 422, "error": "Unprocessable Entity", "type_name": "InvalidStateError", "message": "Invalid State", "detail": "Unprocessable request, please verify your request headers and body.", "ref": "https://developers.apideck.com/errors#invalidstateerror"}
+        default:
+          application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestHeadersValidationError", "message": "Invalid Params", "detail": "Missing Header: x-apideck-consumer-id", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
+  webhook.webhookConsumersAdd:
+    speakeasy-default-webhook-webhook-consumers-add:
+      parameters:
+        path:
+          id: "<id>"
+        header:
+          x-apideck-app-id: "dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX"
+      requestBody:
+        application/json: {"consumer_ids": ["test_consumer_id"]}
+      responses:
+        "200":
+          application/json: {"status_code": 200, "status": "OK", "data": {"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "consumer_scope": "all", "consumer_count": 0, "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}}
+        "400":
+          application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestValidationError", "message": "Invalid Params", "detail": "Missing property foobar", "ref": "https://developers.apideck.com/errors#requestvalidationerror", "downstream_errors": [{"message": "Account code '100' has been archived or deleted", "detail": "Each line item must reference a valid account", "code": "VALIDATION_ERROR"}]}
+        "401":
+          application/json: {"status_code": 401, "error": "Unauthorized", "type_name": "UnauthorizedError", "message": "Unauthorized Request", "detail": "Missing authentication", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
+        "402":
+          application/json: {"status_code": 402, "error": "Payment Required", "type_name": "RequestLimitError", "message": "Request Limit Reached", "detail": "You have reached your limit of 2000", "ref": "https://developers.apideck.com/errors#requestlimiterror"}
+        "404":
+          application/json: {"status_code": 404, "error": "Not Found", "type_name": "EntityNotFoundError", "message": "Unknown Widget", "detail": "Could not find widget with id: '123'", "ref": "https://developers.apideck.com/errors#entitynotfounderror"}
+        "409":
+          application/json: {"status_code": 409, "error": "Conflict", "type_name": "ConflictError", "message": "Conflict", "detail": "A connection already exists for the target connector", "ref": "https://developers.apideck.com/errors#conflicterror"}
+        "422":
+          application/json: {"status_code": 422, "error": "Unprocessable Entity", "type_name": "InvalidStateError", "message": "Invalid State", "detail": "Unprocessable request, please verify your request headers and body.", "ref": "https://developers.apideck.com/errors#invalidstateerror"}
+        default:
+          application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestHeadersValidationError", "message": "Invalid Params", "detail": "Missing Header: x-apideck-consumer-id", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
+  webhook.webhookConsumersOne:
+    speakeasy-default-webhook-webhook-consumers-one:
+      parameters:
+        path:
+          id: "<id>"
+          consumer_id: "<id>"
+        header:
+          x-apideck-app-id: "dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX"
+      responses:
+        "200":
+          application/json: {"status_code": 200, "status": "OK", "data": {"consumer_id": "test_consumer_id", "created_at": "2020-09-30T07:43:32.000Z"}}
+        "400":
+          application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestValidationError", "message": "Invalid Params", "detail": "Missing property foobar", "ref": "https://developers.apideck.com/errors#requestvalidationerror", "downstream_errors": [{"message": "Account code '100' has been archived or deleted", "detail": "Each line item must reference a valid account", "code": "VALIDATION_ERROR"}]}
+        "401":
+          application/json: {"status_code": 401, "error": "Unauthorized", "type_name": "UnauthorizedError", "message": "Unauthorized Request", "detail": "Missing authentication", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
+        "402":
+          application/json: {"status_code": 402, "error": "Payment Required", "type_name": "RequestLimitError", "message": "Request Limit Reached", "detail": "You have reached your limit of 2000", "ref": "https://developers.apideck.com/errors#requestlimiterror"}
+        "404":
+          application/json: {"status_code": 404, "error": "Not Found", "type_name": "EntityNotFoundError", "message": "Unknown Widget", "detail": "Could not find widget with id: '123'", "ref": "https://developers.apideck.com/errors#entitynotfounderror"}
+        "422":
+          application/json: {"status_code": 422, "error": "Unprocessable Entity", "type_name": "InvalidStateError", "message": "Invalid State", "detail": "Unprocessable request, please verify your request headers and body.", "ref": "https://developers.apideck.com/errors#invalidstateerror"}
+        default:
+          application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestHeadersValidationError", "message": "Invalid Params", "detail": "Missing Header: x-apideck-consumer-id", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
+  webhook.webhookConsumersDelete:
+    speakeasy-default-webhook-webhook-consumers-delete:
+      parameters:
+        path:
+          id: "<id>"
+          consumer_id: "<id>"
+        header:
+          x-apideck-app-id: "dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX"
+      responses:
+        "200":
+          application/json: {"status_code": 200, "status": "OK", "data": {"id": "1234", "description": "A description", "unified_api": "crm", "status": "enabled", "disabled_reason": "retry_limit", "delivery_url": "https://example.com/my/webhook/endpoint", "execute_base_url": "https://unify.apideck.com/webhook/webhooks/1234/execute", "events": ["vault.connection.created", "vault.connection.updated"], "consumer_scope": "all", "consumer_count": 0, "updated_at": "2020-09-30T07:43:32.000Z", "created_at": "2020-09-30T07:43:32.000Z"}}
+        "400":
+          application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestValidationError", "message": "Invalid Params", "detail": "Missing property foobar", "ref": "https://developers.apideck.com/errors#requestvalidationerror", "downstream_errors": [{"message": "Account code '100' has been archived or deleted", "detail": "Each line item must reference a valid account", "code": "VALIDATION_ERROR"}]}
+        "401":
+          application/json: {"status_code": 401, "error": "Unauthorized", "type_name": "UnauthorizedError", "message": "Unauthorized Request", "detail": "Missing authentication", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
+        "402":
+          application/json: {"status_code": 402, "error": "Payment Required", "type_name": "RequestLimitError", "message": "Request Limit Reached", "detail": "You have reached your limit of 2000", "ref": "https://developers.apideck.com/errors#requestlimiterror"}
+        "404":
+          application/json: {"status_code": 404, "error": "Not Found", "type_name": "EntityNotFoundError", "message": "Unknown Widget", "detail": "Could not find widget with id: '123'", "ref": "https://developers.apideck.com/errors#entitynotfounderror"}
+        "422":
+          application/json: {"status_code": 422, "error": "Unprocessable Entity", "type_name": "InvalidStateError", "message": "Invalid State", "detail": "Unprocessable request, please verify your request headers and body.", "ref": "https://developers.apideck.com/errors#invalidstateerror"}
+        default:
+          application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestHeadersValidationError", "message": "Invalid Params", "detail": "Missing Header: x-apideck-consumer-id", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Java SDK Changes:\n* `apideck.webhook.webhookConsumers.list()`: **Added**\n* `apideck.webhook.webhookConsumers.create()`: **Added**\n* `apideck.webhook.webhookConsumers.get()`: **Added**\n* `apideck.webhook.webhookConsumers.delete()`: **Added**\n* `apideck.webhook.webhooks.list()`:  `response.data[]` **Changed**\n* `apideck.webhook.webhooks.create()`: \n  *  `request.createWebhookRequest` **Changed**\n  *  `response.data` **Changed**\n* `apideck.webhook.webhooks.get()`:  `response.data` **Changed**\n* `apideck.webhook.webhooks.update()`: \n  *  `request.updateWebhookRequest.consumerScope` **Added**\n  *  `response.data` **Changed**\n  *  `error.status[409]` **Added**\n* `apideck.webhook.webhooks.delete()`:  `response.data` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md

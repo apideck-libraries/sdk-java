@@ -10,16 +10,22 @@ public class AsyncWebhook {
     private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
     private final AsyncWebhooks webhooks;
+    private final AsyncWebhookConsumers webhookConsumers;
     private final Webhook syncSDK;
 
     AsyncWebhook(Webhook syncSDK, SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
         this.webhooks = new AsyncWebhooks(syncSDK.webhooks(), this.sdkConfiguration);
+        this.webhookConsumers = new AsyncWebhookConsumers(syncSDK.webhookConsumers(), this.sdkConfiguration);
         this.syncSDK = syncSDK;
     }
 
     public final AsyncWebhooks webhooks() {
         return webhooks;
+    }
+
+    public final AsyncWebhookConsumers webhookConsumers() {
+        return webhookConsumers;
     }
 
     /**

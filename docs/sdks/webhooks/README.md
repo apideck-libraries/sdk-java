@@ -226,7 +226,7 @@ import java.util.List;
 
 public class Application {
 
-    public static void main(String[] args) throws BadRequestResponse, UnauthorizedResponse, PaymentRequiredResponse, NotFoundResponse, UnprocessableResponse, Exception {
+    public static void main(String[] args) throws Exception {
 
         Apideck sdk = Apideck.builder()
                 .appId("dSBdXd2H6Mqwfg0atXHXYcysLJE9qyn1VwBtXHX")
@@ -272,6 +272,7 @@ public class Application {
 | models/errors/UnauthorizedResponse    | 401                                   | application/json                      |
 | models/errors/PaymentRequiredResponse | 402                                   | application/json                      |
 | models/errors/NotFoundResponse        | 404                                   | application/json                      |
+| models/errors/ConflictResponse        | 409                                   | application/json                      |
 | models/errors/UnprocessableResponse   | 422                                   | application/json                      |
 | models/errors/APIException            | 4XX, 5XX                              | \*/\*                                 |
 

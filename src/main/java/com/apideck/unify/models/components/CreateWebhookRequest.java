@@ -11,7 +11,9 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.List;
+import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 
@@ -48,23 +50,56 @@ public class CreateWebhookRequest {
     @JsonProperty("events")
     private List<WebhookEventType> events;
 
+    /**
+     * Consumers to link to the webhook. With `consumer_scope: included` (the default when this list is
+     * given on create, and the scope that linking sets on a webhook for all consumers), the webhook
+     * receives only the events of the linked consumers. With `consumer_scope: excluded`, it receives the
+     * events of every consumer except the linked ones.
+     * 
+     * <p>On create, not allowed with `consumer_scope: all`. Consumer ids match exactly. Adding the same
+     * consumer again has no effect.
+     * 
+     * <p>Available on Enterprise plans.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("consumer_ids")
+    private Optional<? extends List<String>> consumerIds;
+
+    /**
+     * Which consumers the webhook receives events for. `all`: every consumer. `included`: only the
+     * consumers linked to the webhook (see `/webhook/webhooks/{id}/consumers`); with no linked consumers,
+     * the webhook receives no events.
+     * 
+     * <p>`excluded`: every consumer except the linked ones; with no linked consumers, the webhook receives
+     * the events of every consumer. `included` and `excluded` are available on Enterprise plans.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("consumer_scope")
+    private Optional<? extends ConsumerScope> consumerScope;
+
     @JsonCreator
     public CreateWebhookRequest(
             @JsonProperty("description") JsonNullable<String> description,
             @JsonProperty("unified_api") UnifiedApiId unifiedApi,
             @JsonProperty("status") Status status,
             @JsonProperty("delivery_url") String deliveryUrl,
-            @JsonProperty("events") List<WebhookEventType> events) {
+            @JsonProperty("events") List<WebhookEventType> events,
+            @JsonProperty("consumer_ids") Optional<? extends List<String>> consumerIds,
+            @JsonProperty("consumer_scope") Optional<? extends ConsumerScope> consumerScope) {
         Utils.checkNotNull(description, "description");
         Utils.checkNotNull(unifiedApi, "unifiedApi");
         Utils.checkNotNull(status, "status");
         Utils.checkNotNull(deliveryUrl, "deliveryUrl");
         Utils.checkNotNull(events, "events");
+        Utils.checkNotNull(consumerIds, "consumerIds");
+        Utils.checkNotNull(consumerScope, "consumerScope");
         this.description = description;
         this.unifiedApi = unifiedApi;
         this.status = status;
         this.deliveryUrl = deliveryUrl;
         this.events = events;
+        this.consumerIds = consumerIds;
+        this.consumerScope = consumerScope;
     }
     
     public CreateWebhookRequest(
@@ -73,7 +108,8 @@ public class CreateWebhookRequest {
             String deliveryUrl,
             List<WebhookEventType> events) {
         this(JsonNullable.undefined(), unifiedApi, status,
-            deliveryUrl, events);
+            deliveryUrl, events, Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -115,6 +151,37 @@ public class CreateWebhookRequest {
     @JsonIgnore
     public List<WebhookEventType> events() {
         return events;
+    }
+
+    /**
+     * Consumers to link to the webhook. With `consumer_scope: included` (the default when this list is
+     * given on create, and the scope that linking sets on a webhook for all consumers), the webhook
+     * receives only the events of the linked consumers. With `consumer_scope: excluded`, it receives the
+     * events of every consumer except the linked ones.
+     * 
+     * <p>On create, not allowed with `consumer_scope: all`. Consumer ids match exactly. Adding the same
+     * consumer again has no effect.
+     * 
+     * <p>Available on Enterprise plans.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<List<String>> consumerIds() {
+        return (Optional<List<String>>) consumerIds;
+    }
+
+    /**
+     * Which consumers the webhook receives events for. `all`: every consumer. `included`: only the
+     * consumers linked to the webhook (see `/webhook/webhooks/{id}/consumers`); with no linked consumers,
+     * the webhook receives no events.
+     * 
+     * <p>`excluded`: every consumer except the linked ones; with no linked consumers, the webhook receives
+     * the events of every consumer. `included` and `excluded` are available on Enterprise plans.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<ConsumerScope> consumerScope() {
+        return (Optional<ConsumerScope>) consumerScope;
     }
 
     public static Builder builder() {
@@ -177,6 +244,70 @@ public class CreateWebhookRequest {
         return this;
     }
 
+    /**
+     * Consumers to link to the webhook. With `consumer_scope: included` (the default when this list is
+     * given on create, and the scope that linking sets on a webhook for all consumers), the webhook
+     * receives only the events of the linked consumers. With `consumer_scope: excluded`, it receives the
+     * events of every consumer except the linked ones.
+     * 
+     * <p>On create, not allowed with `consumer_scope: all`. Consumer ids match exactly. Adding the same
+     * consumer again has no effect.
+     * 
+     * <p>Available on Enterprise plans.
+     */
+    public CreateWebhookRequest withConsumerIds(List<String> consumerIds) {
+        Utils.checkNotNull(consumerIds, "consumerIds");
+        this.consumerIds = Optional.ofNullable(consumerIds);
+        return this;
+    }
+
+
+    /**
+     * Consumers to link to the webhook. With `consumer_scope: included` (the default when this list is
+     * given on create, and the scope that linking sets on a webhook for all consumers), the webhook
+     * receives only the events of the linked consumers. With `consumer_scope: excluded`, it receives the
+     * events of every consumer except the linked ones.
+     * 
+     * <p>On create, not allowed with `consumer_scope: all`. Consumer ids match exactly. Adding the same
+     * consumer again has no effect.
+     * 
+     * <p>Available on Enterprise plans.
+     */
+    public CreateWebhookRequest withConsumerIds(Optional<? extends List<String>> consumerIds) {
+        Utils.checkNotNull(consumerIds, "consumerIds");
+        this.consumerIds = consumerIds;
+        return this;
+    }
+
+    /**
+     * Which consumers the webhook receives events for. `all`: every consumer. `included`: only the
+     * consumers linked to the webhook (see `/webhook/webhooks/{id}/consumers`); with no linked consumers,
+     * the webhook receives no events.
+     * 
+     * <p>`excluded`: every consumer except the linked ones; with no linked consumers, the webhook receives
+     * the events of every consumer. `included` and `excluded` are available on Enterprise plans.
+     */
+    public CreateWebhookRequest withConsumerScope(ConsumerScope consumerScope) {
+        Utils.checkNotNull(consumerScope, "consumerScope");
+        this.consumerScope = Optional.ofNullable(consumerScope);
+        return this;
+    }
+
+
+    /**
+     * Which consumers the webhook receives events for. `all`: every consumer. `included`: only the
+     * consumers linked to the webhook (see `/webhook/webhooks/{id}/consumers`); with no linked consumers,
+     * the webhook receives no events.
+     * 
+     * <p>`excluded`: every consumer except the linked ones; with no linked consumers, the webhook receives
+     * the events of every consumer. `included` and `excluded` are available on Enterprise plans.
+     */
+    public CreateWebhookRequest withConsumerScope(Optional<? extends ConsumerScope> consumerScope) {
+        Utils.checkNotNull(consumerScope, "consumerScope");
+        this.consumerScope = consumerScope;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -191,14 +322,17 @@ public class CreateWebhookRequest {
             Utils.enhancedDeepEquals(this.unifiedApi, other.unifiedApi) &&
             Utils.enhancedDeepEquals(this.status, other.status) &&
             Utils.enhancedDeepEquals(this.deliveryUrl, other.deliveryUrl) &&
-            Utils.enhancedDeepEquals(this.events, other.events);
+            Utils.enhancedDeepEquals(this.events, other.events) &&
+            Utils.enhancedDeepEquals(this.consumerIds, other.consumerIds) &&
+            Utils.enhancedDeepEquals(this.consumerScope, other.consumerScope);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             description, unifiedApi, status,
-            deliveryUrl, events);
+            deliveryUrl, events, consumerIds,
+            consumerScope);
     }
     
     @Override
@@ -208,7 +342,9 @@ public class CreateWebhookRequest {
                 "unifiedApi", unifiedApi,
                 "status", status,
                 "deliveryUrl", deliveryUrl,
-                "events", events);
+                "events", events,
+                "consumerIds", consumerIds,
+                "consumerScope", consumerScope);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -223,6 +359,10 @@ public class CreateWebhookRequest {
         private String deliveryUrl;
 
         private List<WebhookEventType> events;
+
+        private Optional<? extends List<String>> consumerIds = Optional.empty();
+
+        private Optional<? extends ConsumerScope> consumerScope = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -288,11 +428,76 @@ public class CreateWebhookRequest {
             return this;
         }
 
+
+        /**
+         * Consumers to link to the webhook. With `consumer_scope: included` (the default when this list is
+         * given on create, and the scope that linking sets on a webhook for all consumers), the webhook
+         * receives only the events of the linked consumers. With `consumer_scope: excluded`, it receives the
+         * events of every consumer except the linked ones.
+         * 
+         * <p>On create, not allowed with `consumer_scope: all`. Consumer ids match exactly. Adding the same
+         * consumer again has no effect.
+         * 
+         * <p>Available on Enterprise plans.
+         */
+        public Builder consumerIds(List<String> consumerIds) {
+            Utils.checkNotNull(consumerIds, "consumerIds");
+            this.consumerIds = Optional.ofNullable(consumerIds);
+            return this;
+        }
+
+        /**
+         * Consumers to link to the webhook. With `consumer_scope: included` (the default when this list is
+         * given on create, and the scope that linking sets on a webhook for all consumers), the webhook
+         * receives only the events of the linked consumers. With `consumer_scope: excluded`, it receives the
+         * events of every consumer except the linked ones.
+         * 
+         * <p>On create, not allowed with `consumer_scope: all`. Consumer ids match exactly. Adding the same
+         * consumer again has no effect.
+         * 
+         * <p>Available on Enterprise plans.
+         */
+        public Builder consumerIds(Optional<? extends List<String>> consumerIds) {
+            Utils.checkNotNull(consumerIds, "consumerIds");
+            this.consumerIds = consumerIds;
+            return this;
+        }
+
+
+        /**
+         * Which consumers the webhook receives events for. `all`: every consumer. `included`: only the
+         * consumers linked to the webhook (see `/webhook/webhooks/{id}/consumers`); with no linked consumers,
+         * the webhook receives no events.
+         * 
+         * <p>`excluded`: every consumer except the linked ones; with no linked consumers, the webhook receives
+         * the events of every consumer. `included` and `excluded` are available on Enterprise plans.
+         */
+        public Builder consumerScope(ConsumerScope consumerScope) {
+            Utils.checkNotNull(consumerScope, "consumerScope");
+            this.consumerScope = Optional.ofNullable(consumerScope);
+            return this;
+        }
+
+        /**
+         * Which consumers the webhook receives events for. `all`: every consumer. `included`: only the
+         * consumers linked to the webhook (see `/webhook/webhooks/{id}/consumers`); with no linked consumers,
+         * the webhook receives no events.
+         * 
+         * <p>`excluded`: every consumer except the linked ones; with no linked consumers, the webhook receives
+         * the events of every consumer. `included` and `excluded` are available on Enterprise plans.
+         */
+        public Builder consumerScope(Optional<? extends ConsumerScope> consumerScope) {
+            Utils.checkNotNull(consumerScope, "consumerScope");
+            this.consumerScope = consumerScope;
+            return this;
+        }
+
         public CreateWebhookRequest build() {
 
             return new CreateWebhookRequest(
                 description, unifiedApi, status,
-                deliveryUrl, events);
+                deliveryUrl, events, consumerIds,
+                consumerScope);
         }
 
     }

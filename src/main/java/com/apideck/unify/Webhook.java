@@ -11,15 +11,21 @@ public class Webhook {
     private final SDKConfiguration sdkConfiguration;
     private final AsyncWebhook asyncSDK;
     private final Webhooks webhooks;
+    private final WebhookConsumers webhookConsumers;
 
     Webhook(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
         this.webhooks = new Webhooks(this.sdkConfiguration);
+        this.webhookConsumers = new WebhookConsumers(this.sdkConfiguration);
         this.asyncSDK = new AsyncWebhook(this, sdkConfiguration);
     }
 
     public final Webhooks webhooks() {
         return webhooks;
+    }
+
+    public final WebhookConsumers webhookConsumers() {
+        return webhookConsumers;
     }
 
     /**

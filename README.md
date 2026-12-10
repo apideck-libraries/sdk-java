@@ -51,7 +51,7 @@ The samples below show how a published SDK artifact is used:
 
 Gradle:
 ```groovy
-implementation 'com.apideck:unify:0.67.0'
+implementation 'com.apideck:unify:0.68.0'
 ```
 
 Maven:
@@ -59,7 +59,7 @@ Maven:
 <dependency>
     <groupId>com.apideck</groupId>
     <artifactId>unify</artifactId>
-    <version>0.67.0</version>
+    <version>0.68.0</version>
 </dependency>
 ```
 
@@ -890,6 +890,13 @@ For full model-specific examples (including Java 11/16/21 variants), see each un
 
 * [state](docs/sdks/validateconnection/README.md#state) - Validate Connection State
 
+### [Webhook.WebhookConsumers](docs/sdks/webhookconsumers/README.md)
+
+* [list](docs/sdks/webhookconsumers/README.md#list) - List webhook consumers
+* [create](docs/sdks/webhookconsumers/README.md#create) - Add webhook consumers
+* [get](docs/sdks/webhookconsumers/README.md#get) - Get webhook consumer
+* [delete](docs/sdks/webhookconsumers/README.md#delete) - Remove webhook consumer
+
 ### [Webhook.Webhooks](docs/sdks/webhooks/README.md)
 
 * [list](docs/sdks/webhooks/README.md#list) - List webhook subscriptions
@@ -1276,8 +1283,8 @@ public class Application {
 many more subclasses in the JDK platform).
 
 **Inherit from [`ApideckError`](./src/main/java/models/errors/ApideckError.java)**:
-* [`com.apideck.unify.models.errors.Unauthorized`](./src/main/java/models/errors/com.apideck.unify.models.errors.Unauthorized.java): Unauthorized. Status code `401`. Applicable to 6 of 388 methods.*
-* [`com.apideck.unify.models.errors.ConflictResponse`](./src/main/java/models/errors/com.apideck.unify.models.errors.ConflictResponse.java): Conflict — a connection already exists for the target connector. Status code `409`. Applicable to 1 of 388 methods.*
+* [`com.apideck.unify.models.errors.Unauthorized`](./src/main/java/models/errors/com.apideck.unify.models.errors.Unauthorized.java): Unauthorized. Status code `401`. Applicable to 6 of 392 methods.*
+* [`com.apideck.unify.models.errors.ConflictResponse`](./src/main/java/models/errors/com.apideck.unify.models.errors.ConflictResponse.java): Conflict — a connection already exists for the target connector. Status code `409`. Applicable to 3 of 392 methods.*
 
 
 </details>

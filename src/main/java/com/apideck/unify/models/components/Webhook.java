@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.lang.Long;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
@@ -73,6 +74,23 @@ public class Webhook {
     private List<WebhookEventType> events;
 
     /**
+     * Which consumers the webhook receives events for. `all`: every consumer. `included`: only the
+     * consumers linked to the webhook (see `/webhook/webhooks/{id}/consumers`); with no linked consumers,
+     * the webhook receives no events.
+     * 
+     * <p>`excluded`: every consumer except the linked ones; with no linked consumers, the webhook receives
+     * the events of every consumer. `included` and `excluded` are available on Enterprise plans.
+     */
+    @JsonProperty("consumer_scope")
+    private ConsumerScope consumerScope;
+
+    /**
+     * Number of consumers linked to the webhook. Always 0 when `consumer_scope` is `all`.
+     */
+    @JsonProperty("consumer_count")
+    private long consumerCount;
+
+    /**
      * The date and time when the object was last updated.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -96,6 +114,8 @@ public class Webhook {
             @JsonProperty("delivery_url") String deliveryUrl,
             @JsonProperty("execute_base_url") String executeBaseUrl,
             @JsonProperty("events") List<WebhookEventType> events,
+            @JsonProperty("consumer_scope") ConsumerScope consumerScope,
+            @JsonProperty("consumer_count") long consumerCount,
             @JsonProperty("updated_at") JsonNullable<OffsetDateTime> updatedAt,
             @JsonProperty("created_at") JsonNullable<OffsetDateTime> createdAt) {
         Utils.checkNotNull(id, "id");
@@ -106,6 +126,8 @@ public class Webhook {
         Utils.checkNotNull(deliveryUrl, "deliveryUrl");
         Utils.checkNotNull(executeBaseUrl, "executeBaseUrl");
         Utils.checkNotNull(events, "events");
+        Utils.checkNotNull(consumerScope, "consumerScope");
+        Utils.checkNotNull(consumerCount, "consumerCount");
         Utils.checkNotNull(updatedAt, "updatedAt");
         Utils.checkNotNull(createdAt, "createdAt");
         this.id = id;
@@ -116,6 +138,8 @@ public class Webhook {
         this.deliveryUrl = deliveryUrl;
         this.executeBaseUrl = executeBaseUrl;
         this.events = events;
+        this.consumerScope = consumerScope;
+        this.consumerCount = consumerCount;
         this.updatedAt = updatedAt;
         this.createdAt = createdAt;
     }
@@ -125,11 +149,13 @@ public class Webhook {
             Status status,
             String deliveryUrl,
             String executeBaseUrl,
-            List<WebhookEventType> events) {
+            List<WebhookEventType> events,
+            ConsumerScope consumerScope,
+            long consumerCount) {
         this(Optional.empty(), JsonNullable.undefined(), unifiedApi,
             status, Optional.empty(), deliveryUrl,
-            executeBaseUrl, events, JsonNullable.undefined(),
-            JsonNullable.undefined());
+            executeBaseUrl, events, consumerScope,
+            consumerCount, JsonNullable.undefined(), JsonNullable.undefined());
     }
 
     @JsonIgnore
@@ -196,6 +222,27 @@ public class Webhook {
     @JsonIgnore
     public List<WebhookEventType> events() {
         return events;
+    }
+
+    /**
+     * Which consumers the webhook receives events for. `all`: every consumer. `included`: only the
+     * consumers linked to the webhook (see `/webhook/webhooks/{id}/consumers`); with no linked consumers,
+     * the webhook receives no events.
+     * 
+     * <p>`excluded`: every consumer except the linked ones; with no linked consumers, the webhook receives
+     * the events of every consumer. `included` and `excluded` are available on Enterprise plans.
+     */
+    @JsonIgnore
+    public ConsumerScope consumerScope() {
+        return consumerScope;
+    }
+
+    /**
+     * Number of consumers linked to the webhook. Always 0 when `consumer_scope` is `all`.
+     */
+    @JsonIgnore
+    public long consumerCount() {
+        return consumerCount;
     }
 
     /**
@@ -322,6 +369,29 @@ public class Webhook {
     }
 
     /**
+     * Which consumers the webhook receives events for. `all`: every consumer. `included`: only the
+     * consumers linked to the webhook (see `/webhook/webhooks/{id}/consumers`); with no linked consumers,
+     * the webhook receives no events.
+     * 
+     * <p>`excluded`: every consumer except the linked ones; with no linked consumers, the webhook receives
+     * the events of every consumer. `included` and `excluded` are available on Enterprise plans.
+     */
+    public Webhook withConsumerScope(ConsumerScope consumerScope) {
+        Utils.checkNotNull(consumerScope, "consumerScope");
+        this.consumerScope = consumerScope;
+        return this;
+    }
+
+    /**
+     * Number of consumers linked to the webhook. Always 0 when `consumer_scope` is `all`.
+     */
+    public Webhook withConsumerCount(long consumerCount) {
+        Utils.checkNotNull(consumerCount, "consumerCount");
+        this.consumerCount = consumerCount;
+        return this;
+    }
+
+    /**
      * The date and time when the object was last updated.
      */
     public Webhook withUpdatedAt(OffsetDateTime updatedAt) {
@@ -375,6 +445,8 @@ public class Webhook {
             Utils.enhancedDeepEquals(this.deliveryUrl, other.deliveryUrl) &&
             Utils.enhancedDeepEquals(this.executeBaseUrl, other.executeBaseUrl) &&
             Utils.enhancedDeepEquals(this.events, other.events) &&
+            Utils.enhancedDeepEquals(this.consumerScope, other.consumerScope) &&
+            Utils.enhancedDeepEquals(this.consumerCount, other.consumerCount) &&
             Utils.enhancedDeepEquals(this.updatedAt, other.updatedAt) &&
             Utils.enhancedDeepEquals(this.createdAt, other.createdAt);
     }
@@ -384,8 +456,8 @@ public class Webhook {
         return Utils.enhancedHash(
             id, description, unifiedApi,
             status, disabledReason, deliveryUrl,
-            executeBaseUrl, events, updatedAt,
-            createdAt);
+            executeBaseUrl, events, consumerScope,
+            consumerCount, updatedAt, createdAt);
     }
     
     @Override
@@ -399,6 +471,8 @@ public class Webhook {
                 "deliveryUrl", deliveryUrl,
                 "executeBaseUrl", executeBaseUrl,
                 "events", events,
+                "consumerScope", consumerScope,
+                "consumerCount", consumerCount,
                 "updatedAt", updatedAt,
                 "createdAt", createdAt);
     }
@@ -421,6 +495,10 @@ public class Webhook {
         private String executeBaseUrl;
 
         private List<WebhookEventType> events;
+
+        private ConsumerScope consumerScope;
+
+        private Long consumerCount;
 
         private JsonNullable<OffsetDateTime> updatedAt = JsonNullable.undefined();
 
@@ -540,6 +618,31 @@ public class Webhook {
 
 
         /**
+         * Which consumers the webhook receives events for. `all`: every consumer. `included`: only the
+         * consumers linked to the webhook (see `/webhook/webhooks/{id}/consumers`); with no linked consumers,
+         * the webhook receives no events.
+         * 
+         * <p>`excluded`: every consumer except the linked ones; with no linked consumers, the webhook receives
+         * the events of every consumer. `included` and `excluded` are available on Enterprise plans.
+         */
+        public Builder consumerScope(ConsumerScope consumerScope) {
+            Utils.checkNotNull(consumerScope, "consumerScope");
+            this.consumerScope = consumerScope;
+            return this;
+        }
+
+
+        /**
+         * Number of consumers linked to the webhook. Always 0 when `consumer_scope` is `all`.
+         */
+        public Builder consumerCount(long consumerCount) {
+            Utils.checkNotNull(consumerCount, "consumerCount");
+            this.consumerCount = consumerCount;
+            return this;
+        }
+
+
+        /**
          * The date and time when the object was last updated.
          */
         public Builder updatedAt(OffsetDateTime updatedAt) {
@@ -581,8 +684,8 @@ public class Webhook {
             return new Webhook(
                 id, description, unifiedApi,
                 status, disabledReason, deliveryUrl,
-                executeBaseUrl, events, updatedAt,
-                createdAt);
+                executeBaseUrl, events, consumerScope,
+                consumerCount, updatedAt, createdAt);
         }
 
     }

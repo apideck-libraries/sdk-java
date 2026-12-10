@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 38254260-287a-40b6-9ac5-c2fcb654c9cc
 management:
-  docChecksum: c33b9835a9825d64fa6c67ae88c698de
-  docVersion: 10.105.0
-  speakeasyVersion: 1.813.4
-  generationVersion: 2.969.7
-  releaseVersion: 0.66.0
-  configChecksum: 83257210468ba77c47d3521bb8832f55
+  docChecksum: 2a5276b130046daf1c76bcfd1aef62af
+  docVersion: 10.106.0
+  speakeasyVersion: 1.814.0
+  generationVersion: 2.970.0
+  releaseVersion: 0.67.0
+  configChecksum: 8a67aa60918596ac038fde1e81921525
   repoURL: https://github.com/apideck-libraries/sdk-java.git
   installationURL: https://github.com/apideck-libraries/sdk-java
   published: true
 persistentEdits:
-  generation_id: c5a31c32-6305-4808-b693-4bb94415762c
-  pristine_commit_hash: 44af8cb6e2612353c346549dbabca2856cd85c8c
-  pristine_tree_hash: e2b5c840ab0b8a48288dedf35643ea554e542bb7
+  generation_id: b6b29a56-5225-48dd-bf25-a67ad1f76c5a
+  pristine_commit_hash: b3fddc47f714c8bcdbbb6f4641a854f963dbe82f
+  pristine_tree_hash: fbc538cad0e1d2ec4cf699ab7031e617a967f2c1
 features:
   java:
     acceptHeaders: 2.81.2
@@ -23,7 +23,7 @@ features:
     core: 3.57.5
     deprecations: 2.81.2
     downloadStreams: 0.1.1
-    errors: 1.0.4
+    errors: 1.0.5
     flattening: 2.81.1
     globalSecurity: 2.83.4
     globalSecurityCallbacks: 0.1.0
@@ -8497,8 +8497,8 @@ trackedFiles:
     pristine_git_object: c755c6aa377f358344e761e9cc3e7b67bc1fb479
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:221be121638ea010ad97dd3bf72775ba55b5ab17
-    pristine_git_object: 94a74398b264eb4b250bb80aedbbef38ae8677b9
+    last_write_checksum: sha1:20f2e0a70064ccc3154b301e1374534cd9f47601
+    pristine_git_object: 93fe92d9814fdbb563d2bfb33e68b717916fe34c
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -8549,8 +8549,8 @@ trackedFiles:
     pristine_git_object: 4a0e02410fa5b7542871271c9ca365ed88221f4c
   src/main/java/com/apideck/unify/Apideck.java:
     id: 2cc25e4fabba
-    last_write_checksum: sha1:545ca7159f4d1a96758f976be5bc3f17796a813d
-    pristine_git_object: 6fb65bc76158def6bf518be962e1b25814f03fdc
+    last_write_checksum: sha1:1278b0a38082bd4bf16a473be0c37d11af9dd6e6
+    pristine_git_object: 8a807ea8918359be91ae54bd84724fa183912713
   src/main/java/com/apideck/unify/ApideckCompanies.java:
     id: 9704378f4428
     last_write_checksum: sha1:368640527b2ff19ded0b5e21b4adf4f906ea7d58
@@ -9369,8 +9369,8 @@ trackedFiles:
     pristine_git_object: 7296db7ebcdcff7ee348d1f993fc4aa2a7e6c145
   src/main/java/com/apideck/unify/SDKConfiguration.java:
     id: a2b330a87142
-    last_write_checksum: sha1:7ae6c8441ee7f8f1b180387a599b768cc5ec6ae3
-    pristine_git_object: ead98fb66941da33165d60575f895f30bf64a961
+    last_write_checksum: sha1:ebfcc3b73323695e2b2485310a8c7737fdd79c89
+    pristine_git_object: 9f73b077f8d8db8ec0ffe2c7697efed9a29a46ec
   src/main/java/com/apideck/unify/SalesOrders.java:
     id: 065b0fd99f1f
     last_write_checksum: sha1:263495ead26adefc6a55b3380563b052158968b0
@@ -14241,8 +14241,8 @@ trackedFiles:
     pristine_git_object: bb69a64f66d7da6d6f6960cdcd3b353ad9bc1ea1
   src/main/java/com/apideck/unify/models/errors/APIException.java:
     id: 810947f134ee
-    last_write_checksum: sha1:8097aead30db0d79617a9d70a4fd9786da0193ce
-    pristine_git_object: 84143be375af4dcb10149d324844992992282c6d
+    last_write_checksum: sha1:5aa2a2f6a38fc3f54e6b19adec8db55607edda9e
+    pristine_git_object: 165255a85ccd92ba976222c425f63f90ebcbc0a1
   src/main/java/com/apideck/unify/models/errors/ApideckError.java:
     id: def0697525fd
     last_write_checksum: sha1:1248b1a03320909f1f201e26ab0d7caf8f929f40
@@ -14257,12 +14257,12 @@ trackedFiles:
     pristine_git_object: 1be39f79dcf40f31b4447435edac0aba40c788b5
   src/main/java/com/apideck/unify/models/errors/BadRequestResponse.java:
     id: 7f6853e4f4ca
-    last_write_checksum: sha1:0121a4c59a1609fa149a9c8db17f3b48b9611e56
-    pristine_git_object: 16da4712ee8baf7e538222fd23c310bbce00f4b1
+    last_write_checksum: sha1:b93aeb2d32f6ee9ed3d37e9ce2b3d772844956ed
+    pristine_git_object: bb3cdd7f4779e668f03f1dd3f0fe87eb61ce0401
   src/main/java/com/apideck/unify/models/errors/ConflictResponse.java:
     id: d064d3330c2d
-    last_write_checksum: sha1:b715cce462b44ff5488cb37234c34c1bc98a877b
-    pristine_git_object: 8629d2e8045a88eea711a2ece5ee0357b702f476
+    last_write_checksum: sha1:ce1cf8882ebc7ec8137699e98bb4f8298bedf8ab
+    pristine_git_object: bf4b30fbbd24037f63851e9b7334ba0e62335b6d
   src/main/java/com/apideck/unify/models/errors/ConflictResponseDetail.java:
     id: 47d52de4f1b6
     last_write_checksum: sha1:db44f580ecdcf632a5db1b5564d29f8876785bc2
@@ -14305,24 +14305,24 @@ trackedFiles:
     pristine_git_object: ffdcde1772a08c7bf8429da4a139ac14598a9dc2
   src/main/java/com/apideck/unify/models/errors/MethodNotAllowedResponse.java:
     id: 3739a5cef560
-    last_write_checksum: sha1:74bb645f39299e61362634cdfb3aadc431b125b9
-    pristine_git_object: 1efcabfe47b01771f08f257dc3f6c0bfd10763f8
+    last_write_checksum: sha1:d32334195f0860dbf751d62c231a961d0bf20143
+    pristine_git_object: 866274a0812ce4440c845e3eb2e2f5913d99d65c
   src/main/java/com/apideck/unify/models/errors/MethodNotAllowedResponseDetail.java:
     id: 1500fe2a2d5b
     last_write_checksum: sha1:f9fcb54058af941e7d5cdefdff9e96e8c849f4d7
     pristine_git_object: b4b3f38a2c4f137df667681a7b8444d61241ce1a
   src/main/java/com/apideck/unify/models/errors/NotFoundResponse.java:
     id: 747f6065311d
-    last_write_checksum: sha1:251e57b2088ad7c71218d696260a20a2f7c397e8
-    pristine_git_object: bde55eca6ed6d009692bf3716edf7edc367c2c73
+    last_write_checksum: sha1:d36264973244ae2773fe4064d43d8d0f17862724
+    pristine_git_object: a4da6f3facf18d088d9811fb3b7bb8827af882b2
   src/main/java/com/apideck/unify/models/errors/NotFoundResponseDetail.java:
     id: 1f941cc9f6a1
     last_write_checksum: sha1:6ce57481de7f588833754fb33012a559f6826840
     pristine_git_object: 92ebe1c3e1c9092907dd1b04e9192affec851fee
   src/main/java/com/apideck/unify/models/errors/PaymentRequiredResponse.java:
     id: 8c43f7e33385
-    last_write_checksum: sha1:fa7bc806b3885e6b0a5babeb550730883587f8c2
-    pristine_git_object: 82d07bd1bc5bc88d3e25d7137f40eb08cbe28a06
+    last_write_checksum: sha1:fec8429fbfb38bd819cc169f5f1f58dc2d79217c
+    pristine_git_object: 8979bce8dc4bd863c58b38db01d2048243afe69a
   src/main/java/com/apideck/unify/models/errors/Request.java:
     id: a2e699c99ed2
     last_write_checksum: sha1:9a83869a8c7f4b5ae7a7ea960d1c1c555e735eb5
@@ -14337,24 +14337,24 @@ trackedFiles:
     pristine_git_object: b9d162021e517728cac17ddc75638f8b00ae8798
   src/main/java/com/apideck/unify/models/errors/Unauthorized.java:
     id: 760e3e24cd95
-    last_write_checksum: sha1:6810af1bb7811b5c748c1b20aae415c50b108ed8
-    pristine_git_object: b3c9010c8791298fc1f328a22ee9afff45b03176
+    last_write_checksum: sha1:24b095f9a0e06f7c8618d6dfcaf73aa95d9fb6f1
+    pristine_git_object: 475fc04cf5eef3f44a6e0d71763ef6fed73ae353
   src/main/java/com/apideck/unify/models/errors/UnauthorizedDetail.java:
     id: 4c6f99528553
     last_write_checksum: sha1:956b0d3ab0b82bca2fec11e414227134d50166cd
     pristine_git_object: 6882821891cf5db04a7958c37c689d0bc969ccc1
   src/main/java/com/apideck/unify/models/errors/UnauthorizedResponse.java:
     id: 5a9fb4d61a6e
-    last_write_checksum: sha1:65c4ecd412e91b5f0a6911177e0b11b8f5c56169
-    pristine_git_object: 07df6b1e47e387ba1073fb94212e124a99e66bd7
+    last_write_checksum: sha1:f1ee3e9c057fb491067767e140360a9ac17c170a
+    pristine_git_object: ef82aa82f53f0d736b8ab5582a502be600b9b0cd
   src/main/java/com/apideck/unify/models/errors/UnauthorizedResponseDetail.java:
     id: 20b1450b9fa4
     last_write_checksum: sha1:f8d167314396cc9c8473d715b3512d3cc5b819ad
     pristine_git_object: c665320cd9feaff695a7b67ad2b7931edaa27da9
   src/main/java/com/apideck/unify/models/errors/UnprocessableResponse.java:
     id: 03b8b96c0203
-    last_write_checksum: sha1:7a890a0b6ca5c971e7f961201c6aa3a93686bcab
-    pristine_git_object: 148a997940a92d2f39a77eb6ab4f55ec4ede06e1
+    last_write_checksum: sha1:8f273152d0e575bb73c6152f41a5242df8fed5b0
+    pristine_git_object: a3d2e518cbc789f1acb7117a8f6ff07fd4a765d9
   src/main/java/com/apideck/unify/models/errors/UnprocessableResponseDetail.java:
     id: 078a667fdb2e
     last_write_checksum: sha1:9daa2f7b22df6c6f8be94383f7ce23cf76d097c8
@@ -23969,8 +23969,8 @@ trackedFiles:
     pristine_git_object: a3671d895e2e74ba930820ca15b37b818ececa98
   src/main/java/com/apideck/unify/utils/Utils.java:
     id: 3da5c3f514a9
-    last_write_checksum: sha1:599e5bf3a2304eb181cd8f93634e193ed31c491f
-    pristine_git_object: a61354f75101f8c7ba3a4596a94700d084d6d4c3
+    last_write_checksum: sha1:110f5c51cbbffb81dbb9e7c6980b61d06dcff10b
+    pristine_git_object: db8b0619ed64f38e52996ced411fc4c6fcfb121c
   src/main/java/com/apideck/unify/utils/pagination/AsyncPaginator.java:
     id: 9266f1eaf8d1
     last_write_checksum: sha1:e7e69084469b58922bb71bf43885e3d1fb32723e
@@ -42569,33 +42569,6 @@ examples:
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestHeadersValidationError", "message": "Invalid Params", "detail": "Missing Header: x-apideck-consumer-id", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Java SDK Changes:
-  * `apideck.accounting.timeEntries.list()`: **Added**
-  * `apideck.accounting.timeEntries.create()`: **Added**
-  * `apideck.accounting.timeEntries.get()`: **Added**
-  * `apideck.accounting.timeEntries.update()`: **Added**
-  * `apideck.accounting.timeEntries.delete()`: **Added**
-  * `apideck.accounting.companies.list()`:  `response.data[]` **Changed**
-  * `apideck.accounting.balanceSheet.get()`:  `response.data.reports` **Changed**
-  * `apideck.accounting.profitAndLoss.get()`:  `response.data` **Changed**
-  * `apideck.accounting.generalLedgerTransactions.list()`:  `response.data[]` **Changed**
-  * `apideck.accounting.generalLedgerTransactions.get()`:  `response.data` **Changed**
-  * `apideck.accounting.trialBalance.get()`:  `response.data` **Changed**
-  * `apideck.crm.lists.list()`:  `response.data[].name` **Changed**
-  * `apideck.crm.lists.get()`:  `response.data.name` **Changed**
-  * `apideck.ecommerce.orders.list()`:  `response.data[]` **Changed**
-  * `apideck.ecommerce.orders.get()`:  `response.data` **Changed**
-  * `apideck.fileStorage.files.list()`:  `response.data[].name` **Changed**
-  * `apideck.fileStorage.files.search()`:  `response.data[].name` **Changed**
-  * `apideck.fileStorage.files.get()`:  `response.data.name` **Changed**
-  * `apideck.fileStorage.folders.get()`:  `response.data` **Changed**
-  * `apideck.fileStorage.uploadSessions.finish()`:  `response.data.name` **Changed**
-  * `apideck.hris.payrolls.list()`:  `response.data[]` **Changed**
-  * `apideck.hris.payrolls.get()`:  `response.data` **Changed**
-  * `apideck.hris.employeePayrolls.list()`:  `response.data[]` **Changed**
-  * `apideck.hris.employeePayrolls.get()`:  `response.data` **Changed**
-  * `apideck.hris.employeeSchedules.list()`:  `response.data.schedules[]` **Changed**
 generatedFiles:
   - .gitattributes
   - USAGE.md

@@ -30,8 +30,18 @@ public class Apideck {
      * SERVERS contains the list of server urls available to the SDK.
      */
     public static final String[] SERVERS = {
-
+        /*
+         * EU
+         */
         "https://unify.apideck.com",
+        /*
+         * EU
+         */
+        "https://unify-eu.apideck.com",
+        /*
+         * US
+         */
+        "https://unify-us.apideck.com",
     };
 
 

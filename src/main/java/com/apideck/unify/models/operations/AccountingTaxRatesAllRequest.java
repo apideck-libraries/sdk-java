@@ -41,8 +41,9 @@ public class AccountingTaxRatesAllRequest {
     private Optional<String> appId;
 
     /**
-     * Provide the service id you want to call (e.g., pipedrive). Only needed when a consumer has activated
-     * multiple integrations for a Unified API.
+     * Provide the service id you want to call (e.g., pipedrive). Required when the consumer has more than
+     * one usable connection for this Unified API; without it the request is rejected with a 400 listing
+     * the service ids of those connections.
      */
     @SpeakeasyMetadata("header:style=simple,explode=false,name=x-apideck-service-id")
     private Optional<String> serviceId;
@@ -160,8 +161,9 @@ public class AccountingTaxRatesAllRequest {
     }
 
     /**
-     * Provide the service id you want to call (e.g., pipedrive). Only needed when a consumer has activated
-     * multiple integrations for a Unified API.
+     * Provide the service id you want to call (e.g., pipedrive). Required when the consumer has more than
+     * one usable connection for this Unified API; without it the request is rejected with a 400 listing
+     * the service ids of those connections.
      */
     @JsonIgnore
     public Optional<String> serviceId() {
@@ -292,8 +294,9 @@ public class AccountingTaxRatesAllRequest {
     }
 
     /**
-     * Provide the service id you want to call (e.g., pipedrive). Only needed when a consumer has activated
-     * multiple integrations for a Unified API.
+     * Provide the service id you want to call (e.g., pipedrive). Required when the consumer has more than
+     * one usable connection for this Unified API; without it the request is rejected with a 400 listing
+     * the service ids of those connections.
      */
     public AccountingTaxRatesAllRequest withServiceId(String serviceId) {
         Utils.checkNotNull(serviceId, "serviceId");
@@ -303,8 +306,9 @@ public class AccountingTaxRatesAllRequest {
 
 
     /**
-     * Provide the service id you want to call (e.g., pipedrive). Only needed when a consumer has activated
-     * multiple integrations for a Unified API.
+     * Provide the service id you want to call (e.g., pipedrive). Required when the consumer has more than
+     * one usable connection for this Unified API; without it the request is rejected with a 400 listing
+     * the service ids of those connections.
      */
     public AccountingTaxRatesAllRequest withServiceId(Optional<String> serviceId) {
         Utils.checkNotNull(serviceId, "serviceId");
@@ -578,8 +582,9 @@ public class AccountingTaxRatesAllRequest {
 
 
         /**
-         * Provide the service id you want to call (e.g., pipedrive). Only needed when a consumer has activated
-         * multiple integrations for a Unified API.
+         * Provide the service id you want to call (e.g., pipedrive). Required when the consumer has more than
+         * one usable connection for this Unified API; without it the request is rejected with a 400 listing
+         * the service ids of those connections.
          */
         public Builder serviceId(String serviceId) {
             Utils.checkNotNull(serviceId, "serviceId");
@@ -588,8 +593,9 @@ public class AccountingTaxRatesAllRequest {
         }
 
         /**
-         * Provide the service id you want to call (e.g., pipedrive). Only needed when a consumer has activated
-         * multiple integrations for a Unified API.
+         * Provide the service id you want to call (e.g., pipedrive). Required when the consumer has more than
+         * one usable connection for this Unified API; without it the request is rejected with a 400 listing
+         * the service ids of those connections.
          */
         public Builder serviceId(Optional<String> serviceId) {
             Utils.checkNotNull(serviceId, "serviceId");

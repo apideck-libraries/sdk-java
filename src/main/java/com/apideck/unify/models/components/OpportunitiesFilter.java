@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.lang.Double;
 import java.lang.Override;
 import java.lang.String;
+import java.time.OffsetDateTime;
 import java.util.Optional;
 
 
@@ -62,6 +63,10 @@ public class OpportunitiesFilter {
     @SpeakeasyMetadata("queryParam:name=primary_contact_id")
     private Optional<String> primaryContactId;
 
+
+    @SpeakeasyMetadata("queryParam:name=updated_since")
+    private Optional<OffsetDateTime> updatedSince;
+
     @JsonCreator
     public OpportunitiesFilter(
             Optional<String> title,
@@ -71,7 +76,8 @@ public class OpportunitiesFilter {
             Optional<Double> winProbability,
             Optional<String> companyId,
             Optional<String> ownerId,
-            Optional<String> primaryContactId) {
+            Optional<String> primaryContactId,
+            Optional<OffsetDateTime> updatedSince) {
         Utils.checkNotNull(title, "title");
         Utils.checkNotNull(status, "status");
         Utils.checkNotNull(statusId, "statusId");
@@ -80,6 +86,7 @@ public class OpportunitiesFilter {
         Utils.checkNotNull(companyId, "companyId");
         Utils.checkNotNull(ownerId, "ownerId");
         Utils.checkNotNull(primaryContactId, "primaryContactId");
+        Utils.checkNotNull(updatedSince, "updatedSince");
         this.title = title;
         this.status = status;
         this.statusId = statusId;
@@ -88,12 +95,13 @@ public class OpportunitiesFilter {
         this.companyId = companyId;
         this.ownerId = ownerId;
         this.primaryContactId = primaryContactId;
+        this.updatedSince = updatedSince;
     }
     
     public OpportunitiesFilter() {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -158,6 +166,11 @@ public class OpportunitiesFilter {
     @JsonIgnore
     public Optional<String> primaryContactId() {
         return primaryContactId;
+    }
+
+    @JsonIgnore
+    public Optional<OffsetDateTime> updatedSince() {
+        return updatedSince;
     }
 
     public static Builder builder() {
@@ -317,6 +330,19 @@ public class OpportunitiesFilter {
         return this;
     }
 
+    public OpportunitiesFilter withUpdatedSince(OffsetDateTime updatedSince) {
+        Utils.checkNotNull(updatedSince, "updatedSince");
+        this.updatedSince = Optional.ofNullable(updatedSince);
+        return this;
+    }
+
+
+    public OpportunitiesFilter withUpdatedSince(Optional<OffsetDateTime> updatedSince) {
+        Utils.checkNotNull(updatedSince, "updatedSince");
+        this.updatedSince = updatedSince;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -334,7 +360,8 @@ public class OpportunitiesFilter {
             Utils.enhancedDeepEquals(this.winProbability, other.winProbability) &&
             Utils.enhancedDeepEquals(this.companyId, other.companyId) &&
             Utils.enhancedDeepEquals(this.ownerId, other.ownerId) &&
-            Utils.enhancedDeepEquals(this.primaryContactId, other.primaryContactId);
+            Utils.enhancedDeepEquals(this.primaryContactId, other.primaryContactId) &&
+            Utils.enhancedDeepEquals(this.updatedSince, other.updatedSince);
     }
     
     @Override
@@ -342,7 +369,7 @@ public class OpportunitiesFilter {
         return Utils.enhancedHash(
             title, status, statusId,
             monetaryAmount, winProbability, companyId,
-            ownerId, primaryContactId);
+            ownerId, primaryContactId, updatedSince);
     }
     
     @Override
@@ -355,7 +382,8 @@ public class OpportunitiesFilter {
                 "winProbability", winProbability,
                 "companyId", companyId,
                 "ownerId", ownerId,
-                "primaryContactId", primaryContactId);
+                "primaryContactId", primaryContactId,
+                "updatedSince", updatedSince);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -376,6 +404,8 @@ public class OpportunitiesFilter {
         private Optional<String> ownerId = Optional.empty();
 
         private Optional<String> primaryContactId = Optional.empty();
+
+        private Optional<OffsetDateTime> updatedSince = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -533,12 +563,25 @@ public class OpportunitiesFilter {
             return this;
         }
 
+
+        public Builder updatedSince(OffsetDateTime updatedSince) {
+            Utils.checkNotNull(updatedSince, "updatedSince");
+            this.updatedSince = Optional.ofNullable(updatedSince);
+            return this;
+        }
+
+        public Builder updatedSince(Optional<OffsetDateTime> updatedSince) {
+            Utils.checkNotNull(updatedSince, "updatedSince");
+            this.updatedSince = updatedSince;
+            return this;
+        }
+
         public OpportunitiesFilter build() {
 
             return new OpportunitiesFilter(
                 title, status, statusId,
                 monetaryAmount, winProbability, companyId,
-                ownerId, primaryContactId);
+                ownerId, primaryContactId, updatedSince);
         }
 
     }

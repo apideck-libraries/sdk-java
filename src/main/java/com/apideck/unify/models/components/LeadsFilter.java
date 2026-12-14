@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.lang.Override;
 import java.lang.String;
+import java.time.OffsetDateTime;
 import java.util.Optional;
 
 
@@ -43,28 +44,35 @@ public class LeadsFilter {
     @SpeakeasyMetadata("queryParam:name=phone_number")
     private Optional<String> phoneNumber;
 
+
+    @SpeakeasyMetadata("queryParam:name=updated_since")
+    private Optional<OffsetDateTime> updatedSince;
+
     @JsonCreator
     public LeadsFilter(
             Optional<String> name,
             Optional<String> firstName,
             Optional<String> lastName,
             Optional<String> email,
-            Optional<String> phoneNumber) {
+            Optional<String> phoneNumber,
+            Optional<OffsetDateTime> updatedSince) {
         Utils.checkNotNull(name, "name");
         Utils.checkNotNull(firstName, "firstName");
         Utils.checkNotNull(lastName, "lastName");
         Utils.checkNotNull(email, "email");
         Utils.checkNotNull(phoneNumber, "phoneNumber");
+        Utils.checkNotNull(updatedSince, "updatedSince");
         this.name = name;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.phoneNumber = phoneNumber;
+        this.updatedSince = updatedSince;
     }
     
     public LeadsFilter() {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -105,6 +113,11 @@ public class LeadsFilter {
     @JsonIgnore
     public Optional<String> phoneNumber() {
         return phoneNumber;
+    }
+
+    @JsonIgnore
+    public Optional<OffsetDateTime> updatedSince() {
+        return updatedSince;
     }
 
     public static Builder builder() {
@@ -207,6 +220,19 @@ public class LeadsFilter {
         return this;
     }
 
+    public LeadsFilter withUpdatedSince(OffsetDateTime updatedSince) {
+        Utils.checkNotNull(updatedSince, "updatedSince");
+        this.updatedSince = Optional.ofNullable(updatedSince);
+        return this;
+    }
+
+
+    public LeadsFilter withUpdatedSince(Optional<OffsetDateTime> updatedSince) {
+        Utils.checkNotNull(updatedSince, "updatedSince");
+        this.updatedSince = updatedSince;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -221,14 +247,15 @@ public class LeadsFilter {
             Utils.enhancedDeepEquals(this.firstName, other.firstName) &&
             Utils.enhancedDeepEquals(this.lastName, other.lastName) &&
             Utils.enhancedDeepEquals(this.email, other.email) &&
-            Utils.enhancedDeepEquals(this.phoneNumber, other.phoneNumber);
+            Utils.enhancedDeepEquals(this.phoneNumber, other.phoneNumber) &&
+            Utils.enhancedDeepEquals(this.updatedSince, other.updatedSince);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             name, firstName, lastName,
-            email, phoneNumber);
+            email, phoneNumber, updatedSince);
     }
     
     @Override
@@ -238,7 +265,8 @@ public class LeadsFilter {
                 "firstName", firstName,
                 "lastName", lastName,
                 "email", email,
-                "phoneNumber", phoneNumber);
+                "phoneNumber", phoneNumber,
+                "updatedSince", updatedSince);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -253,6 +281,8 @@ public class LeadsFilter {
         private Optional<String> email = Optional.empty();
 
         private Optional<String> phoneNumber = Optional.empty();
+
+        private Optional<OffsetDateTime> updatedSince = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -353,11 +383,24 @@ public class LeadsFilter {
             return this;
         }
 
+
+        public Builder updatedSince(OffsetDateTime updatedSince) {
+            Utils.checkNotNull(updatedSince, "updatedSince");
+            this.updatedSince = Optional.ofNullable(updatedSince);
+            return this;
+        }
+
+        public Builder updatedSince(Optional<OffsetDateTime> updatedSince) {
+            Utils.checkNotNull(updatedSince, "updatedSince");
+            this.updatedSince = updatedSince;
+            return this;
+        }
+
         public LeadsFilter build() {
 
             return new LeadsFilter(
                 name, firstName, lastName,
-                email, phoneNumber);
+                email, phoneNumber, updatedSince);
         }
 
     }

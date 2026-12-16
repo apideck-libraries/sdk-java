@@ -1589,3 +1589,13 @@ Based on:
 - [java v0.71.0] .
 ### Releases
 - [Maven Central v0.71.0] https://central.sonatype.com/artifact/com.apideck/unify/0.71.0 - .
+
+## 2026-12-16 13:33:11
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.4 (2.973.3) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v0.71.1] .
+### Releases
+- [Maven Central v0.71.1] https://central.sonatype.com/artifact/com.apideck/unify/0.71.1 - .

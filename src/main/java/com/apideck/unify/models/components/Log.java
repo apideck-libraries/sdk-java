@@ -32,6 +32,16 @@ public class Log {
     private String baseUrl;
 
     /**
+     * Number of calls this request was billed: 1 for the request itself, plus 1 for each additional billed
+     * call made on its behalf, such as workflow steps, lookups and pages fetched after the first. Set on
+     * Unify and Proxy parent requests only. Null on child requests, on other requests and on requests
+     * logged before this field was added.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("billed_count")
+    private JsonNullable<Long> billedCount;
+
+    /**
      * Indicates whether or not this is a child or parent request.
      */
     @JsonProperty("child_request")
@@ -152,6 +162,7 @@ public class Log {
     public Log(
             @JsonProperty("api_style") String apiStyle,
             @JsonProperty("base_url") String baseUrl,
+            @JsonProperty("billed_count") JsonNullable<Long> billedCount,
             @JsonProperty("child_request") boolean childRequest,
             @JsonProperty("consumer_id") String consumerId,
             @JsonProperty("duration") double duration,
@@ -173,6 +184,7 @@ public class Log {
             @JsonProperty("unified_api") LogUnifiedApi unifiedApi) {
         Utils.checkNotNull(apiStyle, "apiStyle");
         Utils.checkNotNull(baseUrl, "baseUrl");
+        Utils.checkNotNull(billedCount, "billedCount");
         Utils.checkNotNull(childRequest, "childRequest");
         Utils.checkNotNull(consumerId, "consumerId");
         Utils.checkNotNull(duration, "duration");
@@ -194,6 +206,7 @@ public class Log {
         Utils.checkNotNull(unifiedApi, "unifiedApi");
         this.apiStyle = apiStyle;
         this.baseUrl = baseUrl;
+        this.billedCount = billedCount;
         this.childRequest = childRequest;
         this.consumerId = consumerId;
         this.duration = duration;
@@ -234,13 +247,14 @@ public class Log {
             boolean success,
             String timestamp,
             LogUnifiedApi unifiedApi) {
-        this(apiStyle, baseUrl, childRequest,
-            consumerId, duration, JsonNullable.undefined(),
-            execution, hasChildren, httpMethod,
-            id, latency, operation,
-            Optional.empty(), path, sandbox,
-            service, JsonNullable.undefined(), statusCode,
-            success, timestamp, unifiedApi);
+        this(apiStyle, baseUrl, JsonNullable.undefined(),
+            childRequest, consumerId, duration,
+            JsonNullable.undefined(), execution, hasChildren,
+            httpMethod, id, latency,
+            operation, Optional.empty(), path,
+            sandbox, service, JsonNullable.undefined(),
+            statusCode, success, timestamp,
+            unifiedApi);
     }
 
     /**
@@ -257,6 +271,17 @@ public class Log {
     @JsonIgnore
     public String baseUrl() {
         return baseUrl;
+    }
+
+    /**
+     * Number of calls this request was billed: 1 for the request itself, plus 1 for each additional billed
+     * call made on its behalf, such as workflow steps, lookups and pages fetched after the first. Set on
+     * Unify and Proxy parent requests only. Null on child requests, on other requests and on requests
+     * logged before this field was added.
+     */
+    @JsonIgnore
+    public JsonNullable<Long> billedCount() {
+        return billedCount;
     }
 
     /**
@@ -431,6 +456,30 @@ public class Log {
     public Log withBaseUrl(String baseUrl) {
         Utils.checkNotNull(baseUrl, "baseUrl");
         this.baseUrl = baseUrl;
+        return this;
+    }
+
+    /**
+     * Number of calls this request was billed: 1 for the request itself, plus 1 for each additional billed
+     * call made on its behalf, such as workflow steps, lookups and pages fetched after the first. Set on
+     * Unify and Proxy parent requests only. Null on child requests, on other requests and on requests
+     * logged before this field was added.
+     */
+    public Log withBilledCount(long billedCount) {
+        Utils.checkNotNull(billedCount, "billedCount");
+        this.billedCount = JsonNullable.of(billedCount);
+        return this;
+    }
+
+    /**
+     * Number of calls this request was billed: 1 for the request itself, plus 1 for each additional billed
+     * call made on its behalf, such as workflow steps, lookups and pages fetched after the first. Set on
+     * Unify and Proxy parent requests only. Null on child requests, on other requests and on requests
+     * logged before this field was added.
+     */
+    public Log withBilledCount(JsonNullable<Long> billedCount) {
+        Utils.checkNotNull(billedCount, "billedCount");
+        this.billedCount = billedCount;
         return this;
     }
 
@@ -645,6 +694,7 @@ public class Log {
         return 
             Utils.enhancedDeepEquals(this.apiStyle, other.apiStyle) &&
             Utils.enhancedDeepEquals(this.baseUrl, other.baseUrl) &&
+            Utils.enhancedDeepEquals(this.billedCount, other.billedCount) &&
             Utils.enhancedDeepEquals(this.childRequest, other.childRequest) &&
             Utils.enhancedDeepEquals(this.consumerId, other.consumerId) &&
             Utils.enhancedDeepEquals(this.duration, other.duration) &&
@@ -669,13 +719,14 @@ public class Log {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            apiStyle, baseUrl, childRequest,
-            consumerId, duration, errorMessage,
-            execution, hasChildren, httpMethod,
-            id, latency, operation,
-            parentId, path, sandbox,
-            service, sourceIp, statusCode,
-            success, timestamp, unifiedApi);
+            apiStyle, baseUrl, billedCount,
+            childRequest, consumerId, duration,
+            errorMessage, execution, hasChildren,
+            httpMethod, id, latency,
+            operation, parentId, path,
+            sandbox, service, sourceIp,
+            statusCode, success, timestamp,
+            unifiedApi);
     }
     
     @Override
@@ -683,6 +734,7 @@ public class Log {
         return Utils.toString(Log.class,
                 "apiStyle", apiStyle,
                 "baseUrl", baseUrl,
+                "billedCount", billedCount,
                 "childRequest", childRequest,
                 "consumerId", consumerId,
                 "duration", duration,
@@ -710,6 +762,8 @@ public class Log {
         private String apiStyle;
 
         private String baseUrl;
+
+        private JsonNullable<Long> billedCount = JsonNullable.undefined();
 
         private Boolean childRequest;
 
@@ -770,6 +824,31 @@ public class Log {
         public Builder baseUrl(String baseUrl) {
             Utils.checkNotNull(baseUrl, "baseUrl");
             this.baseUrl = baseUrl;
+            return this;
+        }
+
+
+        /**
+         * Number of calls this request was billed: 1 for the request itself, plus 1 for each additional billed
+         * call made on its behalf, such as workflow steps, lookups and pages fetched after the first. Set on
+         * Unify and Proxy parent requests only. Null on child requests, on other requests and on requests
+         * logged before this field was added.
+         */
+        public Builder billedCount(long billedCount) {
+            Utils.checkNotNull(billedCount, "billedCount");
+            this.billedCount = JsonNullable.of(billedCount);
+            return this;
+        }
+
+        /**
+         * Number of calls this request was billed: 1 for the request itself, plus 1 for each additional billed
+         * call made on its behalf, such as workflow steps, lookups and pages fetched after the first. Set on
+         * Unify and Proxy parent requests only. Null on child requests, on other requests and on requests
+         * logged before this field was added.
+         */
+        public Builder billedCount(JsonNullable<Long> billedCount) {
+            Utils.checkNotNull(billedCount, "billedCount");
+            this.billedCount = billedCount;
             return this;
         }
 
@@ -993,13 +1072,14 @@ public class Log {
         public Log build() {
 
             return new Log(
-                apiStyle, baseUrl, childRequest,
-                consumerId, duration, errorMessage,
-                execution, hasChildren, httpMethod,
-                id, latency, operation,
-                parentId, path, sandbox,
-                service, sourceIp, statusCode,
-                success, timestamp, unifiedApi);
+                apiStyle, baseUrl, billedCount,
+                childRequest, consumerId, duration,
+                errorMessage, execution, hasChildren,
+                httpMethod, id, latency,
+                operation, parentId, path,
+                sandbox, service, sourceIp,
+                statusCode, success, timestamp,
+                unifiedApi);
         }
 
     }

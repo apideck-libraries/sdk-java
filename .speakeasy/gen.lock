@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 38254260-287a-40b6-9ac5-c2fcb654c9cc
 management:
-  docChecksum: 8fe9955fe521de5cb6625d965247fc06
-  docVersion: 10.109.2
+  docChecksum: d8c30cefb29ac54c8a8757078e6b078e
+  docVersion: 10.111.1
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.70.1
-  configChecksum: db78ead6fe5bfab2b66527c3608073b6
+  releaseVersion: 0.71.0
+  configChecksum: 1b2d9f4729fd60c85052fa8547c39faf
   repoURL: https://github.com/apideck-libraries/sdk-java.git
   installationURL: https://github.com/apideck-libraries/sdk-java
   published: true
 persistentEdits:
-  generation_id: fae501cf-b01d-413e-8023-70eb4bdb671f
-  pristine_commit_hash: 187dd23e7b60029a420f375e58952fa26d80fc1e
-  pristine_tree_hash: c2a9dd0ebcba68cc99a14c27ec225a3b56e57264
+  generation_id: f96e93f3-adcc-43fd-b262-d46d35273e28
+  pristine_commit_hash: 8ce7cf2652015e62b3b954edf4b0ef4291b2a8c7
+  pristine_tree_hash: 69c0f76c20188cc6a87e93316d23980667e9424a
 features:
   java:
     acceptHeaders: 2.81.2
@@ -3541,8 +3541,8 @@ trackedFiles:
     pristine_git_object: affe70754088527a93fdc7a6f9006e4a5c02f190
   docs/models/components/Log.md:
     id: e6ba9167a5b8
-    last_write_checksum: sha1:15b6fac04c823ea9e59af2e6ef0c2ced4743b35d
-    pristine_git_object: 7dc172737a2b178010a49ec58a3ff4b1c912a4e9
+    last_write_checksum: sha1:b7d96ae10e72735c46aae8ce8d9ac10cb5313e40
+    pristine_git_object: 3d46ac4966a0e6560e10d84fbd8bd5b4a4fd34f5
   docs/models/components/LogUnifiedApi.md:
     id: 493928e2a731
     last_write_checksum: sha1:5f44f83d2325922dcdeab010bfd5db6c2af29302
@@ -8561,8 +8561,8 @@ trackedFiles:
     pristine_git_object: c755c6aa377f358344e761e9cc3e7b67bc1fb479
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:0f66f4bea87395ace83d51a43cda51e14117cd66
-    pristine_git_object: a17aca038e22464f8be8f329dd9d4b394e4f7257
+    last_write_checksum: sha1:dc7ab754e995eda4503be78b51a6e62f931add25
+    pristine_git_object: 625d2d1bf82e63f59c45f7e65e64eb4eaac08058
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -9437,8 +9437,8 @@ trackedFiles:
     pristine_git_object: 7296db7ebcdcff7ee348d1f993fc4aa2a7e6c145
   src/main/java/com/apideck/unify/SDKConfiguration.java:
     id: a2b330a87142
-    last_write_checksum: sha1:120f8a50ddb0e9c9e95866a13ee7933270ee889e
-    pristine_git_object: 23715fbe3f89d44cf1cb1d5714b2261f943e2f18
+    last_write_checksum: sha1:827eec510fcc533ddd91462d72e88826edf797eb
+    pristine_git_object: 3d2c87efae2f356471b94b3e1c0a6730b26053b9
   src/main/java/com/apideck/unify/SalesOrders.java:
     id: 065b0fd99f1f
     last_write_checksum: sha1:263495ead26adefc6a55b3380563b052158968b0
@@ -13013,8 +13013,8 @@ trackedFiles:
     pristine_git_object: af95a7c68a65e719fb2b42f390faf588d1cde5ad
   src/main/java/com/apideck/unify/models/components/Log.java:
     id: cca713f1bd75
-    last_write_checksum: sha1:b9d2220390b03b2a1b5d68e6141b7d8a02e6078a
-    pristine_git_object: 01843a891efc98869b01e1d44dab0bba14c8fdc8
+    last_write_checksum: sha1:cce4d554e78e98784c471541e0f1d4499f521e50
+    pristine_git_object: d3c72fa1c09ca237da29a8a682933960352d1833
   src/main/java/com/apideck/unify/models/components/LogUnifiedApi.java:
     id: ed36b98f9590
     last_write_checksum: sha1:ac12f80fedccefdb4a49677d035375553a1d9380
@@ -42863,6 +42863,9 @@ examples:
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestHeadersValidationError", "message": "Invalid Params", "detail": "Missing Header: x-apideck-consumer-id", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: |
+  ## Java SDK Changes:
+  * `apideck.vault.logs.list()`:  `response.data[].billedCount` **Added**
 generatedFiles:
   - .gitattributes
   - USAGE.md

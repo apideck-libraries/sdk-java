@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 38254260-287a-40b6-9ac5-c2fcb654c9cc
 management:
-  docChecksum: 50fed7b021a02da43a63c26b8e3fcb91
-  docVersion: 10.111.2
-  speakeasyVersion: 1.814.4
-  generationVersion: 2.973.3
-  releaseVersion: 0.71.1
-  configChecksum: 50a1c2a35a330fa3521863bf4153e502
+  docChecksum: faa36e6cf26acb1e69896f193ce7ab68
+  docVersion: 10.111.8
+  speakeasyVersion: 1.814.6
+  generationVersion: 2.973.6
+  releaseVersion: 0.71.2
+  configChecksum: 31811496c1282797be6ef1c03164fc68
   repoURL: https://github.com/apideck-libraries/sdk-java.git
   installationURL: https://github.com/apideck-libraries/sdk-java
   published: true
 persistentEdits:
-  generation_id: 3c74ec0a-ce70-4609-99a9-0764c8ffe266
-  pristine_commit_hash: 86cee77bc47b1ce689ff3e47e9aab918eaba5264
-  pristine_tree_hash: 62c07c65308faa765d6618ab6cbc373919a37143
+  generation_id: 3ff8ede6-2bc6-4f9f-98f4-909361dfb4ac
+  pristine_commit_hash: 430f69fcf41b10e5d25f283c20d7450ad8263d6f
+  pristine_tree_hash: dc638321f26d98bf3e2a53691388a9c2d36f4281
 features:
   java:
     acceptHeaders: 2.81.2
@@ -8561,8 +8561,8 @@ trackedFiles:
     pristine_git_object: c755c6aa377f358344e761e9cc3e7b67bc1fb479
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:c80b610cd71ed19cb3087812094e770fa805bb5e
-    pristine_git_object: 5cbbbe193e2d6001f51a26e52b205b18fa207453
+    last_write_checksum: sha1:e6f2dbffb8645c0473c9ad23ca2acf0bd5e37d58
+    pristine_git_object: 12dbd9843b7bc6e39aa8874a6791d2394d9b77c2
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -9437,8 +9437,8 @@ trackedFiles:
     pristine_git_object: 7296db7ebcdcff7ee348d1f993fc4aa2a7e6c145
   src/main/java/com/apideck/unify/SDKConfiguration.java:
     id: a2b330a87142
-    last_write_checksum: sha1:bc822cb6714f41ee76196af2be01647a01015a0b
-    pristine_git_object: 60d94e7a00e2dd50d09dbc6c9debde5c4d8d182e
+    last_write_checksum: sha1:d288e952d8bb0f444c0aa96dc8666a63a983329c
+    pristine_git_object: 7a9d0152da4b4c86ecbb8c20fcc2d70253615540
   src/main/java/com/apideck/unify/SalesOrders.java:
     id: 065b0fd99f1f
     last_write_checksum: sha1:263495ead26adefc6a55b3380563b052158968b0

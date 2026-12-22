@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 38254260-287a-40b6-9ac5-c2fcb654c9cc
 management:
-  docChecksum: 64131d766b3092b89c5f609e906b4488
-  docVersion: 10.112.0
+  docChecksum: 992951568151010c771f7fee6b2c3c2d
+  docVersion: 10.113.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.72.0
-  configChecksum: 12c994758eff9d01abab8988bdd3a6bb
+  releaseVersion: 0.73.0
+  configChecksum: 99353fd9d1632319c4ae0a8b456094f8
   repoURL: https://github.com/apideck-libraries/sdk-java.git
   installationURL: https://github.com/apideck-libraries/sdk-java
   published: true
 persistentEdits:
-  generation_id: bf87e89f-d0e9-459a-ac7e-4897a15896e2
-  pristine_commit_hash: aa6c0aebb8ab5bdcd7f937016c644228139195cb
-  pristine_tree_hash: 43d35ae8bce629c8f97d38e47fc8ddb42eaa486d
+  generation_id: 5c07d9eb-71d7-40b7-90ef-fc94a869dd62
+  pristine_commit_hash: be5398d88d4ed23407a25a8a73cf72877931cd91
+  pristine_tree_hash: 3f2790652bca416fe79ccb4f1d7db7e5631167b9
 features:
   java:
     acceptHeaders: 2.81.2
@@ -753,8 +753,8 @@ trackedFiles:
     pristine_git_object: 2a3be5413f54cf9ae72abc2e08a4748cdb2ac56e
   docs/models/components/BillsFilter.md:
     id: e3853bf92a55
-    last_write_checksum: sha1:9a0d4f4feb02d75d0b4c30ddee57c6b7ac5d33f7
-    pristine_git_object: f50960c6ac6a6d3a95f59c54dc7a886b834f85e1
+    last_write_checksum: sha1:b41f0f7a2bc86e51951d63423b55b52625a79676
+    pristine_git_object: d5935c9a80391a1a6e5dc6bbd9ccc0bd53e7c486
   docs/models/components/BillsFilterStatus.md:
     id: e5bd2b1895a6
     last_write_checksum: sha1:6851baa13b1f9d476ac293978b43b08008499838
@@ -5257,8 +5257,8 @@ trackedFiles:
     pristine_git_object: 23d337efaeabb2966bbeeb2cd32143509fbe00cf
   docs/models/operations/AccountingBillsAllRequest.md:
     id: b6c81876e8d0
-    last_write_checksum: sha1:985f01f334d2321e8b282964928b589c2877dcec
-    pristine_git_object: 7849a8858e1fbd5832a376bd7cb4480e5eab2ad1
+    last_write_checksum: sha1:ab9a9ee2ef5c89fd61b275942e4775eb14adf01c
+    pristine_git_object: 0a4cc30a40012a4660b893c696b6e6a430df5431
   docs/models/operations/AccountingBillsAllResponse.md:
     id: e8ca8011510c
     last_write_checksum: sha1:ce3f6e5cfa2231d872c6bf66610f4f3b86fa6635
@@ -8561,8 +8561,8 @@ trackedFiles:
     pristine_git_object: c755c6aa377f358344e761e9cc3e7b67bc1fb479
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:c77f24b23606c54afc6797c0e403ec2bf28c8dbc
-    pristine_git_object: 6e5b2dbe23144cef584b1504cd6e993448a95cbf
+    last_write_checksum: sha1:03bfcae64c7036808a2722624a61e11d25ed38c6
+    pristine_git_object: f36ea6a52c5208ddb5e63f4e7a6671ced4af2f1a
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -9437,8 +9437,8 @@ trackedFiles:
     pristine_git_object: 7296db7ebcdcff7ee348d1f993fc4aa2a7e6c145
   src/main/java/com/apideck/unify/SDKConfiguration.java:
     id: a2b330a87142
-    last_write_checksum: sha1:eafe74e5be1aa364a2296e94619209d4d98619f4
-    pristine_git_object: fe4b97d7e21ae3761172041b5c60a4af147a3f95
+    last_write_checksum: sha1:46c748d995d08e27e0685c7aa3be59b4fc598543
+    pristine_git_object: d1e28833e273f0de341098cb5a06bafea87c1f73
   src/main/java/com/apideck/unify/SalesOrders.java:
     id: 065b0fd99f1f
     last_write_checksum: sha1:263495ead26adefc6a55b3380563b052158968b0
@@ -10221,8 +10221,8 @@ trackedFiles:
     pristine_git_object: c969729e2a96eae220b9633cb89d5322dacf69b9
   src/main/java/com/apideck/unify/models/components/BillsFilter.java:
     id: 6a88816c0e0b
-    last_write_checksum: sha1:924259587e53fc4f9f800208c461262f45b0262f
-    pristine_git_object: 868efaeb92031841b1d0554c14feedd5090a88de
+    last_write_checksum: sha1:6b9267e90dde15e353eea7fcf9adbf5e2e9efc8c
+    pristine_git_object: 83c0149830a4edd121fabe07a85258d0aa3a55dd
   src/main/java/com/apideck/unify/models/components/BillsFilterStatus.java:
     id: 685ee6e14077
     last_write_checksum: sha1:c8abc43a6089da2fc243528be0944625c9bf7e5a
@@ -24522,7 +24522,7 @@ examples:
         query:
           raw: false
           limit: 20
-          filter: {"id_since": "1", "updated_since": "2020-09-30T07:43:32.000Z", "bill_number": "10001", "reference": "PO-9711", "billed_since": "2020-09-30", "due_since": "2020-09-30", "status": "paid"}
+          filter: {"ids": "12345,67890", "id_since": "1", "updated_since": "2020-09-30T07:43:32.000Z", "bill_number": "10001", "reference": "PO-9711", "billed_since": "2020-09-30", "due_since": "2020-09-30", "status": "paid"}
           sort: {"by": "updated_at", "direction": "desc"}
           pass_through: {"search": "San Francisco"}
           fields: "id,updated_at"
@@ -42863,6 +42863,7 @@ examples:
           application/json: {"status_code": 400, "error": "Bad Request", "type_name": "RequestHeadersValidationError", "message": "Invalid Params", "detail": "Missing Header: x-apideck-consumer-id", "ref": "https://developers.apideck.com/errors#unauthorizederror"}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Java SDK Changes:\n* `apideck.accounting.bills.list()`: \n  *  `request.filter` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md

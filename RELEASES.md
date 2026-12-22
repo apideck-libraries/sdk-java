@@ -1629,3 +1629,13 @@ Based on:
 - [java v0.71.4] .
 ### Releases
 - [Maven Central v0.71.4] https://central.sonatype.com/artifact/com.apideck/unify/0.71.4 - .
+
+## 2026-12-22 14:18:09
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v0.72.0] .
+### Releases
+- [Maven Central v0.72.0] https://central.sonatype.com/artifact/com.apideck/unify/0.72.0 - .

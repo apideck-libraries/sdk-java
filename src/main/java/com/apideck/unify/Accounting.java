@@ -40,6 +40,7 @@ public class Accounting {
     private final TrialBalance trialBalance;
     private final TrackingCategories trackingCategories;
     private final BillPayments billPayments;
+    private final BillPaymentRuns billPaymentRuns;
     private final Expenses expenses;
     private final AgedCreditors agedCreditors;
     private final AgedDebtors agedDebtors;
@@ -87,6 +88,7 @@ public class Accounting {
         this.trialBalance = new TrialBalance(this.sdkConfiguration);
         this.trackingCategories = new TrackingCategories(this.sdkConfiguration);
         this.billPayments = new BillPayments(this.sdkConfiguration);
+        this.billPaymentRuns = new BillPaymentRuns(this.sdkConfiguration);
         this.expenses = new Expenses(this.sdkConfiguration);
         this.agedCreditors = new AgedCreditors(this.sdkConfiguration);
         this.agedDebtors = new AgedDebtors(this.sdkConfiguration);
@@ -222,6 +224,10 @@ public class Accounting {
 
     public final BillPayments billPayments() {
         return billPayments;
+    }
+
+    public final BillPaymentRuns billPaymentRuns() {
+        return billPaymentRuns;
     }
 
     public final Expenses expenses() {

@@ -15,6 +15,12 @@ import java.util.Optional;
 
 public class CompaniesFilter {
     /**
+     * Comma-separated list of company IDs to filter by (e.g. `12345,67890`).
+     */
+    @SpeakeasyMetadata("queryParam:name=ids")
+    private Optional<String> ids;
+
+    /**
      * Name of the company to filter on
      */
     @SpeakeasyMetadata("queryParam:name=name")
@@ -30,19 +36,31 @@ public class CompaniesFilter {
 
     @JsonCreator
     public CompaniesFilter(
+            Optional<String> ids,
             Optional<String> name,
             Optional<OffsetDateTime> updatedSince,
             Optional<OffsetDateTime> createdSince) {
+        Utils.checkNotNull(ids, "ids");
         Utils.checkNotNull(name, "name");
         Utils.checkNotNull(updatedSince, "updatedSince");
         Utils.checkNotNull(createdSince, "createdSince");
+        this.ids = ids;
         this.name = name;
         this.updatedSince = updatedSince;
         this.createdSince = createdSince;
     }
     
     public CompaniesFilter() {
-        this(Optional.empty(), Optional.empty(), Optional.empty());
+        this(Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty());
+    }
+
+    /**
+     * Comma-separated list of company IDs to filter by (e.g. `12345,67890`).
+     */
+    @JsonIgnore
+    public Optional<String> ids() {
+        return ids;
     }
 
     /**
@@ -67,6 +85,25 @@ public class CompaniesFilter {
         return new Builder();
     }
 
+
+    /**
+     * Comma-separated list of company IDs to filter by (e.g. `12345,67890`).
+     */
+    public CompaniesFilter withIds(String ids) {
+        Utils.checkNotNull(ids, "ids");
+        this.ids = Optional.ofNullable(ids);
+        return this;
+    }
+
+
+    /**
+     * Comma-separated list of company IDs to filter by (e.g. `12345,67890`).
+     */
+    public CompaniesFilter withIds(Optional<String> ids) {
+        Utils.checkNotNull(ids, "ids");
+        this.ids = ids;
+        return this;
+    }
 
     /**
      * Name of the company to filter on
@@ -123,6 +160,7 @@ public class CompaniesFilter {
         }
         CompaniesFilter other = (CompaniesFilter) o;
         return 
+            Utils.enhancedDeepEquals(this.ids, other.ids) &&
             Utils.enhancedDeepEquals(this.name, other.name) &&
             Utils.enhancedDeepEquals(this.updatedSince, other.updatedSince) &&
             Utils.enhancedDeepEquals(this.createdSince, other.createdSince);
@@ -131,12 +169,14 @@ public class CompaniesFilter {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            name, updatedSince, createdSince);
+            ids, name, updatedSince,
+            createdSince);
     }
     
     @Override
     public String toString() {
         return Utils.toString(CompaniesFilter.class,
+                "ids", ids,
                 "name", name,
                 "updatedSince", updatedSince,
                 "createdSince", createdSince);
@@ -144,6 +184,8 @@ public class CompaniesFilter {
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
+
+        private Optional<String> ids = Optional.empty();
 
         private Optional<String> name = Optional.empty();
 
@@ -153,6 +195,25 @@ public class CompaniesFilter {
 
         private Builder() {
           // force use of static builder() method
+        }
+
+
+        /**
+         * Comma-separated list of company IDs to filter by (e.g. `12345,67890`).
+         */
+        public Builder ids(String ids) {
+            Utils.checkNotNull(ids, "ids");
+            this.ids = Optional.ofNullable(ids);
+            return this;
+        }
+
+        /**
+         * Comma-separated list of company IDs to filter by (e.g. `12345,67890`).
+         */
+        public Builder ids(Optional<String> ids) {
+            Utils.checkNotNull(ids, "ids");
+            this.ids = ids;
+            return this;
         }
 
 
@@ -203,7 +264,8 @@ public class CompaniesFilter {
         public CompaniesFilter build() {
 
             return new CompaniesFilter(
-                name, updatedSince, createdSince);
+                ids, name, updatedSince,
+                createdSince);
         }
 
     }

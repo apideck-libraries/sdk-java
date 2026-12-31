@@ -50,6 +50,12 @@ public class BalanceSheetFilter {
     private Optional<String> locationId;
 
     /**
+     * The ID of the department to include in the resource.
+     */
+    @SpeakeasyMetadata("queryParam:name=department_id")
+    private Optional<String> departmentId;
+
+    /**
      * The accounting method used for the report: cash or accrual.
      */
     @SpeakeasyMetadata("queryParam:name=accounting_method")
@@ -62,24 +68,28 @@ public class BalanceSheetFilter {
             Optional<Long> periodCount,
             Optional<? extends PeriodType> periodType,
             Optional<String> locationId,
+            Optional<String> departmentId,
             Optional<? extends BalanceSheetFilterAccountingMethod> accountingMethod) {
         Utils.checkNotNull(startDate, "startDate");
         Utils.checkNotNull(endDate, "endDate");
         Utils.checkNotNull(periodCount, "periodCount");
         Utils.checkNotNull(periodType, "periodType");
         Utils.checkNotNull(locationId, "locationId");
+        Utils.checkNotNull(departmentId, "departmentId");
         Utils.checkNotNull(accountingMethod, "accountingMethod");
         this.startDate = startDate;
         this.endDate = endDate;
         this.periodCount = periodCount;
         this.periodType = periodType;
         this.locationId = locationId;
+        this.departmentId = departmentId;
         this.accountingMethod = accountingMethod;
     }
     
     public BalanceSheetFilter() {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -124,6 +134,14 @@ public class BalanceSheetFilter {
     @JsonIgnore
     public Optional<String> locationId() {
         return locationId;
+    }
+
+    /**
+     * The ID of the department to include in the resource.
+     */
+    @JsonIgnore
+    public Optional<String> departmentId() {
+        return departmentId;
     }
 
     /**
@@ -242,6 +260,25 @@ public class BalanceSheetFilter {
     }
 
     /**
+     * The ID of the department to include in the resource.
+     */
+    public BalanceSheetFilter withDepartmentId(String departmentId) {
+        Utils.checkNotNull(departmentId, "departmentId");
+        this.departmentId = Optional.ofNullable(departmentId);
+        return this;
+    }
+
+
+    /**
+     * The ID of the department to include in the resource.
+     */
+    public BalanceSheetFilter withDepartmentId(Optional<String> departmentId) {
+        Utils.checkNotNull(departmentId, "departmentId");
+        this.departmentId = departmentId;
+        return this;
+    }
+
+    /**
      * The accounting method used for the report: cash or accrual.
      */
     public BalanceSheetFilter withAccountingMethod(BalanceSheetFilterAccountingMethod accountingMethod) {
@@ -275,6 +312,7 @@ public class BalanceSheetFilter {
             Utils.enhancedDeepEquals(this.periodCount, other.periodCount) &&
             Utils.enhancedDeepEquals(this.periodType, other.periodType) &&
             Utils.enhancedDeepEquals(this.locationId, other.locationId) &&
+            Utils.enhancedDeepEquals(this.departmentId, other.departmentId) &&
             Utils.enhancedDeepEquals(this.accountingMethod, other.accountingMethod);
     }
     
@@ -282,7 +320,8 @@ public class BalanceSheetFilter {
     public int hashCode() {
         return Utils.enhancedHash(
             startDate, endDate, periodCount,
-            periodType, locationId, accountingMethod);
+            periodType, locationId, departmentId,
+            accountingMethod);
     }
     
     @Override
@@ -293,6 +332,7 @@ public class BalanceSheetFilter {
                 "periodCount", periodCount,
                 "periodType", periodType,
                 "locationId", locationId,
+                "departmentId", departmentId,
                 "accountingMethod", accountingMethod);
     }
 
@@ -309,6 +349,8 @@ public class BalanceSheetFilter {
         private Optional<? extends PeriodType> periodType = Optional.empty();
 
         private Optional<String> locationId = Optional.empty();
+
+        private Optional<String> departmentId = Optional.empty();
 
         private Optional<? extends BalanceSheetFilterAccountingMethod> accountingMethod = Optional.empty();
 
@@ -419,6 +461,25 @@ public class BalanceSheetFilter {
 
 
         /**
+         * The ID of the department to include in the resource.
+         */
+        public Builder departmentId(String departmentId) {
+            Utils.checkNotNull(departmentId, "departmentId");
+            this.departmentId = Optional.ofNullable(departmentId);
+            return this;
+        }
+
+        /**
+         * The ID of the department to include in the resource.
+         */
+        public Builder departmentId(Optional<String> departmentId) {
+            Utils.checkNotNull(departmentId, "departmentId");
+            this.departmentId = departmentId;
+            return this;
+        }
+
+
+        /**
          * The accounting method used for the report: cash or accrual.
          */
         public Builder accountingMethod(BalanceSheetFilterAccountingMethod accountingMethod) {
@@ -440,7 +501,8 @@ public class BalanceSheetFilter {
 
             return new BalanceSheetFilter(
                 startDate, endDate, periodCount,
-                periodType, locationId, accountingMethod);
+                periodType, locationId, departmentId,
+                accountingMethod);
         }
 
     }

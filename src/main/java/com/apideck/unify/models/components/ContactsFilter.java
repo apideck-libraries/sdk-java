@@ -15,6 +15,12 @@ import java.util.Optional;
 
 public class ContactsFilter {
     /**
+     * Comma-separated list of contact IDs to filter by (e.g. `12345,67890`).
+     */
+    @SpeakeasyMetadata("queryParam:name=ids")
+    private Optional<String> ids;
+
+    /**
      * Name of the contact to filter on
      */
     @SpeakeasyMetadata("queryParam:name=name")
@@ -66,6 +72,7 @@ public class ContactsFilter {
 
     @JsonCreator
     public ContactsFilter(
+            Optional<String> ids,
             Optional<String> name,
             Optional<String> firstName,
             Optional<String> lastName,
@@ -75,6 +82,7 @@ public class ContactsFilter {
             Optional<String> ownerId,
             Optional<OffsetDateTime> updatedSince,
             Optional<OffsetDateTime> createdSince) {
+        Utils.checkNotNull(ids, "ids");
         Utils.checkNotNull(name, "name");
         Utils.checkNotNull(firstName, "firstName");
         Utils.checkNotNull(lastName, "lastName");
@@ -84,6 +92,7 @@ public class ContactsFilter {
         Utils.checkNotNull(ownerId, "ownerId");
         Utils.checkNotNull(updatedSince, "updatedSince");
         Utils.checkNotNull(createdSince, "createdSince");
+        this.ids = ids;
         this.name = name;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -98,7 +107,16 @@ public class ContactsFilter {
     public ContactsFilter() {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty());
+    }
+
+    /**
+     * Comma-separated list of contact IDs to filter by (e.g. `12345,67890`).
+     */
+    @JsonIgnore
+    public Optional<String> ids() {
+        return ids;
     }
 
     /**
@@ -171,6 +189,25 @@ public class ContactsFilter {
         return new Builder();
     }
 
+
+    /**
+     * Comma-separated list of contact IDs to filter by (e.g. `12345,67890`).
+     */
+    public ContactsFilter withIds(String ids) {
+        Utils.checkNotNull(ids, "ids");
+        this.ids = Optional.ofNullable(ids);
+        return this;
+    }
+
+
+    /**
+     * Comma-separated list of contact IDs to filter by (e.g. `12345,67890`).
+     */
+    public ContactsFilter withIds(Optional<String> ids) {
+        Utils.checkNotNull(ids, "ids");
+        this.ids = ids;
+        return this;
+    }
 
     /**
      * Name of the contact to filter on
@@ -341,6 +378,7 @@ public class ContactsFilter {
         }
         ContactsFilter other = (ContactsFilter) o;
         return 
+            Utils.enhancedDeepEquals(this.ids, other.ids) &&
             Utils.enhancedDeepEquals(this.name, other.name) &&
             Utils.enhancedDeepEquals(this.firstName, other.firstName) &&
             Utils.enhancedDeepEquals(this.lastName, other.lastName) &&
@@ -355,14 +393,16 @@ public class ContactsFilter {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            name, firstName, lastName,
-            email, phoneNumber, companyId,
-            ownerId, updatedSince, createdSince);
+            ids, name, firstName,
+            lastName, email, phoneNumber,
+            companyId, ownerId, updatedSince,
+            createdSince);
     }
     
     @Override
     public String toString() {
         return Utils.toString(ContactsFilter.class,
+                "ids", ids,
                 "name", name,
                 "firstName", firstName,
                 "lastName", lastName,
@@ -376,6 +416,8 @@ public class ContactsFilter {
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
+
+        private Optional<String> ids = Optional.empty();
 
         private Optional<String> name = Optional.empty();
 
@@ -397,6 +439,25 @@ public class ContactsFilter {
 
         private Builder() {
           // force use of static builder() method
+        }
+
+
+        /**
+         * Comma-separated list of contact IDs to filter by (e.g. `12345,67890`).
+         */
+        public Builder ids(String ids) {
+            Utils.checkNotNull(ids, "ids");
+            this.ids = Optional.ofNullable(ids);
+            return this;
+        }
+
+        /**
+         * Comma-separated list of contact IDs to filter by (e.g. `12345,67890`).
+         */
+        public Builder ids(Optional<String> ids) {
+            Utils.checkNotNull(ids, "ids");
+            this.ids = ids;
+            return this;
         }
 
 
@@ -561,9 +622,10 @@ public class ContactsFilter {
         public ContactsFilter build() {
 
             return new ContactsFilter(
-                name, firstName, lastName,
-                email, phoneNumber, companyId,
-                ownerId, updatedSince, createdSince);
+                ids, name, firstName,
+                lastName, email, phoneNumber,
+                companyId, ownerId, updatedSince,
+                createdSince);
         }
 
     }

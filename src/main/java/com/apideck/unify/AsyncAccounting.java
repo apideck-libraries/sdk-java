@@ -39,6 +39,7 @@ public class AsyncAccounting {
     private final AsyncTrialBalance trialBalance;
     private final AsyncTrackingCategories trackingCategories;
     private final AsyncBillPayments billPayments;
+    private final AsyncBillPaymentRuns billPaymentRuns;
     private final AsyncExpenses expenses;
     private final AsyncAgedCreditors agedCreditors;
     private final AsyncAgedDebtors agedDebtors;
@@ -87,6 +88,7 @@ public class AsyncAccounting {
         this.trialBalance = new AsyncTrialBalance(syncSDK.trialBalance(), this.sdkConfiguration);
         this.trackingCategories = new AsyncTrackingCategories(syncSDK.trackingCategories(), this.sdkConfiguration);
         this.billPayments = new AsyncBillPayments(syncSDK.billPayments(), this.sdkConfiguration);
+        this.billPaymentRuns = new AsyncBillPaymentRuns(syncSDK.billPaymentRuns(), this.sdkConfiguration);
         this.expenses = new AsyncExpenses(syncSDK.expenses(), this.sdkConfiguration);
         this.agedCreditors = new AsyncAgedCreditors(syncSDK.agedCreditors(), this.sdkConfiguration);
         this.agedDebtors = new AsyncAgedDebtors(syncSDK.agedDebtors(), this.sdkConfiguration);
@@ -222,6 +224,10 @@ public class AsyncAccounting {
 
     public final AsyncBillPayments billPayments() {
         return billPayments;
+    }
+
+    public final AsyncBillPaymentRuns billPaymentRuns() {
+        return billPaymentRuns;
     }
 
     public final AsyncExpenses expenses() {

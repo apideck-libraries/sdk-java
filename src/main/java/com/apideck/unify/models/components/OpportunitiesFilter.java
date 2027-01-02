@@ -16,6 +16,12 @@ import java.util.Optional;
 
 public class OpportunitiesFilter {
     /**
+     * Comma-separated list of opportunity IDs to filter by (e.g. `12345,67890`).
+     */
+    @SpeakeasyMetadata("queryParam:name=ids")
+    private Optional<String> ids;
+
+    /**
      * Title of the opportunity to filter on
      */
     @SpeakeasyMetadata("queryParam:name=title")
@@ -69,6 +75,7 @@ public class OpportunitiesFilter {
 
     @JsonCreator
     public OpportunitiesFilter(
+            Optional<String> ids,
             Optional<String> title,
             Optional<String> status,
             Optional<String> statusId,
@@ -78,6 +85,7 @@ public class OpportunitiesFilter {
             Optional<String> ownerId,
             Optional<String> primaryContactId,
             Optional<OffsetDateTime> updatedSince) {
+        Utils.checkNotNull(ids, "ids");
         Utils.checkNotNull(title, "title");
         Utils.checkNotNull(status, "status");
         Utils.checkNotNull(statusId, "statusId");
@@ -87,6 +95,7 @@ public class OpportunitiesFilter {
         Utils.checkNotNull(ownerId, "ownerId");
         Utils.checkNotNull(primaryContactId, "primaryContactId");
         Utils.checkNotNull(updatedSince, "updatedSince");
+        this.ids = ids;
         this.title = title;
         this.status = status;
         this.statusId = statusId;
@@ -101,7 +110,16 @@ public class OpportunitiesFilter {
     public OpportunitiesFilter() {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty());
+    }
+
+    /**
+     * Comma-separated list of opportunity IDs to filter by (e.g. `12345,67890`).
+     */
+    @JsonIgnore
+    public Optional<String> ids() {
+        return ids;
     }
 
     /**
@@ -177,6 +195,25 @@ public class OpportunitiesFilter {
         return new Builder();
     }
 
+
+    /**
+     * Comma-separated list of opportunity IDs to filter by (e.g. `12345,67890`).
+     */
+    public OpportunitiesFilter withIds(String ids) {
+        Utils.checkNotNull(ids, "ids");
+        this.ids = Optional.ofNullable(ids);
+        return this;
+    }
+
+
+    /**
+     * Comma-separated list of opportunity IDs to filter by (e.g. `12345,67890`).
+     */
+    public OpportunitiesFilter withIds(Optional<String> ids) {
+        Utils.checkNotNull(ids, "ids");
+        this.ids = ids;
+        return this;
+    }
 
     /**
      * Title of the opportunity to filter on
@@ -353,6 +390,7 @@ public class OpportunitiesFilter {
         }
         OpportunitiesFilter other = (OpportunitiesFilter) o;
         return 
+            Utils.enhancedDeepEquals(this.ids, other.ids) &&
             Utils.enhancedDeepEquals(this.title, other.title) &&
             Utils.enhancedDeepEquals(this.status, other.status) &&
             Utils.enhancedDeepEquals(this.statusId, other.statusId) &&
@@ -367,14 +405,16 @@ public class OpportunitiesFilter {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            title, status, statusId,
-            monetaryAmount, winProbability, companyId,
-            ownerId, primaryContactId, updatedSince);
+            ids, title, status,
+            statusId, monetaryAmount, winProbability,
+            companyId, ownerId, primaryContactId,
+            updatedSince);
     }
     
     @Override
     public String toString() {
         return Utils.toString(OpportunitiesFilter.class,
+                "ids", ids,
                 "title", title,
                 "status", status,
                 "statusId", statusId,
@@ -388,6 +428,8 @@ public class OpportunitiesFilter {
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
+
+        private Optional<String> ids = Optional.empty();
 
         private Optional<String> title = Optional.empty();
 
@@ -409,6 +451,25 @@ public class OpportunitiesFilter {
 
         private Builder() {
           // force use of static builder() method
+        }
+
+
+        /**
+         * Comma-separated list of opportunity IDs to filter by (e.g. `12345,67890`).
+         */
+        public Builder ids(String ids) {
+            Utils.checkNotNull(ids, "ids");
+            this.ids = Optional.ofNullable(ids);
+            return this;
+        }
+
+        /**
+         * Comma-separated list of opportunity IDs to filter by (e.g. `12345,67890`).
+         */
+        public Builder ids(Optional<String> ids) {
+            Utils.checkNotNull(ids, "ids");
+            this.ids = ids;
+            return this;
         }
 
 
@@ -579,9 +640,10 @@ public class OpportunitiesFilter {
         public OpportunitiesFilter build() {
 
             return new OpportunitiesFilter(
-                title, status, statusId,
-                monetaryAmount, winProbability, companyId,
-                ownerId, primaryContactId, updatedSince);
+                ids, title, status,
+                statusId, monetaryAmount, winProbability,
+                companyId, ownerId, primaryContactId,
+                updatedSince);
         }
 
     }

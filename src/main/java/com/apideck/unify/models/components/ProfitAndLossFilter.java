@@ -39,6 +39,12 @@ public class ProfitAndLossFilter {
     private Optional<String> locationId;
 
     /**
+     * Filter by department id
+     */
+    @SpeakeasyMetadata("queryParam:name=department_id")
+    private Optional<String> departmentId;
+
+    /**
      * The accounting method used for the report: cash or accrual.
      */
     @SpeakeasyMetadata("queryParam:name=accounting_method")
@@ -50,22 +56,25 @@ public class ProfitAndLossFilter {
             Optional<String> startDate,
             Optional<String> endDate,
             Optional<String> locationId,
+            Optional<String> departmentId,
             Optional<? extends ProfitAndLossFilterAccountingMethod> accountingMethod) {
         Utils.checkNotNull(customerId, "customerId");
         Utils.checkNotNull(startDate, "startDate");
         Utils.checkNotNull(endDate, "endDate");
         Utils.checkNotNull(locationId, "locationId");
+        Utils.checkNotNull(departmentId, "departmentId");
         Utils.checkNotNull(accountingMethod, "accountingMethod");
         this.customerId = customerId;
         this.startDate = startDate;
         this.endDate = endDate;
         this.locationId = locationId;
+        this.departmentId = departmentId;
         this.accountingMethod = accountingMethod;
     }
     
     public ProfitAndLossFilter() {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -98,6 +107,14 @@ public class ProfitAndLossFilter {
     @JsonIgnore
     public Optional<String> locationId() {
         return locationId;
+    }
+
+    /**
+     * Filter by department id
+     */
+    @JsonIgnore
+    public Optional<String> departmentId() {
+        return departmentId;
     }
 
     /**
@@ -191,6 +208,25 @@ public class ProfitAndLossFilter {
     }
 
     /**
+     * Filter by department id
+     */
+    public ProfitAndLossFilter withDepartmentId(String departmentId) {
+        Utils.checkNotNull(departmentId, "departmentId");
+        this.departmentId = Optional.ofNullable(departmentId);
+        return this;
+    }
+
+
+    /**
+     * Filter by department id
+     */
+    public ProfitAndLossFilter withDepartmentId(Optional<String> departmentId) {
+        Utils.checkNotNull(departmentId, "departmentId");
+        this.departmentId = departmentId;
+        return this;
+    }
+
+    /**
      * The accounting method used for the report: cash or accrual.
      */
     public ProfitAndLossFilter withAccountingMethod(ProfitAndLossFilterAccountingMethod accountingMethod) {
@@ -223,6 +259,7 @@ public class ProfitAndLossFilter {
             Utils.enhancedDeepEquals(this.startDate, other.startDate) &&
             Utils.enhancedDeepEquals(this.endDate, other.endDate) &&
             Utils.enhancedDeepEquals(this.locationId, other.locationId) &&
+            Utils.enhancedDeepEquals(this.departmentId, other.departmentId) &&
             Utils.enhancedDeepEquals(this.accountingMethod, other.accountingMethod);
     }
     
@@ -230,7 +267,7 @@ public class ProfitAndLossFilter {
     public int hashCode() {
         return Utils.enhancedHash(
             customerId, startDate, endDate,
-            locationId, accountingMethod);
+            locationId, departmentId, accountingMethod);
     }
     
     @Override
@@ -240,6 +277,7 @@ public class ProfitAndLossFilter {
                 "startDate", startDate,
                 "endDate", endDate,
                 "locationId", locationId,
+                "departmentId", departmentId,
                 "accountingMethod", accountingMethod);
     }
 
@@ -253,6 +291,8 @@ public class ProfitAndLossFilter {
         private Optional<String> endDate = Optional.empty();
 
         private Optional<String> locationId = Optional.empty();
+
+        private Optional<String> departmentId = Optional.empty();
 
         private Optional<? extends ProfitAndLossFilterAccountingMethod> accountingMethod = Optional.empty();
 
@@ -338,6 +378,25 @@ public class ProfitAndLossFilter {
 
 
         /**
+         * Filter by department id
+         */
+        public Builder departmentId(String departmentId) {
+            Utils.checkNotNull(departmentId, "departmentId");
+            this.departmentId = Optional.ofNullable(departmentId);
+            return this;
+        }
+
+        /**
+         * Filter by department id
+         */
+        public Builder departmentId(Optional<String> departmentId) {
+            Utils.checkNotNull(departmentId, "departmentId");
+            this.departmentId = departmentId;
+            return this;
+        }
+
+
+        /**
          * The accounting method used for the report: cash or accrual.
          */
         public Builder accountingMethod(ProfitAndLossFilterAccountingMethod accountingMethod) {
@@ -359,7 +418,7 @@ public class ProfitAndLossFilter {
 
             return new ProfitAndLossFilter(
                 customerId, startDate, endDate,
-                locationId, accountingMethod);
+                locationId, departmentId, accountingMethod);
         }
 
     }

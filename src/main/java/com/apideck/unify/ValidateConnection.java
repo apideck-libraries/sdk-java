@@ -64,6 +64,11 @@ public class ValidateConnection {
      * subsequent API requests.
      * - A connection that is waiting for confirmation is returned with its stored state, without a refresh
      * or a validation request.
+     * - When the refresh flow needs a refresh token and the connection has none, the refresh is not
+     * started. The validation request then follows the conditions above. A connection that still needs
+     * OAuth authorization is returned with its stored state, and nothing is saved.
+     * 
+     * <p>Authorize the connection again to get new tokens.
      * 
      * @return The call builder
      */
@@ -102,6 +107,11 @@ public class ValidateConnection {
      * subsequent API requests.
      * - A connection that is waiting for confirmation is returned with its stored state, without a refresh
      * or a validation request.
+     * - When the refresh flow needs a refresh token and the connection has none, the refresh is not
+     * started. The validation request then follows the conditions above. A connection that still needs
+     * OAuth authorization is returned with its stored state, and nothing is saved.
+     * 
+     * <p>Authorize the connection again to get new tokens.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -142,6 +152,11 @@ public class ValidateConnection {
      * subsequent API requests.
      * - A connection that is waiting for confirmation is returned with its stored state, without a refresh
      * or a validation request.
+     * - When the refresh flow needs a refresh token and the connection has none, the refresh is not
+     * started. The validation request then follows the conditions above. A connection that still needs
+     * OAuth authorization is returned with its stored state, and nothing is saved.
+     * 
+     * <p>Authorize the connection again to get new tokens.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options

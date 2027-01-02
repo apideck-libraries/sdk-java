@@ -17,6 +17,15 @@ import java.util.Optional;
 
 public class BillsFilter {
     /**
+     * Comma-separated list of bill IDs to filter by (e.g. `12345,67890`). An ID that does not match a bill
+     * is left out of the response, without an error.
+     * 
+     * <p>Combines with the other filters: a bill must match all of them.
+     */
+    @SpeakeasyMetadata("queryParam:name=ids")
+    private Optional<String> ids;
+
+    /**
      * Return records with a row ID greater than or equal to the given value
      */
     @SpeakeasyMetadata("queryParam:name=id_since")
@@ -69,6 +78,7 @@ public class BillsFilter {
 
     @JsonCreator
     public BillsFilter(
+            Optional<String> ids,
             Optional<String> idSince,
             Optional<OffsetDateTime> updatedSince,
             Optional<String> billNumber,
@@ -77,6 +87,7 @@ public class BillsFilter {
             Optional<LocalDate> dueSince,
             Optional<? extends BillsFilterStatus> status,
             Optional<String> subsidiaryId) {
+        Utils.checkNotNull(ids, "ids");
         Utils.checkNotNull(idSince, "idSince");
         Utils.checkNotNull(updatedSince, "updatedSince");
         Utils.checkNotNull(billNumber, "billNumber");
@@ -85,6 +96,7 @@ public class BillsFilter {
         Utils.checkNotNull(dueSince, "dueSince");
         Utils.checkNotNull(status, "status");
         Utils.checkNotNull(subsidiaryId, "subsidiaryId");
+        this.ids = ids;
         this.idSince = idSince;
         this.updatedSince = updatedSince;
         this.billNumber = billNumber;
@@ -98,7 +110,18 @@ public class BillsFilter {
     public BillsFilter() {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Comma-separated list of bill IDs to filter by (e.g. `12345,67890`). An ID that does not match a bill
+     * is left out of the response, without an error.
+     * 
+     * <p>Combines with the other filters: a bill must match all of them.
+     */
+    @JsonIgnore
+    public Optional<String> ids() {
+        return ids;
     }
 
     /**
@@ -172,6 +195,31 @@ public class BillsFilter {
         return new Builder();
     }
 
+
+    /**
+     * Comma-separated list of bill IDs to filter by (e.g. `12345,67890`). An ID that does not match a bill
+     * is left out of the response, without an error.
+     * 
+     * <p>Combines with the other filters: a bill must match all of them.
+     */
+    public BillsFilter withIds(String ids) {
+        Utils.checkNotNull(ids, "ids");
+        this.ids = Optional.ofNullable(ids);
+        return this;
+    }
+
+
+    /**
+     * Comma-separated list of bill IDs to filter by (e.g. `12345,67890`). An ID that does not match a bill
+     * is left out of the response, without an error.
+     * 
+     * <p>Combines with the other filters: a bill must match all of them.
+     */
+    public BillsFilter withIds(Optional<String> ids) {
+        Utils.checkNotNull(ids, "ids");
+        this.ids = ids;
+        return this;
+    }
 
     /**
      * Return records with a row ID greater than or equal to the given value
@@ -339,6 +387,7 @@ public class BillsFilter {
         }
         BillsFilter other = (BillsFilter) o;
         return 
+            Utils.enhancedDeepEquals(this.ids, other.ids) &&
             Utils.enhancedDeepEquals(this.idSince, other.idSince) &&
             Utils.enhancedDeepEquals(this.updatedSince, other.updatedSince) &&
             Utils.enhancedDeepEquals(this.billNumber, other.billNumber) &&
@@ -352,14 +401,15 @@ public class BillsFilter {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            idSince, updatedSince, billNumber,
-            reference, billedSince, dueSince,
-            status, subsidiaryId);
+            ids, idSince, updatedSince,
+            billNumber, reference, billedSince,
+            dueSince, status, subsidiaryId);
     }
     
     @Override
     public String toString() {
         return Utils.toString(BillsFilter.class,
+                "ids", ids,
                 "idSince", idSince,
                 "updatedSince", updatedSince,
                 "billNumber", billNumber,
@@ -372,6 +422,8 @@ public class BillsFilter {
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
+
+        private Optional<String> ids = Optional.empty();
 
         private Optional<String> idSince = Optional.empty();
 
@@ -391,6 +443,31 @@ public class BillsFilter {
 
         private Builder() {
           // force use of static builder() method
+        }
+
+
+        /**
+         * Comma-separated list of bill IDs to filter by (e.g. `12345,67890`). An ID that does not match a bill
+         * is left out of the response, without an error.
+         * 
+         * <p>Combines with the other filters: a bill must match all of them.
+         */
+        public Builder ids(String ids) {
+            Utils.checkNotNull(ids, "ids");
+            this.ids = Optional.ofNullable(ids);
+            return this;
+        }
+
+        /**
+         * Comma-separated list of bill IDs to filter by (e.g. `12345,67890`). An ID that does not match a bill
+         * is left out of the response, without an error.
+         * 
+         * <p>Combines with the other filters: a bill must match all of them.
+         */
+        public Builder ids(Optional<String> ids) {
+            Utils.checkNotNull(ids, "ids");
+            this.ids = ids;
+            return this;
         }
 
 
@@ -552,9 +629,9 @@ public class BillsFilter {
         public BillsFilter build() {
 
             return new BillsFilter(
-                idSince, updatedSince, billNumber,
-                reference, billedSince, dueSince,
-                status, subsidiaryId);
+                ids, idSince, updatedSince,
+                billNumber, reference, billedSince,
+                dueSince, status, subsidiaryId);
         }
 
     }

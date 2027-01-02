@@ -260,6 +260,13 @@ public class BillPayments {
      * be created while others fail; the response returns `200` with one result per item, in the order the
      * items were sent. The maximum number of items accepted per request depends on the connector.
      * 
+     * <p>Each item is recorded separately from the others, and the accounting system can record one item as
+     * more than one payment. Use a [bill
+     * payment](https://developers.apideck.com/apis/accounting/reference#tag/Bill-Payments) for one payment
+     * to one supplier. When many bills are paid as one bank transaction and you read the reconciled state
+     * of that one transaction, use [Bill Payment
+     * Runs](https://developers.apideck.com/apis/accounting/reference#tag/Bill-Payment-Runs).
+     * 
      * @return The call builder
      */
     public AccountingBillPaymentsBatchAddRequestBuilder createBatch() {
@@ -272,6 +279,13 @@ public class BillPayments {
      * <p>Create multiple bill payments in a single request. Each item is processed independently, so some may
      * be created while others fail; the response returns `200` with one result per item, in the order the
      * items were sent. The maximum number of items accepted per request depends on the connector.
+     * 
+     * <p>Each item is recorded separately from the others, and the accounting system can record one item as
+     * more than one payment. Use a [bill
+     * payment](https://developers.apideck.com/apis/accounting/reference#tag/Bill-Payments) for one payment
+     * to one supplier. When many bills are paid as one bank transaction and you read the reconciled state
+     * of that one transaction, use [Bill Payment
+     * Runs](https://developers.apideck.com/apis/accounting/reference#tag/Bill-Payment-Runs).
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -287,6 +301,13 @@ public class BillPayments {
      * <p>Create multiple bill payments in a single request. Each item is processed independently, so some may
      * be created while others fail; the response returns `200` with one result per item, in the order the
      * items were sent. The maximum number of items accepted per request depends on the connector.
+     * 
+     * <p>Each item is recorded separately from the others, and the accounting system can record one item as
+     * more than one payment. Use a [bill
+     * payment](https://developers.apideck.com/apis/accounting/reference#tag/Bill-Payments) for one payment
+     * to one supplier. When many bills are paid as one bank transaction and you read the reconciled state
+     * of that one transaction, use [Bill Payment
+     * Runs](https://developers.apideck.com/apis/accounting/reference#tag/Bill-Payment-Runs).
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
